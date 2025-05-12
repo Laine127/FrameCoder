@@ -12,3 +12,4 @@ sample.env
 /public/upload
 /public/upload/*
 /public/static/home/*
+/templates/home/*
