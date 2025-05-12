@@ -5,6 +5,7 @@ namespace app\controller\install;
 use core\traits\Response as TraitsResponse;
 use Exception;
 use hulang\tool\FileHelper;
+use hulang\tool\StrHelper;
 use Illuminate\Support\Facades\DB as FacadesDB;
 use PDO;
 use PDOException;
@@ -17,6 +18,9 @@ class Index
     use TraitsResponse;
     public function index()
     {
+
+
+
         if (!file_exists(base_path() . '/install.lock')) {
             return $this->error('', 404);
         }
@@ -33,9 +37,10 @@ class Index
                     $password = $data['dbpassword'];
                     $database = $data['dbdatabase'];
                     $prefix   = $data['dbprefix'];
-
+                    $safe_key = StrHelper::Random(16);
                     $domain         = new Domain(request()->host());
-                    $session_domain = '.' . $domain->getRegisterable();
+                    $registerable   = $domain->getRegisterable();
+                    $session_domain = $registerable == '' ? '' : '.' . $registerable;
 
                     try {
                         $dsn = "mysql:host=$host;port=$port;charset=utf8mb4";
@@ -53,6 +58,7 @@ class Index
                             '{{password}}',
                             '{{prefix}}',
                             '{{session_domain}}',
+                            '{{safe_key}}',
                         ], [
                             $host,
                             $port,
@@ -61,6 +67,7 @@ class Index
                             $password,
                             $prefix,
                             $session_domain,
+                            $safe_key
                         ], $databasestr);
                         file_put_contents(base_path() . '/.env', $databasestr);
                     } catch (PDOException $e) {
@@ -77,7 +84,7 @@ class Index
 
                         $sqlstr = file_get_contents(base_path() . '/template/install/install.sql');
                         $sqlstr = str_replace('{{prefix}}', $data['dbprefix'], $sqlstr);
-                        Db::connection('mysql')->unprepared($sqlstr);
+                        Db::connection(config('database.default'))->unprepared($sqlstr);
                     } catch (Exception $ex) {
                         return $this->error($ex->getMessage());
                     } catch (Throwable $ex) {

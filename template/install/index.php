@@ -60,8 +60,147 @@
                     <div id="xieyi" class="installbox">
 
                         <h1 style="text-align: center;">阅读协议</h1>
-                        <div>
-                            《RoveCoder集约化平台框架》软件使用协议 重要提示： 在使用《RoveCoder集约化平台框架》（以下简称“本软件”）之前，请仔细阅读以下使用协议（以下简称“本协议”）。使用本软件即表示您已充分理解并同意接受本协议的所有条款和条件。如果您不同意本协议的任何部分，应立即停止使用本软件。 一、协议双方 本协议由以下两方构成： 甲方（软件提供方）：[软件开发商全称] 乙方（用户）：[用户姓名/公司名称] 二、软件授权 授权范围：甲方授予乙方非独占、不可转让的使用权，允许乙方在单一指定设备上安装并使用本软件，用于开发、测试、部署及管理相关软件项目，但不得用于任何形式的商业分销或再授权。 使用限制：乙方承诺不逆向工程、反编译、反汇编或以其他方式试图获取本软件的源代码；不修改、复制、传播或公开披露本软件或其任何部分，除非事先获得甲方的书面同意。 三、服务与支持 技术支持：甲方提供有限的技术支持服务，具体服务范围、响应时间等以甲方官方网站公布的服务条款为准。 更新与升级：甲方保留对本软件进行更新或升级的权利，乙方有权免费获得非重大版本更新的支持，但重大版本升级可能涉及额外费用或需遵循新的使用条款。 四、数据保护与隐私 数据安全：乙方应负责保护其在使用本软件过程中产生的所有数据，甲方不对因乙方原因造成的数据丢失、损坏负责。 隐私政策：甲方尊重并保护乙方的个人隐私，具体隐私保护措施参见甲方的隐私政策声明。 五、知识产权 本软件及其所有组成部分（包括但不限于软件代码、界面设计、文档资料等）的知识产权归甲方或其供应商所有。乙方仅获得使用权，无任何形式的所有权。 六、免责声明 无保证：本软件按“现状”提供，甲方不保证本软件的绝对无误或无缺陷，也不承诺本软件能满足乙方的所有需求。 责任限制：在任何情况下，甲方对乙方因使用本软件而产生的直接、间接、特殊、附带或后果性损失（包括但不限于数据丢失、业务中断等）不承担责任，除非该损失直接由甲方的故意行为或重大过失导致。 七、法律适用与争议解决 本协议的解释、效力及执行均受[国家/地区]法律管辖。因本协议引起的或与本协议有关的任何争议，双方应首先通过友好协商解决；协商不成时，任一方可向甲方所在地有管辖权的人民法院提起诉讼。 八、协议变更与终止 协议变更：甲方有权随时修改本协议，任何修改将在甲方官方网站公布后生效。乙方继续使用本软件即视为接受修改后的协议。 协议终止：本协议在乙方停止使用本软件时自动终止。此外，任一方严重违反本协议条款时，另一方有权单方面终止本协议。 九、其他 本协议构成双方关于使用本软件的完整协议，取代之前所有口头或书面的沟通、理解或协议。本协议未尽事宜，双方应本着诚实信用原则协商解决。
+                        <div style="max-height: 600px;overflow-y: auto;">
+                            <p>软件使用协议​</p>
+                            <p>本《FrameCoder集约化框架使用协议》（以下简称 “本协议”）是由【流浪码农】（以下简称 “我们”）与使用本软件的用户（以下简称 “您”）之间订立的具有法律效力的协议。在您使用本软件之前，请务必仔细阅读本协议的全部内容。如果您不同意本协议的任何条款，请不要使用本软件。一旦您下载、安装、访问或使用本软件，即表示您已充分阅读、理解并同意接受本协议的全部内容。​</p>
+                            <p>一、定义​</p>
+                            <ol class="list-number1 r-list r-list-number">
+                                <li>
+                                    <p><span><strong>本软件</strong></span>：指由我们开发并提供的，名称为【FrameCoder集约化框架】的计算机软件，包括该软件的所有更新版本、补丁、插件、附加程序及相关文档资料。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="2">
+                                <li>
+                                    <p><span><strong>服务</strong></span>：指基于本软件向您提供的各项功能及相关服务，包括但不限于数据存储、信息交互、功能操作等。​</p>
+                                </li>
+                            </ol>
+                            <p>二、软件授权​</p>
+                            <ol class="list-number1 r-list r-list-number">
+                                <li>
+                                    <p>我们授予您一项个人的、不可转让及非排他性的使用许可，仅允许您在符合本协议规定的情况下，在您拥有或合法控制的设备上安装、使用本软件。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="2">
+                                <li>
+                                    <p>您不得对本软件进行反向工程、反向编译、反汇编，或者以其他方式尝试获取本软件的源代码；不得对本软件进行修改、改编、翻译，制作衍生作品。</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="3">
+                                <li>
+                                    <p>本软件的一切知识产权，包括但不限于著作权、商标权、专利权、商业秘密等，均归我们所有。本协议并未向您转让任何知识产权，您仅获得本软件的有限使用许可。​</p>
+                                </li>
+                            </ol>
+                            <p>三、软件使用​</p>
+                            <ol class="list-number1 r-list r-list-number">
+                                <li>
+                                    <p>您在使用本软件时，必须遵守适用的法律法规、行业规范及社会公德，不得利用本软件从事任何违法、违规或损害他人合法权益的活动，包括但不限于：​</p>
+                                </li>
+                            </ol>
+                            <ul class="list-bullet2 r-list r-list-bullet">
+                                <li>
+                                    <p>传播淫秽、色情、暴力、恐怖、歧视性内容或其他违法信息；​</p>
+                                </li>
+                            </ul>
+                            <ul class="list-bullet2 r-list r-list-bullet">
+                                <li>
+                                    <p>进行网络攻击、恶意软件传播、侵犯他人隐私、窃取他人数据等非法行为；​</p>
+                                </li>
+                            </ul>
+                            <ul class="list-bullet2 r-list r-list-bullet">
+                                <li>
+                                    <p>干扰、破坏本软件的正常运行，或干扰其他用户正常使用本软件；​</p>
+                                </li>
+                            </ul>
+                            <ul class="list-bullet2 r-list r-list-bullet">
+                                <li>
+                                    <p>从事任何可能损害我们声誉、利益或知识产权的行为。​</p>
+                                </li>
+                            </ul>
+                            <ol class="list-number1 r-list r-list-number" start="2">
+                                <li>
+                                    <p>您需自行负责对您使用本软件的行为及由此产生的后果承担全部责任。若因您违反本协议规定使用本软件，导致我们或第三方遭受损失，您应承担赔偿责任。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="3">
+                                <li>
+                                    <p>我们有权根据实际情况对本软件的功能、服务内容、使用规则等进行调整、变更或终止。我们将通过在软件内公告、邮件通知、短信通知等方式向您告知相关变更内容。若您继续使用本软件，即视为您接受这些变更；若您不同意变更后的内容，您有权停止使用本软件。​</p>
+                                </li>
+                            </ol>
+                            <p>四、用户账户​</p>
+                            <ol class="list-number1 r-list r-list-number">
+                                <li>
+                                    <p>您在使用本软件部分功能时，可能需要注册账户。您应确保注册信息的真实性、准确性和完整性，并及时更新注册信息。若因您提供虚假或不准确的注册信息，导致您无法正常使用本软件或造成其他损失，由您自行承担责任。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="2">
+                                <li>
+                                    <p>您应对您的账户和密码负有妥善保管义务，不得将账户和密码泄露给任何第三方。因您保管不善导致账户被盗用、信息泄露或其他损失的，由您自行承担责任。如发现账户存在异常情况，您应立即通知我们，并配合我们采取相应的措施。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="3">
+                                <li>
+                                    <p>我们有权根据相关法律法规、监管要求或本协议约定，对您的账户进行冻结、注销等操作。账户注销后，您将无法再使用该账户登录本软件，且账户内的相关数据（如个人信息、使用记录等）可能会被删除或进行匿名化处理。​</p>
+                                </li>
+                            </ol>
+                            <p>五、数据处理​</p>
+                            <ol class="list-number1 r-list r-list-number">
+                                <li>
+                                    <p>在您使用本软件的过程中，我们可能会收集、存储、使用、处理您的个人信息及其他相关数据（以下简称 “数据”）。我们将严格遵守相关法律法规的规定，采取必要的安全措施保护您的数据安全。具体的数据处理规则详见我们的《隐私政策》，您可在软件内查阅。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="2">
+                                <li>
+                                    <p>您保证对您通过本软件上传、发布或传输的数据拥有合法的权利，不会侵犯任何第三方的合法权益。若因您的数据导致我们或第三方遭受任何争议、索赔、损失等，您应承担全部责任，并赔偿我们因此遭受的全部损失。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="3">
+                                <li>
+                                    <p>我们有权根据实际情况对数据的存储期限、存储方式等进行调整。在符合法律法规规定的前提下，我们可能会对数据进行匿名化处理或与第三方共享数据，以提供更好的服务或进行数据分析等。若涉及敏感数据的共享，我们将事先征得您的同意。​</p>
+                                </li>
+                            </ol>
+                            <p>六、责任限制​</p>
+                            <ol class="list-number1 r-list r-list-number">
+                                <li>
+                                    <p>我们尽力确保本软件的正常运行，但不保证本软件始终能无故障、不间断地运行，也不保证本软件完全符合您的期望和需求。对于因网络故障、计算机病毒、黑客攻击、系统不稳定、不可抗力等原因导致您无法正常使用本软件或遭受损失的，我们不承担责任。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="2">
+                                <li>
+                                    <p>在任何情况下，我们对因使用或无法使用本软件而导致的直接、间接、偶然、特殊、附带或惩罚性损失（包括但不限于利润损失、数据丢失、业务中断等）不承担责任，即使我们已被告知该等损失的可能性。但因我们故意或重大过失造成的损失除外。​</p>
+                                </li>
+                            </ol>
+                            <p>七、协议变更​</p>
+                            <p>我们有权根据实际情况对本协议进行变更。变更后的协议将在软件内公告或通过其他合适的方式通知您。若您在变更后的协议生效后继续使用本软件，即视为您接受变更后的协议；若您不同意变更后的协议，您应立即停止使用本软件。​</p>
+                            <p>八、协议终止​</p>
+                            <ol class="list-number1 r-list r-list-number">
+                                <li>
+                                    <p>若您违反本协议的任何条款，我们有权不经事先通知立即终止本协议，并停止向您提供本软件及相关服务。在协议终止后，您应立即停止使用本软件，并删除已安装的软件及相关文件。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="2">
+                                <li>
+                                    <p>本协议终止后，我们有权保留您在使用本软件过程中产生的相关数据，并根据法律法规的规定进行处理。同时，您应承担因协议终止而产生的一切后果和责任，包括但不限于无法继续使用本软件、数据丢失等。​</p>
+                                </li>
+                            </ol>
+                            <p>九、争议解决​</p>
+                            <p>本协议的签订、履行、解释及争议解决均适用【具体法律适用地区】法律。若您与我们之间因本协议产生任何争议，应首先通过友好协商解决；协商不成的，任何一方均有权向【具体管辖法院】提起诉讼。​</p>
+                            <p>十、其他条款​</p>
+                            <ol class="list-number1 r-list r-list-number">
+                                <li>
+                                    <p>本协议构成您与我们之间就使用本软件的全部协议，并取代之前所有关于本软件使用的口头或书面协议。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="2">
+                                <li>
+                                    <p>本协议各条款的标题仅为方便阅读而设，不影响条款的含义和解释。若本协议任何条款被认定为无效或不可执行，该条款应从本协议中删除，其余条款仍具有法律效力，并应尽可能按照原意图予以执行。​</p>
+                                </li>
+                            </ol>
+                            <ol class="list-number1 r-list r-list-number" start="3">
+                                <li>
+                                    <p>我们未行使或执行本协议任何权利或条款，不构成对该权利或条款的放弃。​</p>
+                                </li>
+                            </ol>
+                            <p></p>
                         </div>
 
                         <div style="margin: 20px 0;text-align:center">
@@ -142,8 +281,8 @@
                                 </tr>
 
                                 <tr>
-                                    <?php $b = is_writable(config_path() . '/database.php'); ?>
-                                    <td>配置文件可写</td>
+                                    <?php $b = is_writable(base_path() . '/.env'); ?>
+                                    <td>根目录.ENV配置文件可写</td>
                                     <td><?php echo $b ? '可写' : '不可写'; ?></td>
                                     <td class="<?php echo $b ? 'chksuccess' : 'chkfail' ?>"> <?php echo $b ? '√' : '×' ?> </td>
                                 </tr>
@@ -194,7 +333,7 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label">密码</label>
                                 <div class="layui-input-block">
-                                    <input type="text" name="dbpassword" value="root" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
+                                    <input type="password" name="dbpassword" value="" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
                                 </div>
                             </div>
 
@@ -202,7 +341,7 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label">表前缀</label>
                                 <div class="layui-input-block">
-                                    <input type="text" name="dbprefix" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
+                                    <input type="text" name="dbprefix" value="fc_" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
                                 </div>
                             </div>
 
@@ -220,25 +359,25 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label">手机</label>
                                 <div class="layui-input-block">
-                                    <input type="text" name="phone" value="15952883455" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
+                                    <input type="text" name="phone" value="" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
                                 </div>
                             </div>
                             <div class="layui-form-item">
                                 <label class="layui-form-label">邮箱</label>
                                 <div class="layui-input-block">
-                                    <input type="text" name="email" value="123456@qq.com" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
+                                    <input type="text" name="email" value="" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
                                 </div>
                             </div>
                             <div class="layui-form-item">
                                 <label class="layui-form-label">密码</label>
                                 <div class="layui-input-block">
-                                    <input type="text" name="password" value="123456" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
+                                    <input type="password" name="password" value="" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
                                 </div>
                             </div>
                             <div class="layui-form-item">
                                 <label class="layui-form-label">确认密码</label>
                                 <div class="layui-input-block">
-                                    <input type="text" name="repassword" value="123456" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
+                                    <input type="password" name="repassword" value="" lay-verify="required" placeholder="请输入" autocomplete="off" class="layui-input">
                                 </div>
                             </div>
 
@@ -291,7 +430,7 @@
                     success: function(data) {
                         if (data.code == 0) {
                             element.progress('progress', '33%');
-                            $('#progress').html('正在安装数据库');
+                            $('#progress').html('正在安装数据库，时间稍长，请耐心等待...');
                             setTimeout(function() {
                                 // 这里是延迟后要执行的代码
                                 installsql(postdata);
@@ -338,8 +477,12 @@
                     data: postdata, // 默认写法
                     success: function(data) {
                         if (data.code == 0) {
-                            $('#progress').html('安装完成');
+                            $('#progress').html('安装完成，3秒后自动跳转到登录页');
                             element.progress('progress', '100%');
+                            setTimeout(function() {
+                                window.location.href = '/Admin/Index/index';
+                            }, 3000);
+
                         } else {
                             toastr_error(data.message);
                         }

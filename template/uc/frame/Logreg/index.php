@@ -271,7 +271,7 @@
 
 
 
-            var refurl = "<?php echo request()->header('referer', ''); ?>";
+            var refurl = "<?php echo strtolower(request()->header('referer', '')); ?>";
             form.on('submit(login_submit)', function(data) {
                 $.ajax({
                     url: '/uc/Logreg/index', //请求路径
@@ -279,7 +279,7 @@
                     data: data.field, // 默认写法
                     success: function(data) {
                         if (data.code == 0) {
-                            window.location.href = (refurl == '' ? '/uc/Personal/index' : refurl);
+                            window.location.href = (refurl == '' || refurl == '/install/index/index' ? '/uc/Personal/index' : refurl);
                         } else {
 
                             toastr_error(data.message);

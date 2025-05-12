@@ -1,7 +1,7 @@
 <?php
 return [
     'title'   => '密码输入框',
-    'version' => '1.0.1',
+    'version' => '1.0.0',
     'desc'    => '密码输入框',
     'author'  => '流浪码农',
     'wx'      => 'daimayongyi',

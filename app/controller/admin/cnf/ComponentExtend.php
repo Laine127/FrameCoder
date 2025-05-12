@@ -16,7 +16,8 @@ class ComponentExtend extends AdminBase
         $bllComponentExtend = new BllComponentExtend();
         $extends = $bllComponentExtend->paginator(
             title: request()->get('title', ''),
-            ident: request()->get('ident', '')
+            ident: request()->get('ident', ''),
+            groupid: request()->get('groupid', '') == '' ? null : request()->get('groupid', '')
         );
 
         $bllComponentExtendGroup = new BllComponentExtendGroup();

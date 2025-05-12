@@ -53,11 +53,16 @@
                 <div class="rc-flex layui-form toolbar rc-flex-justify-between">
                     <div class=" rc-flex rc-flex-vertical-center ">
                         <div class="layui-btn-group">
-                            <a type="button" class="layui-btn layui-btn-sm layui-btn-primary">全部</a>
+                            <a type="button"
+                                href="/admin/cnf/ComponentExtend/index"
+                                class="layui-btn layui-btn-sm  <?php echo '' == request()->get('groupid', '') ? 'layui-btn-primary' : '' ?>">全部</a>
                             <?php
                             foreach ($groups as $group) {
                             ?>
-                                <a type="button" class="layui-btn layui-btn-sm"><?php echo $group['title']?></a>
+                                <a type="button" class="layui-btn layui-btn-sm <?php echo $group['id'] == request()->get('groupid') ? 'layui-btn-primary' : '' ?> "
+                                    href="/admin/cnf/ComponentExtend/index?groupid=<?php echo $group['id'] ?>">
+                                    <?php echo $group['title'] ?>
+                                </a>
 
                             <?php
                             }

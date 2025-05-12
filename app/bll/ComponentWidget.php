@@ -311,7 +311,7 @@ class ComponentWidget
     ): LengthAwarePaginator {
         return  Db::table('frame_component_widget')
             ->when($ident != '', function ($query) use ($ident) {
-                return $query->where('name', 'like', '%' . $ident . '%');
+                return $query->where('ident', 'like', '%' . $ident . '%');
             })
             ->when($title != '', function ($query) use ($title) {
                 return $query->where('title', 'like', '%' . $title . '%');

@@ -19,8 +19,8 @@
             <div class="rc-pannel-body layui-form rc-pagepadding">
 
 
-                <div class="item"> <span class="title">官方网站：</span> <span> <a class="primary">https://www.rovecoder.com</a></span></div>
-                <div class="item"> <span class="title">帮助文档：</span> <span> <a class="primary"> https://www.rovecoder.com</a></span></div>
+                <div class="item"> <span class="title">官方网站：</span> <span> <a class="primary" href="https://framecoder.rovecoder.com" target="_blank">https://framecoder.rovecoder.com</a></span></div>
+                <div class="item"> <span class="title">帮助文档：</span> <span> <a class="primary" href="https://doc.rovecoder.com" target="_blank"> https://doc.rovecoder.com</a></span></div>
                 <div class="item"> <span class="title">操作系统：</span> <span> <?php echo PHP_OS ?></span></div>
                 <div class="item"> <span class="title">PHP版本：</span> <span> <?php echo PHP_VERSION ?></span></div>
                 <div class="item"> <span class="title">数据库：</span> <span> <?php echo PHP_VERSION ?></span></div>

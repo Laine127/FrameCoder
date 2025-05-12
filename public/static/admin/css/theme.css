@@ -10,7 +10,7 @@
 .layui-border-green{border-color: var(--primary-color) !important; color: var(--primary-color) !important;}
 .layui-font-green{color: var(--primary-color) !important;} /*绿*/
 .layui-btn-primary:hover{border-color: var(--primary-color) !important;}
-.layui-btn-group .layui-btn-primary:hover{ color: var(--primary-color) !important;}
+.layui-btn-group .layui-btn-primary:hover{ color: #fff !important;}
 .layui-laypage a:hover{color: var(--primary-color) !important;}
 .layui-laypage .layui-laypage-curr .layui-laypage-em{ background-color: var( --primary-color) !important; }
 .layui-laypage input:focus,.layui-laypage select:focus{border-color: var(--primary-color) !important;}
