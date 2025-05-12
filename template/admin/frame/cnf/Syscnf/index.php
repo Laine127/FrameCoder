@@ -27,6 +27,37 @@
                             <form class="layui-form" action="">
 
                                 <div class="layui-form-item">
+                                    <label class="layui-form-label">登录页标题 <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="可能会搭建一个多站点的集群系统，用户中心共用，这里可以单独为登录窗口起一个通用的名称"></i></label>
+                                    <div class="layui-input-block">
+                                        <input type="text" name="logintitle" value="<?php echo isset($ucentercnf['logintitle']) ? $ucentercnf['logintitle'] : '' ?>" class="layui-input">
+
+                                    </div>
+                                </div>
+
+                                <div class="layui-form-item">
+                                    <label class="layui-form-label">登录注册右侧图</label>
+                                    <div class="layui-input-block">
+
+                                        <?php
+                                        echo element('singleimage', name: 'welcomepic', value: isset($ucentercnf['welcomepic']) ? $ucentercnf['welcomepic'] : '');
+                                        ?>
+
+                                    </div>
+                                </div>
+
+
+
+
+                                <div class="layui-form-item">
+                                    <label class="layui-form-label">用户中心标题 <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="可能会搭建一个多站点的集群系统，用户中心共用，这里可以单独为登录窗口起一个通用的名称"></i></label>
+                                    <div class="layui-input-block">
+                                        <input type="text" name="ucentertitle" value="<?php echo isset($ucentercnf['ucentertitle']) ? $ucentercnf['ucentertitle'] : '' ?>" class="layui-input">
+
+                                    </div>
+                                </div>
+
+
+                                <div class="layui-form-item">
                                     <label class="layui-form-label">用户中心LOGO <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="可能会搭建一个多站点的集群系统，用户中心共用，这里可以单独为登录窗口起一个通用的名称"></i></label>
                                     <div class="layui-input-block">
 
@@ -37,21 +68,9 @@
                                     </div>
                                 </div>
 
-                                <div class="layui-form-item">
-                                    <label class="layui-form-label">登录页标题 <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="可能会搭建一个多站点的集群系统，用户中心共用，这里可以单独为登录窗口起一个通用的名称"></i></label>
-                                    <div class="layui-input-block">
-                                        <input type="text" name="logintitle" value="<?php echo isset($ucentercnf['logintitle']) ? $ucentercnf['logintitle'] : '' ?>" class="layui-input">
 
-                                    </div>
-                                </div>
 
-                                <div class="layui-form-item">
-                                    <label class="layui-form-label">用户中心标题 <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="可能会搭建一个多站点的集群系统，用户中心共用，这里可以单独为登录窗口起一个通用的名称"></i></label>
-                                    <div class="layui-input-block">
-                                        <input type="text" name="ucentertitle" value="<?php echo isset($ucentercnf['ucentertitle']) ? $ucentercnf['ucentertitle'] : '' ?>" class="layui-input">
 
-                                    </div>
-                                </div>
 
 
 
@@ -224,6 +243,7 @@
         form.on('submit(ucentercnf)', function(data) {
             var data = data.field;
             delete(data.ucenterlogo_file);
+            delete(data.welcomepic_file);
             $.ajax({
                 url: '/admin/cnf/Syscnf/setUcenter', //请求路径
                 type: "POST", //请求方式

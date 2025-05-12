@@ -154,7 +154,7 @@
             </div>
             <hr>
             <div class="copyright">
-                <p> © <?php echo date('Y') ?> RC集约化管理平台 . All rights RoveCoder </p>
+                <p> © <?php echo date('Y') ?> FrameCoder集约化管理平台 . All rights 流浪码农 </p>
             </div>
         </div>
         <div class="xcpic">
