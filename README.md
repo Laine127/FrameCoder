@@ -1,5 +1,5 @@
 <p align="center">
-	<img alt="logo" src="https://framecoder.rovecoder.com/logo.png">
+	<img alt="logo" src="http://framecoder.rovecoder.com/logo.png">
 </p>
 <h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">FrameCoder</h1>
 <h4 align="center">基于WebMan开发的轻量级PHP站群、集约化快速开发框架</h4>
