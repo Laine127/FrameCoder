@@ -1,0 +1,33 @@
+:root {
+    --primary-color: #088178 /*2c7ef8*/
+}
+.layui-btn{background-color: #fff !important ;border: 1px solid #d2d2d2 !important;color:#5f5f5f !important }
+.layui-btn.layui-btn-primary {background-color:var(--primary-color) !important;color: #fff !important; border: 1px solid var(--primary-color) !important;}
+.layui-btn-primary:hover{color:#fff !important}
+.layui-slider-input-btn i:hover{color: var(--primary-color) !important;}
+.layui-layout-admin .layui-logo{color: var(--primary-color) !important;}
+.layui-bg-green{background-color: var(--primary-color) !important; } /*绿*/
+.layui-border-green{border-color: var(--primary-color) !important; color: var(--primary-color) !important;}
+.layui-font-green{color: var(--primary-color) !important;} /*绿*/
+.layui-btn-primary:hover{border-color: var(--primary-color) !important;}
+.layui-btn-group .layui-btn-primary:hover{ color: var(--primary-color) !important;}
+.layui-laypage a:hover{color: var(--primary-color) !important;}
+.layui-laypage .layui-laypage-curr .layui-laypage-em{ background-color: var( --primary-color) !important; }
+.layui-laypage input:focus,.layui-laypage select:focus{border-color: var(--primary-color) !important;}
+.layui-upload-drag .layui-icon{color: var(--primary-color) ;}
+.layui-upload-drag[lay-over]{border-color: var(--primary-color) !important}
+.layui-nav-tree .layui-nav-child dd.layui-this a{background-color: var(--primary-color) !important; }
+.layui-nav-tree .layui-nav-bar{background-color: var(--primary-color) !important;}
+.layui-tab-brief > .layui-tab-title .layui-this{color: var( --primary-color) !important;}
+.layui-slider-input-btn i:hover{color: var(--primary-color) !important;}
+.layui-laypage .layui-input:focus, .layui-laypage .layui-textarea:focus{border-color: var(--primary-color) !important; }
+.layui-form .layui-input:focus, .layui-form .layui-textarea:focus{border-color: var(--primary-color) !important; box-shadow: 0 0 0 3px rgba(192, 221, 248, 0.08);}
+.layui-input-wrap .layui-input:focus + .layui-input-split{border-color: var(--primary-color) !important;}
+.layui-form-select dl dd.layui-this {color:  var(--primary-color) !important;}
+.layui-form .layui-form-checked[lay-skin="primary"] > i{border-color: var(--primary-color) !important;background-color: var(--primary-color) !important;}
+.layui-form .layui-form-checkbox[lay-skin="primary"]:hover > i{border-color:  var(--primary-color); color: #fff;}
+.layui-form .layui-form-checked[lay-skin="primary"] > i{border-color:  var(--primary-color)!important; background-color:  var(--primary-color); }
+.layui-form .layui-form-radio:hover > *{color: var(--primary-color);}
+.layui-form .layui-form-radioed, .layui-form .layui-form-radioed > i, .layui-form .layui-form-radio:hover > *{color: var(--primary-color);}
+.layui-upload-drag .layui-icon{color: var(--primary-color) !important;}
+.layui-tab-brief > .layui-tab-title .layui-this::after, .layui-tab-brief > .layui-tab-more li.layui-this::after { border-bottom: 2px solid var(--primary-color) !important;}

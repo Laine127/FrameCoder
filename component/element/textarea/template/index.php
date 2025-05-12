@@ -1,0 +1,1 @@
+<textarea name="<?php echo $name ?>" class="layui-textarea"><?php echo isset($value) ? $value : '' ?></textarea>

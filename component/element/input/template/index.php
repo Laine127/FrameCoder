@@ -1,0 +1,2 @@
+
+<input type="text" class="layui-input" value="<?php echo isset($value) ? $value : '' ?>" name="<?php echo $name ?>" id="<?php echo isset($id) ? $id : $name ?>" <?php echo isset($attr) ? $attr : '' ?> />
