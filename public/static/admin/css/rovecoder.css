@@ -1,4 +1,4 @@
-@import url('//at.alicdn.com/t/c/font_4704192_md5k1jvn0hs.css');
+@import url('../font/iconfont.css');
 
 /*通用*/
 html,
@@ -552,14 +552,6 @@ a.primary {
     opacity: 1 !important;
 }
 
-/* 在线链接服务仅供平台体验和调试使用，平台不承诺服务的稳定性，企业客户需下载字体包自行发布使用并做好备份。
-@font-face {
-    font-family: 'iconfont';
-    
-    src: url('//at.alicdn.com/t/c/font_4704192_eiz9mhh5qk.woff2?t=1737124165377') format('woff2'),
-        url('//at.alicdn.com/t/c/font_4704192_eiz9mhh5qk.woff?t=1737124165377') format('woff'),
-        url('//at.alicdn.com/t/c/font_4704192_eiz9mhh5qk.ttf?t=1737124165377') format('truetype');
-} */
 
 .iconfont {
     font-family: "iconfont" !important;

@@ -21,7 +21,7 @@
                         <div class="layui-form-item">
                             <label class="layui-form-label">账号：</label>
                             <div class="layui-input-block" style="line-height: 30px;">
-                                <?php echo request()->userinfo['username']; ?>
+                                <?php echo request()->userinfo['username']; ?> <a class="primary" href="/uc/Logreg/logout" style="margin-left: 10px;">退出登录</a>
                             </div>
 
                         </div>
@@ -53,10 +53,12 @@
                             <label class="layui-form-label">积分：</label>
                             <div class="layui-input-block" style="line-height: 30px;">
                                 <?php echo request()->userinfo['integral']; ?>
-                                <a href="javascript:;" id="changepwd" class="primary" style="margin-left:15px">充值</a>
                             </div>
 
                         </div>
+
+
+                   
 
                     </form>
 

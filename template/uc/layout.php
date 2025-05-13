@@ -3,7 +3,7 @@
 
 <head>
     <title>
-        Rovecoder
+        <?php echo isset($SyscnfUcenterinfo) && $SyscnfUcenterinfo && $SyscnfUcenterinfo['ucentertitle'] ? $SyscnfUcenterinfo['ucentertitle'] : '用户中心' ?>
     </title>
     <meta charset="utf-8">
     <script src="/static/uc/lib/jquery/jquery.min.js"></script>
@@ -70,7 +70,8 @@
             font-weight: normal;
             padding-left: 40px;
         }
-        .layui-nav-tree .layui-nav-item > a .layui-nav-more{
+
+        .layui-nav-tree .layui-nav-item>a .layui-nav-more {
             padding: 0;
         }
     </style>
@@ -80,7 +81,18 @@
     <div class="rc-flex" style="height: 100%;">
         <div style="width: 200px;  border-right: 1px solid #eee;box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.1);min-height:100%">
             <div style="text-align: center;margin-top:15px;margin-bottom:15px">
-                <img src="/static/uc/images/logo.png" style="margin: 0 auto;" />
+
+                <?php if (isset($SyscnfUcenterinfo) && $SyscnfUcenterinfo && $SyscnfUcenterinfo['ucentertitle']) {
+                ?>
+                    <img src="/static/uc/images/logo.png" style="margin: 0 auto;" />
+                <?php
+                } else {
+                ?>
+                    <img src="<?php echo $SyscnfUcenterinfo['ucenterlogo'] ?>" style="margin: 0 auto;" />
+                <?php
+                } ?>
+
+
             </div>
 
 

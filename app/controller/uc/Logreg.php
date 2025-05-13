@@ -105,12 +105,7 @@ class Logreg
             );
             return $this->success();
         } else {
-
-            $bllSyscnfUcenter  = new BllSyscnfUcenter();
-            $SyscnfUcenterinfo = $bllSyscnfUcenter->find();
-
             View::assign('config', $config);
-            View::assign('SyscnfUcenterinfo', $SyscnfUcenterinfo);
             return view('/template/uc/frame/Logreg/index');
         }
     }

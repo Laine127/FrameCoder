@@ -1,5 +1,5 @@
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/gridstack.js/7.2.3/gridstack.min.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gridstack.js/7.2.3/gridstack-all.js"></script>
+<link rel="stylesheet" href="/static/admin/lib/gridstack/gridstack.min.css" />
+<script src="/static/admin/lib/gridstack/gridstack-all.js"></script>
 
 
 <style type="text/css">

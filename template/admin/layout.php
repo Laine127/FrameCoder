@@ -11,7 +11,7 @@ if (count(explode('/cnf/', get_controller())) > 1) {
 
 <head>
     <title>
-        FrameCoder集约化平台
+        FrameCoder(非可)集约化平台
     </title>
     <meta charset="utf-8">
     <script src="/static/admin/lib/jquery/jquery.min.js"></script>

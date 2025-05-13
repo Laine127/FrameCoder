@@ -14,6 +14,17 @@
     <link href="/static/uc/css/theme.css" rel="stylesheet">
     <link href="/static/uc/lib/layui/css/layui.css" rel="stylesheet">
     <link href="/static/uc/css/login.css" rel="stylesheet">
+    <style>
+        <?php
+        if (isset($SyscnfUcenterinfo) && $SyscnfUcenterinfo && $SyscnfUcenterinfo['welcomepic']) {
+        ?>.xcpic {
+            background-image: url('<?php echo $SyscnfUcenterinfo['welcomepic'] ?>');
+        }
+
+        <?php
+        }
+        ?>
+    </style>
 </head>
 
 <body>
@@ -279,7 +290,13 @@
                     data: data.field, // 默认写法
                     success: function(data) {
                         if (data.code == 0) {
-                            window.location.href = (refurl == '' || refurl == '/install/index/index' ? '/uc/Personal/index' : refurl);
+
+                            window.location.href = (refurl == '' ||
+                                    refurl.includes('/install/index/index') ||
+                                    refurl.includes('/uc/logreg/index') ||
+                                    refurl.includes('/uc/logreg/lougout')
+                                ) ?
+                                '/uc/Personal/index' : refurl;
                         } else {
 
                             toastr_error(data.message);
