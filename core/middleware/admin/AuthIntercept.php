@@ -53,7 +53,6 @@ class AuthIntercept implements MiddlewareInterface
                 $manageablesites = $this->verifySiteAuth();
                 $menuAuths = $this->verifyMenuAuth();
             } catch (Exception $ex) {
-                dump($ex);
                 //如果没找到权限 则跳转到第一个站点第一个菜单
 
                 // 设置Cache 加快速度

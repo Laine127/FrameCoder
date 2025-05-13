@@ -12,6 +12,17 @@
     <link href="/static/uc/css/theme.css" rel="stylesheet">
     <link href="/static/uc/lib/layui/css/layui.css" rel="stylesheet">
     <link href="/static/uc/css/login.css" rel="stylesheet">
+    <style>
+        <?php
+        if (isset($SyscnfUcenterinfo) && $SyscnfUcenterinfo && $SyscnfUcenterinfo['welcomepic']) {
+        ?>.xcpic {
+            background-image: url('<?php echo $SyscnfUcenterinfo['welcomepic'] ?>');
+        }
+
+        <?php
+        }
+        ?>
+    </style>
 </head>
 
 <body>

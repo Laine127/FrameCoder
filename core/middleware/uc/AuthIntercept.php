@@ -9,6 +9,7 @@ use Webman\Http\Response;
 use Webman\MiddlewareInterface;
 use app\bll\UserLogregConfig as BllUserLogregConfig;
 use Exception;
+use app\bll\SyscnfUcenter as BllSyscnfUcenter;
 
 class AuthIntercept implements MiddlewareInterface
 {
@@ -21,7 +22,10 @@ class AuthIntercept implements MiddlewareInterface
         $controller_class = strtolower(isset($controllers[1]) ? $controllers[1] : '');
 
 
-
+        if ($controller_group == 'uc') {
+            $this->getUcConfig();
+        }
+        
         if ($controller_group == 'uc' && $controller_class != 'logreg') {
             $this->chkUcOpen();
             if (!request()->session()->get('userinfo')) {
@@ -49,7 +53,9 @@ class AuthIntercept implements MiddlewareInterface
         $bllUcenterMenu = new BllUcenterMenu();
         $nowurl         = get_now_url();
         $nowmenu        = $bllUcenterMenu->findByUrl($nowurl);
-
+        if (!$nowmenu) {
+            throw new Exception('地址不存在', 404);
+        }
         //面包屑
         $crumb          = $bllUcenterMenu->getAncestorsAndSelf($nowmenu);
         if ($crumb[0]['type'] == 0) {
@@ -68,5 +74,13 @@ class AuthIntercept implements MiddlewareInterface
         if ($logregconfig['enableuc'] == -1) {
             throw new Exception('用户中心未开放');
         }
+    }
+
+
+    private function getUcConfig()
+    {
+        $bllSyscnfUcenter  = new BllSyscnfUcenter();
+        $SyscnfUcenterinfo = $bllSyscnfUcenter->find();
+        View::assign('SyscnfUcenterinfo', $SyscnfUcenterinfo);
     }
 }

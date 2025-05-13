@@ -237,8 +237,7 @@ $regex_arr = common_regex();
 </div>
 
 
-<!-- jsDelivr :: Sortable :: Latest (https://www.jsdelivr.com/package/npm/sortablejs) -->
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+<script src="/static/admin/lib/Sortable/Sortable.min.js"></script>
 
 <script>
     layui.use(function() {
