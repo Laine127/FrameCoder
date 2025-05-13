@@ -1,11 +1,11 @@
 <p align="center">
 	<img alt="logo" src="https://gitee.com/lotofbadcode/FrameCoder/raw/develop/logo.png">
 </p>
-<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">FrameCoder</h1>
+<h1 align="center" style="margin: 30px 0 30px; font-weight: bold;">FrameCoder（非可）</h1>
 <h4 align="center">基于WebMan开发的轻量级PHP站群、集约化快速开发框架</h4>
 
 ## 📝 名字的由来
-起因是自己的博客叫流浪码农（RoveCoder）,一时半会想不出名字，干脆后面的产品就以码农（Coder）结尾，既然这个是框架，那就叫FrameCoder（框架码农）吧。
+起因是自己的博客叫流浪码农（RoveCoder）,一时半会想不出名字，干脆后面的产品就以码农（Coder）结尾，既然这个是框架，那就叫FrameCoder（音译：非可，非你不可的寓意）吧。
 
 
 ## 📝 框架内置功能
