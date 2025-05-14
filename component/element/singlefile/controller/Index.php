@@ -39,7 +39,7 @@ class Index extends ElementBase
         $plugin = request()->elementinfo['plugin'] == '' ? 'frame'
             : request()->elementinfo['plugin'];
 
-        $uploadfloder = 'upload/' . $plugin . '/' . request()->elementinfo['controller'];
+        $uploadfloder = 'upload/' . $plugin;
 
         $targetDir = public_path() . '/' . $uploadfloder . '/temp/';  //存放临时文件夹
         $uploadDir = public_path() . '/' . $uploadfloder . '/';     //实际上传的文件夹

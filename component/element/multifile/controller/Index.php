@@ -38,22 +38,22 @@ class Index extends ElementBase
         $plugin = request()->elementinfo['plugin'] == '' ? 'frame'
             : request()->elementinfo['plugin'];
 
-        $uploadfloder = $plugin ;
+        $uploadfloder = $plugin;
 
 
-        $targetDir = public_path() . '/' . $uploadfloder . '/temp/';  //存放临时文件夹
-        $uploadDir = public_path() . '/' . $uploadfloder . '/';     //实际上传的文件夹
+        $targetDir = public_path() . '/upload/' . $uploadfloder . '/temp/';  //存放临时文件夹
+        $uploadDir = public_path() . '/upload/' . $uploadfloder . '/';     //实际上传的文件夹
 
         $cleanupTargetDir = true;      // Remove old files
         $maxFileAge       = 5 * 3600;  //Temp file age in seconds
         // Create target dir
         if (!file_exists($targetDir)) {
-            @mkdir($targetDir, 0777,true);
+            @mkdir($targetDir, 0777, true);
         }
 
         // Create target dir
         if (!file_exists($uploadDir)) {
-            @mkdir($uploadDir, 0777,true);
+            @mkdir($uploadDir, 0777, true);
         }
 
         $uploadfile = request()->file();

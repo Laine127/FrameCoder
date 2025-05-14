@@ -21,8 +21,6 @@ class UploadBase implements Iupload
         string $path = ''
     ) {
         //用插件和控制名作为目录
-        $plugin = get_plugin() == '' ? 'frame' : get_plugin();
-        $controllepath = str_replace('\\', '/', get_controller());
 
 
         $this->ext      = $ext;
