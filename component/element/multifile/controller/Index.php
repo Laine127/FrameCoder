@@ -43,7 +43,7 @@ class Index extends ElementBase
 
         $targetDir = public_path() . '/' . $uploadfloder . '/temp/';  //存放临时文件夹
         $uploadDir = public_path() . '/' . $uploadfloder . '/';     //实际上传的文件夹
-        dump($targetDir);
+
         $cleanupTargetDir = true;      // Remove old files
         $maxFileAge       = 5 * 3600;  //Temp file age in seconds
         // Create target dir
