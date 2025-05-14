@@ -94,7 +94,7 @@
         var <?php echo $name ?>_deep = <?php echo $vindx; ?>;
         upload.render({
             elem: '#<?php echo $name ?>',
-            url: '/element/multiimage/index/upload?token=<?php echo element_safe_token('multiimage') ?>',
+            url: '/element/multiimage/Index/upload?token=<?php echo element_safe_token('multiimage') ?>',
             multiple: true,
             field: '<?php echo $name ?>_file',
             before: function(obj) {

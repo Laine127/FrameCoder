@@ -5,11 +5,11 @@ namespace app\bll;
 use Exception;
 use support\Db;
 
-class SyscnfSave
+class SyscnfSafe
 {
     public function find(): null|array
     {
-        $data =  Db::table('frame_syscnf_save')
+        $data =  Db::table('frame_syscnf_safe')
             ->where('id', '>', 0)
             ->first();
         return $data === null ? [] : get_object_vars($data);
@@ -35,7 +35,7 @@ class SyscnfSave
      */
     public function add(array $data): int
     {
-        return Db::table('frame_syscnf_save')
+        return Db::table('frame_syscnf_safe')
             ->insertGetId($data);
     }
 
@@ -48,7 +48,7 @@ class SyscnfSave
      */
     public function edit(array $data, int $id): int
     {
-        return  Db::table('frame_syscnf_save')
+        return  Db::table('frame_syscnf_safe')
             ->where('id', $id)
             ->update($data);
     }
