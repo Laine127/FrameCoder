@@ -2,9 +2,6 @@
 <script src="/component/element/multifile/public/static/webuploader-0.1.5/webuploader.min.js"></script>
 
 
-
-
-
 <style>
     .webuploader-pick {
         background-color: var(--primary-color);
@@ -20,7 +17,6 @@
     }
 </style>
 <a id="picker_<?php echo $name ?>">选择文件</a>
-
 <table class="layui-table" id="table_<?php echo $name ?>">
     <thead>
         <tr>
@@ -43,7 +39,7 @@
                         </td>
                         <td><?php echo $val['size'] ?></td>
                         <td><i class="iconfont" style="color:green">&#xe63c; </i></td>
-                        
+
                         <td>
                             <a class="iconfont delfile<?php echo $name; ?>" style="padding-right:8px">&#xe607;</a>
 
@@ -160,6 +156,9 @@
 
             $(this).parent().parent().remove();
         });
+
+
+        
 
     });
 </script>

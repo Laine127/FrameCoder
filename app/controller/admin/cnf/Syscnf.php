@@ -4,7 +4,7 @@ namespace app\controller\admin\cnf;
 
 use app\bll\SyscnfUcenter as BllSyscnfUcenter;
 use app\bll\SyscnfUpload as BllSyscnfUpload;
-use app\bll\SyscnfSave as BllSyscnfSave;
+use app\bll\SyscnfSafe as BllSyscnfSafe;
 use core\controller\AdminBase;
 use Exception;
 use support\View;
@@ -19,8 +19,8 @@ class Syscnf extends AdminBase
         $bllSyscnfUcenter = new BllSyscnfUcenter();
         $ucentercnf       = $bllSyscnfUcenter->find();
 
-        $BllSyscnfSave = new BllSyscnfSave();
-        $savecnf       = $BllSyscnfSave->find();
+        $BllSyscnfSafe = new BllSyscnfSafe();
+        $savecnf       = $BllSyscnfSafe->find();
 
         View::assign('uploadcnf', $uploadcnf);
         View::assign('ucentercnf', $ucentercnf);
@@ -60,8 +60,8 @@ class Syscnf extends AdminBase
     {
         if (is_post()) {
             try {
-                $BllSyscnfSave = new BllSyscnfSave();
-                $BllSyscnfSave->save(request()->post());
+                $BllSyscnfSafe = new BllSyscnfSafe();
+                $BllSyscnfSafe->save(request()->post());
             } catch (Exception $ex) {
                 return $this->error($ex->getMessage());
             }

@@ -5,7 +5,7 @@ namespace core\middleware\admin;
 use Webman\MiddlewareInterface;
 use Webman\Http\Response;
 use Webman\Http\Request;
-use app\bll\SyscnfSave as BllSyscnfSave;
+use app\bll\SyscnfSafe as BllSyscnfSafe;
 use Exception;
 use Shopwwi\LaravelCache\Cache;
 
@@ -18,11 +18,11 @@ class SaveIntercept implements MiddlewareInterface
     {
         if (strtolower(explode('/', get_controller())[0]) == 'admin') {
 
-            $frame_syscnf_save = Cache::get('frame_syscnf_save');
+            $frame_syscnf_save = Cache::get('frame_syscnf_safe');
             if (!$frame_syscnf_save) {
-                $bllSyscnfSave     = new BllSyscnfSave();
-                $frame_syscnf_save = $bllSyscnfSave->find();
-                Cache::add('frame_syscnf_save', $frame_syscnf_save);
+                $BllSyscnfSafe     = new BllSyscnfSafe();
+                $frame_syscnf_safe = $BllSyscnfSafe->find();
+                Cache::add('frame_syscnf_safe', $frame_syscnf_safe);
             }
 
             if ($frame_syscnf_save) {
