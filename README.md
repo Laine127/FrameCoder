@@ -27,8 +27,10 @@
 
 ## 🌐 框架官网和使用手册 
 
-官网地址：[点我进入](http://framecoder.rovecoder.com)
+官网地址：[点我进入](http://fc.rovecoder.com)
 
-文档地址：[点我进入](http://doc.rovecoder.com)
+使用地址（持续更新中）：[点我进入](http://docx.rovecoder.com/app_cms_page/9/1)
+
+二次开发地址（持续更新中）：[点我进入](http://docx.rovecoder.com/app_cms_page/9/1)
 
 ## 演示图片
