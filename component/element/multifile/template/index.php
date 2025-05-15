@@ -56,7 +56,7 @@
         ?>
     </tbody>
 </table>
-
+<script src="/static/admin/lib/Sortable/Sortable.min.js"></script>
 <script>
     layui.use(function() {
         var form = layui.form;

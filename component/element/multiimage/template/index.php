@@ -60,7 +60,7 @@
         </div>
     </blockquote>
 </div>
-
+<script src="/static/admin/lib/Sortable/Sortable.min.js"></script>
 <script>
     layui.use(function() {
         var upload = layui.upload;

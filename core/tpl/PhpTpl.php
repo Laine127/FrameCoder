@@ -6,17 +6,16 @@ use Exception;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use ReflectionClass;
 use Shopwwi\LaravelCache\Cache;
-
+use support\Db;
 
 class PhpTpl
 {
 
 
-    public static function find() {}
-
-    public static function select() {}
-
-    public static function query(string $sql) {}
+    public static function query(string $sql)
+    {
+        return Db::query($sql);
+    }
 
 
     /**

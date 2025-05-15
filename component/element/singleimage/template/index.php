@@ -8,7 +8,7 @@
 </div>
 <input type="hidden" value="<?php echo isset($value) && $value ? $value : '' ?>" name="<?php echo $name ?>" id="<?php echo $name ?>" />
 
-<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
 <script>
     layui.use(function() {
 
