@@ -15,7 +15,6 @@ class Index extends ElementBase
     public function index(...$param)
     {
         return $this->view($param);
-        
     }
 
     public function upload()
@@ -28,7 +27,9 @@ class Index extends ElementBase
 
             case 'uploadimage':
                 try {
-                    $uploadImage = new UploadImage();
+                    $uploadImage = new UploadImage(
+                        path: (get_plugin() == '' ? 'frame' : get_plugin()),
+                    );
                     $result = $uploadImage->upload();
                     return json([
                         "state"    => "SUCCESS",       //上传状态，上传成功时必须返回"SUCCESS"

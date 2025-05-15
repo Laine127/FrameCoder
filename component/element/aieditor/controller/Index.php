@@ -23,7 +23,9 @@ class Index extends ElementBase
     {
         try {
 
-            $uploadImage = new UploadImage();
+            $uploadImage = new UploadImage(
+                path: (get_plugin() == '' ? 'frame' : get_plugin()),
+            );
             $res = $uploadImage->upload();
             return json([
                 'errorCode' => 0,
