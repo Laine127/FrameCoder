@@ -1,4 +1,4 @@
-<link type="text/css" rel="stylesheet" href="<?php echo get_component_static_path();?>aieditor/static/style.css">
+<link type="text/css" rel="stylesheet" href="<?php echo get_component_static_path(); ?>aieditor/static/style.css">
 <script type="module">
     import {
         AiEditor
@@ -33,18 +33,25 @@
                 },
             },
         },
-        ai: {
-            models: {
-                <?php echo $editorconfig['model'] ?>: {
-                    appId: "<?php echo $editorconfig['appId'] ?>",
-                    apiKey: "<?php echo $editorconfig['apiKey'] ?>",
-                    apiSecret: "<?php echo $editorconfig['apiSecret'] ?>",
-                    version: '<?php echo $editorconfig['version'] ?>'
-                }
+
+        <?php if ($editorconfig['model']) {
+        ?>
+
+            ai: {
+                models: {
+                    <?php echo $editorconfig['model'] ?>: {
+                        appId: "<?php echo $editorconfig['appId'] ?>",
+                        apiKey: "<?php echo $editorconfig['apiKey'] ?>",
+                        apiSecret: "<?php echo $editorconfig['apiSecret'] ?>",
+                        version: '<?php echo $editorconfig['version'] ?>'
+                    }
+                },
+                bubblePanelEnable: true,
+                bubblePanelModel: "auto",
             },
-            bubblePanelEnable: true,
-            bubblePanelModel: "auto",
-        },
+        <?php
+        } ?>
+
     })
 
     aiEditor.insert(`<?php echo isset($value) ? $value  : '' ?>`);
