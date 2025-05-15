@@ -31,7 +31,7 @@
                             <?php
                             foreach ($cates as $cate) {
                             ?>
-                                <option value="<?php echo $cate['id']?>" <?php echo $menuinfo['cid'] == $cate['id'] ? 'selecteds' : '' ?>><?php echo $cate['title']; ?></option>
+                                <option value="<?php echo $cate['id']?>" <?php echo $menuinfo['cid'] == $cate['id'] ? 'selected' : '' ?>><?php echo $cate['title']; ?></option>
                             <?php
                             }
                             ?>
