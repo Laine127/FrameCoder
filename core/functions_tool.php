@@ -99,7 +99,7 @@ if (!function_exists('pic_crop')) {
 }
 
 
-if (!function_exists('pic_crop_nocrop')) {
+if (!function_exists('pic_crop_noscale')) {
     /**
      *  图片裁剪(不缩放成裁剪) 仅public目录有效
      *
@@ -108,7 +108,7 @@ if (!function_exists('pic_crop_nocrop')) {
      * @param integer $h
      * @return string
      */
-    function pic_crop_nocrop(string $imgpath, int $w, int $h): string
+    function pic_crop_noscale(string $imgpath, int $w, int $h): string
     {
         if (trim($imgpath) == '' || !file_exists(public_path() . $imgpath)) {
             return $imgpath;
@@ -214,16 +214,3 @@ if (!function_exists('common_regex')) {
 }
 
 
-if (!function_exists('is_json')) {
-    /**
-     * 判断是否是JSON
-     *
-     * @param string $jsonstr
-     * @return boolean
-     */
-    function is_json(string $jsonstr): bool
-    {
-        json_decode($jsonstr);
-        return (json_last_error() == JSON_ERROR_NONE);
-    }
-}
