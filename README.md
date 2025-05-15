@@ -47,8 +47,11 @@
 
 具体详情请查看官网
 
+## 👩 交流群
+![QQ交流群](https://fc.rovecoder.com/static/home/mainsite/assets/images/qqgroup.png)
 
-## 演示图片
+
+## 💌 演示图片
 ![示例图片](https://fc.rovecoder.com/upload/demoshow/1.png)
 
 ![示例图片](https://fc.rovecoder.com/upload/demoshow/2.png)
