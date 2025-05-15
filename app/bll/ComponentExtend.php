@@ -248,12 +248,7 @@ class ComponentExtend
             //移除文件夹
             FileHelper::delDir($extendpath);
 
-            //侦听扩展卸载hook
-            Event::dispatch('framecoder.hook', [
-                'ident' => 'frame_extend_unInstall', //钩子标识
-                'data'  => $extend
-            ]);
-
+         
             Db::commit();
         } catch (Throwable $ex) {
             Db::rollBack();
