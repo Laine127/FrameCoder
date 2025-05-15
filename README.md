@@ -43,7 +43,7 @@
 
 具体详情请查看官网
 
-## 📝 交流群
+## 👩 交流群
 ![QQ交流群](https://fc.rovecoder.com/static/home/mainsite/assets/images/qqgroup.png)
 
 
