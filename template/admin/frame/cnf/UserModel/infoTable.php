@@ -43,15 +43,15 @@
                             <tr>
                                 <td><?php echo $table['title'] ?></td>
                                 <td><?php echo $table['name'] ?></td>
-                           
+
                                 <td class="<?php echo $table['multiline'] == 1 ? 'rc-text-color-success' : '' ?>"><?php echo $table['multiline'] == 1 ? '是' : '否' ?></td>
                                 <td class="<?php echo $table['improve'] == 1 ? 'rc-text-color-success' : '' ?>"><?php echo $table['improve'] == 1 ? '是' : '否' ?></td>
 
                                 <td>
                                     <div class="rc-opbar">
                                         <a class="info managefield" tableid="<?php echo  $table['id']; ?>"><i class="iconfont">&#xe612;</i> 字段</a>
-                                        <a class="info"><i class="iconfont">&#xe606;</i> 编辑</a>
-                                        <a class="error delete"><i class="iconfont">&#xe636;</i> 删除 </a>
+                                        <a class="info" href="/admin/cnf/UserModel/editInfoTable?tableid=<?php echo $table['id'] ?>"><i class="iconfont">&#xe606;</i> 编辑</a>
+                                        <a class="error delete" tableid="<?php echo $table['id'] ?>"><i class="iconfont">&#xe636;</i> 删除 </a>
                                     </div>
                                 </td>
                             </tr>
@@ -89,6 +89,37 @@
                 content: '/admin/cnf/UserModel/infoFieldManage?tableid=' + tableid
             });
         });
+
+        $('.delete').click(function() {
+            var tableid = $(this).attr('tableid');
+            layer.confirm('确定要删除么？', {
+                icon: 3
+            }, function() {
+                $.ajax({
+                    url: '/admin/cnf/UserModel/delInfoTable?tableid=' + tableid, //请求路径
+                    type: "POST", //请求方式
+                    success: function(data) {
+                        if (data.code == 0) {
+                            window.location.reload();
+                        } else {
+                            toastr_error(data.message);
+                        }
+                        layer.closeAll();
+                    },
+                    error: function() {
+                        layer.closeAll();
+                    },
+
+                });
+
+
+            }, function() {
+
+
+
+            });
+
+        })
 
 
     });

@@ -140,4 +140,37 @@ class UserModel extends AdminBase
             return $this->view(frame: false);
         }
     }
+
+    public function editInfoTable()
+    {
+        $tableid      = request()->get('tableid');
+        $bllUserTable = new BllUserTable();
+        if (request()->isPost()) {
+            try {
+                $bllUserTable->edit($tableid, request()->post());
+            } catch (Exception $ex) {
+                return $this->error($ex->getMessage());
+            }
+            return $this->success();
+        } else {
+
+
+            $tableinfo    = $bllUserTable->find($tableid);
+
+            View::assign('tableinfo', $tableinfo);
+            return $this->view();
+        }
+    }
+
+    public  function delInfoTable()
+    {
+        $tableid      = request()->get('tableid');
+        $bllUserTable = new BllUserTable();
+        try {
+            $bllUserTable->delete($tableid);
+        } catch (Exception $ex) {
+            return $this->error($ex->getMessage());
+        }
+        return $this->success();
+    }
 }
