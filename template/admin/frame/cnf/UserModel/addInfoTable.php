@@ -85,7 +85,7 @@
                 success: function(data) {
                     if (data.code == 0) {
                         toastr_success("添加成功", function() {
-                            window.parent.location.reload();
+                            window.location.href = "/admin/cnf/UserModel/infoTable";
                         });
                     } else {
                         toastr_error(data.message);
@@ -99,7 +99,7 @@
         });
 
 
-       
+
 
     });
 </script>
