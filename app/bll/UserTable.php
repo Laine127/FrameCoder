@@ -120,4 +120,68 @@ class UserTable
         return Db::table('frame_user_table')
             ->insertGetId($data);
     }
+
+
+    /**
+     * 修改
+     *
+     * @param integer $id
+     * @param array $data
+     * @return integer
+     */
+    public  function edit(int $id, array $data): int
+    {
+        $ValidateUserTable = new ValidateUserTable();
+        if (!$ValidateUserTable->check($data)) {
+            throw new Exception($ValidateUserTable->getSimpleError());
+        }
+
+        $data['name'] = $data['tablepre'] . $data['name'];
+        unset($data['tablepre']);
+
+        $tableinfo = $this->findByName($data['name']);
+
+        if ($tableinfo && $tableinfo['id'] != $id) {
+            throw new Exception('表已经存在');
+        }
+
+        $realtablename = getDatabasePrefix() . $data['name'];
+
+        if (Schema::tableExists($realtablename)) {
+            throw new Exception('表已经存在');
+        }
+
+        $oldtableinfo = $this->find($id);
+
+        if ($oldtableinfo['name'] != $data['name']) {
+            //修改表
+            Db::schema()->table($oldtableinfo['name'], function (Blueprint $table) use ($data) {
+                $table->rename($data['name']);
+            });
+        }
+
+        return Db::table('frame_user_table')
+            ->where('id', '=', $id)
+            ->update($data);
+    }
+
+    /**
+     * 删除
+     *
+     * @param integer $id
+     * @return integer
+     */
+    public function delete(int $id):int
+    {
+
+        //删除表
+        $oldtableinfo = $this->find($id);
+        Db::schema()->table($oldtableinfo['name'], function (Blueprint $table) {
+            $table->drop();
+        });
+
+        return Db::table('frame_user_table')
+            ->where('id', '=', $id)
+            ->delete();
+    }
 }
