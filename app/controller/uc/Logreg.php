@@ -3,8 +3,7 @@
 namespace app\controller\uc;
 
 use app\bll\Admin as BllAdmin;
-use app\bll\SyscnfSave as BllSyscnfSave;
-use app\bll\SyscnfUcenter as BllSyscnfUcenter;
+use app\bll\SyscnfSafe as BllSyscnfSafe;
 use app\bll\User as BllUser;
 use app\bll\UserField as BllUserField;
 use app\bll\UserLogregConfig as BllUserLogregConfig;

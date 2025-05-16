@@ -95,8 +95,8 @@ class UserLoginlog
      */
     public function LoginErrorLock(string $userorphone, int $logintype): bool
     {
-        $bllSyscnfSave = new SyscnfSave();
-        $cnfsave       = $bllSyscnfSave->find();
+        $bllSyscnfSafe = new SyscnfSafe();
+        $cnfsave       = $bllSyscnfSafe->find();
         if (
             $cnfsave
             && $cnfsave['loginerrcount'] > 0
