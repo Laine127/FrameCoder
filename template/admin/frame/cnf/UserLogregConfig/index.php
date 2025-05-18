@@ -22,14 +22,7 @@ use app\enum\LogRegType;
 
 
 
-                    <div class="layui-form-item">
-                        <label class="layui-form-label">启用用户中心</label>
-                        <div class="layui-input-block">
-                            <input type="radio" autocomplete="off" <?php echo isset($config['enableuc']) && $config['enableuc'] == 1 ? 'checked' : '' ?> name="enableuc" lay-verify="required" value="1" class="layui-input" title="是" lay-filter="enableuc">
-                            <input type="radio" autocomplete="off" <?php echo isset($config['enableuc']) && $config['enableuc'] == -1 ? 'checked' : '' ?> name="enableuc" lay-verify="required" value="-1" class="layui-input" title="否" lay-filter="enableuc">
-                        </div>
-                    </div>
-
+               
                     <div class="layui-form-item">
                         <label class="layui-form-label">开放注册 <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="关闭注册后面的设置不起作用" style=" color: #7D8388;"></i> </label>
                         <div class="layui-input-block">

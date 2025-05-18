@@ -21,13 +21,17 @@ class AuthIntercept implements MiddlewareInterface
         $controller_group = strtolower(isset($controllers[0]) ? $controllers[0] : '');
         $controller_class = strtolower(isset($controllers[1]) ? $controllers[1] : '');
 
-
+        $SyscnfUcenterinfo = [];
         if ($controller_group == 'uc') {
-            $this->getUcConfig();
+            $SyscnfUcenterinfo = $this->getUcConfig();
         }
-        
+
         if ($controller_group == 'uc' && $controller_class != 'logreg') {
-            $this->chkUcOpen();
+
+            if ($SyscnfUcenterinfo && $SyscnfUcenterinfo['enableuc'] == -1) {
+                throw new Exception('用户中心未开放');
+            }
+
             if (!request()->session()->get('userinfo')) {
                 if (request()->isAjax()) {
                 } else {
@@ -67,14 +71,6 @@ class AuthIntercept implements MiddlewareInterface
     }
 
 
-    private function chkUcOpen()
-    {
-        $bllUserLogregConfig = new BllUserLogregConfig();
-        $logregconfig        = $bllUserLogregConfig->find();
-        if ($logregconfig['enableuc'] == -1) {
-            throw new Exception('用户中心未开放');
-        }
-    }
 
 
     private function getUcConfig()
@@ -82,5 +78,6 @@ class AuthIntercept implements MiddlewareInterface
         $bllSyscnfUcenter  = new BllSyscnfUcenter();
         $SyscnfUcenterinfo = $bllSyscnfUcenter->find();
         View::assign('SyscnfUcenterinfo', $SyscnfUcenterinfo);
+        return $SyscnfUcenterinfo;
     }
 }
