@@ -280,6 +280,8 @@
                                     <td class="<?php echo $b ? 'chksuccess' : 'chkfail' ?>"> <?php echo $b ? '√' : '×' ?> </td>
                                 </tr>
 
+                       
+
                                 <tr>
                                     <?php $b = is_writable(base_path() . '/.env'); ?>
                                     <td>根目录.ENV配置文件可写</td>

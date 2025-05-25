@@ -73,6 +73,7 @@ class AdminMenu
                 return $query->whereIn('ident',  $ident);
             })
             ->orderBy('sort')
+            ->orderBy('id')
             ->get($fields)
             ->map(function ($value) {
                 return (array)$value;
