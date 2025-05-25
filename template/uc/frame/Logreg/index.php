@@ -292,6 +292,7 @@
                         if (data.code == 0) {
 
                             window.location.href = (refurl == '' ||
+                                    refurl.includes('/install') ||
                                     refurl.includes('/install/index/index') ||
                                     refurl.includes('/uc/logreg/index') ||
                                     refurl.includes('/uc/logreg/lougout')
