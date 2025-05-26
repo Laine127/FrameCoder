@@ -8,7 +8,7 @@ return [
     'email'   => '',
     'qq'      => '',
     'version' => '1.0.0',
-    'url' => '//framecoder.rovecoder.com/app_cms_page/13/6',
+    'url' => '//fc.rovecoder.com/app_cms_page/13/6',
     'upgrade' => 'http://frameupgrade.rovecoder.com/extend/upgrade/tencentsms.txt',
     'method' => [
         [
