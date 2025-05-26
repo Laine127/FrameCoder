@@ -140,7 +140,6 @@ class pluginExport extends Command
                 $sqlstr .= $res[0][1] . ';' . PHP_EOL;
 
 
-
                 $query      = 'select * from `' . $table . '` ';
                 $valuers    = $pdo->query($query);
                 $valueres   = $valuers->fetchAll(PDO::FETCH_NUM);
@@ -167,6 +166,11 @@ class pluginExport extends Command
                 if (file_exists($path . '/install.sql')) {
                     $sqlstr = file_get_contents($path . '/install.sql') . $sqlstr;
                 }
+
+
+                //替换表前缀
+                $sqlstr = str_replace('`' . $prefix, '`{{prefix}}', $sqlstr);
+
                 file_put_contents(
                     $path . '/install.sql',
                     $sqlstr
