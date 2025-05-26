@@ -79,7 +79,7 @@
                 offset: 'r',
                 move: false,
                 anim: 'slideLeft', // 从右往左
-                area: ['600px', '100%'],
+                area: ['800px', '100%'],
                 shade: 0.1,
                 title: '设置站点超级管理员',
                 id: 'ID-demo-layer-direction-r',

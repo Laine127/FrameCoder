@@ -3,7 +3,6 @@
 namespace app\controller\uc;
 
 use app\bll\Admin as BllAdmin;
-use app\bll\SyscnfSafe as BllSyscnfSafe;
 use app\bll\User as BllUser;
 use app\bll\UserField as BllUserField;
 use app\bll\UserLogregConfig as BllUserLogregConfig;
@@ -15,6 +14,7 @@ use Webman\Event\Event;
 use Webman\Captcha\CaptchaBuilder;
 use  app\bll\UserLoginlog as BllUserLoginlog;
 use core\middleware\uc\RegClosedIntercept;
+use hulang\tool\StrHelper;
 use support\annotation\Middleware;
 
 
@@ -102,7 +102,22 @@ class Logreg
                 accounttype: 1,
                 status: 1
             );
-            return $this->success();
+
+            //设置登录后的跳转地址
+            $referer = strtolower(request()->header('referer', ''));
+            $tourl     = $referer;
+            if (StrHelper::Contains($referer,   [
+                '/install',
+                '/uc/logreg',
+            ])) {
+                if ($isadmin) {
+                    $tourl = '/';
+                }
+            }
+            return $this->success([
+                'tourl' => $tourl
+            ]);
+
         } else {
             View::assign('config', $config);
             return view('/template/uc/frame/Logreg/index');

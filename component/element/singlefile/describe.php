@@ -8,6 +8,6 @@ return [
     'email'   => 'Email:hot12121212@163.com',
     'qq'      => '3359964266',
     'url'     => '',
-    'url' => '//framecoder.rovecoder.com/app_cms_page/14/18',
+    'url' => '//fc.rovecoder.com/app_cms_page/14/18',
     'upgrade' => 'http://frameupgrade.rovecoder.com/element/upgrade/singlefile.txt'
 ];

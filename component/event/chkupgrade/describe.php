@@ -12,7 +12,7 @@ return [
     'email'    => 'hot12121212@163.com',
     'qq'       => '',
     'version'  => '1.0.0',
-    'url' => '//framecoder.rovecoder.com/app_cms_page/30/21',
+    'url' => '//fc.rovecoder.com/app_cms_page/30/21',
     'upgrade' => 'http://frameupgrade.rovecoder.com/event/upgrade/chkupgrade.txt',
     'method' => [
         [

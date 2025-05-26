@@ -27,6 +27,15 @@
                             <form class="layui-form" action="">
 
                                 <div class="layui-form-item">
+                                    <label class="layui-form-label">启用用户中心</label>
+                                    <div class="layui-input-block">
+                                        <input type="radio" autocomplete="off" <?php echo isset($ucentercnf['enableuc']) && $ucentercnf['enableuc'] == 1 ? 'checked' : '' ?> name="enableuc" lay-verify="required" value="1" class="layui-input" title="是" lay-filter="enableuc">
+                                        <input type="radio" autocomplete="off" <?php echo isset($ucentercnf['enableuc']) && $ucentercnf['enableuc'] == -1 ? 'checked' : '' ?> name="enableuc" lay-verify="required" value="-1" class="layui-input" title="否" lay-filter="enableuc">
+                                    </div>
+                                </div>
+
+
+                                <div class="layui-form-item">
                                     <label class="layui-form-label">登录页标题 <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="可能会搭建一个多站点的集群系统，用户中心共用，这里可以单独为登录窗口起一个通用的名称"></i></label>
                                     <div class="layui-input-block">
                                         <input type="text" name="logintitle" value="<?php echo isset($ucentercnf['logintitle']) ? $ucentercnf['logintitle'] : '' ?>" class="layui-input">

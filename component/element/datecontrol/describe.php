@@ -7,7 +7,7 @@ return [
     'wx'      => 'daimayongyi',
     'email'   => 'Email:hot12121212@163.com',
     'qq'      => '3359964266',
-    'url'     => '//framecoder.rovecoder.com/app_cms_page/14/10',
+    'url'     => '//fc.rovecoder.com/app_cms_page/14/10',
     'upgrade' => 'http://frameupgrade.rovecoder.com/element/upgrade/datecontrol.txt',
     'polymorphic' => [
         1 => '日期选择器',

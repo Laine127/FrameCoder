@@ -8,7 +8,7 @@ return [
     'wx'          => 'daimayongyi',
     'email'       => 'Email:hot12121212@163.com',
     'qq'          => '3359964266',
-    'url'         => '//framecoder.rovecoder.com/app_cms_page/14/8',
+    'url'         => '//fc.rovecoder.com/app_cms_page/14/8',
     'upgrade' => 'http://frameupgrade.rovecoder.com/element/upgrade/ueditor.txt',
     'polymorphic' => [
         1 => '完整模式',

@@ -14,21 +14,15 @@ use app\enum\LogRegType;
 <div class="rightcontent rc-bg-grey">
     <div class="rc-pagepadding">
         <div class=" rc-pannel ">
-
+            <div class=" rc-pannel-header rc-pagepadding rc-bold">
+                用户登录注册相关配置
+                <a style="font-weight:500;margin-left:10px" class="primary" href="/admin/cnf/Syscnf/index" target="_blank"> 请先配置用户中心相关参数</a>
+            </div>
 
             <div class="rc-pannel-body layui-form rc-pagepadding">
+
+
                 <form class="layui-form" action="">
-
-
-
-
-                    <div class="layui-form-item">
-                        <label class="layui-form-label">启用用户中心</label>
-                        <div class="layui-input-block">
-                            <input type="radio" autocomplete="off" <?php echo isset($config['enableuc']) && $config['enableuc'] == 1 ? 'checked' : '' ?> name="enableuc" lay-verify="required" value="1" class="layui-input" title="是" lay-filter="enableuc">
-                            <input type="radio" autocomplete="off" <?php echo isset($config['enableuc']) && $config['enableuc'] == -1 ? 'checked' : '' ?> name="enableuc" lay-verify="required" value="-1" class="layui-input" title="否" lay-filter="enableuc">
-                        </div>
-                    </div>
 
                     <div class="layui-form-item">
                         <label class="layui-form-label">开放注册 <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="关闭注册后面的设置不起作用" style=" color: #7D8388;"></i> </label>
@@ -36,6 +30,8 @@ use app\enum\LogRegType;
                             <input type="radio" autocomplete="off" checked name="openreg" <?php echo isset($config['openreg']) && $config['openreg'] == 1 ? 'checked' : '' ?> lay-verify="required" value="1" class="layui-input" title="开放" lay-filter="required">
                             <input type="radio" autocomplete="off" name="openreg" <?php echo isset($config['openreg']) && $config['openreg'] == -1 ? 'checked' : '' ?> lay-verify="required" value="-1" class="layui-input" title="关闭" lay-filter="required">
                         </div>
+
+
                     </div>
 
 
