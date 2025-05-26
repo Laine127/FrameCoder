@@ -27,6 +27,7 @@ class Task
                 (!file_exists($cronLockFile) || $init)
                 && !file_exists(base_path() . '/install.lock')
             ) {
+                
                 // 创建锁文件，加锁防止重复加载定时任务
                 file_put_contents($cronLockFile, '');
                 // 标记初始化已完成
@@ -63,7 +64,6 @@ class Task
                             $method->invoke($instance, []);
                         }
                         // 输出当前时间
-                        echo date('Y-m-d H:i:s') . "\n";
                     });
                 }
             }

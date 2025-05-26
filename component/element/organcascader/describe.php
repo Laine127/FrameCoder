@@ -8,7 +8,7 @@ return [
     'wx'      => 'daimayongyi',
     'email'   => 'Email:hot12121212@163.com',
     'qq'      => '3359964266',
-    'url'     => '//framecoder.rovecoder.com/app_cms_page/14/1',
+    'url'     => '//fc.rovecoder.com/app_cms_page/14/1',
     'upgrade' => 'http://frameupgrade.rovecoder.com/element/upgrade/organcascader.txt',
     'polymorphic' => [
         1 => '仅最后一级可选(全部)',

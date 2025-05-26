@@ -77,7 +77,7 @@
                                             break;
 
                                         case 3:
-                                            echo '每' . $task->day . '天' . date('H时i分', $task->time);
+                                            echo '每' . $task->day . '天' . date('H时i分', strtotime( $task->time));
                                             break;
                                         case 4:
                                             $weekinfo = ['日',  '一', '二', '三', '四', '五', '六'];

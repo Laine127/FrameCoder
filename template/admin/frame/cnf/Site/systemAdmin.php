@@ -72,13 +72,18 @@
                             <div class="rc-flex-vertical-center rc-searchbox">
 
                                 <div class="layui-inline ">
-                                    <label class="layui-form-label">用户名/手机</label>
+                                    <label class="layui-form-label">用户名</label>
                                     <div class="layui-input-inline ">
-                                        <input type="text" name="username_phone" id="username_phone" placeholder="" value="" autocomplete="off" class="layui-input">
+                                        <input type="text" name="username" id="username" placeholder="" value="" autocomplete="off" class="layui-input">
                                     </div>
                                 </div>
 
-
+                                <div class="layui-inline ">
+                                    <label class="layui-form-label">手机</label>
+                                    <div class="layui-input-inline ">
+                                        <input type="text" name="phone" id="phone" placeholder="" value="" autocomplete="off" class="layui-input">
+                                    </div>
+                                </div>
                                 <div class="layui-inline">
                                     <div class="layui-form-label">
                                         <button type="button" class="layui-btn layui-btn-sm layui-btn-primary" id="searchuser"><i class="iconfont">&#xeafe;</i> 搜索</button>
