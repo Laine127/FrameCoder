@@ -26,7 +26,10 @@ class AuthIntercept implements MiddlewareInterface
             $SyscnfUcenterinfo = $this->getUcConfig();
         }
 
-        if ($controller_group == 'uc' && $controller_class != 'logreg') {
+        if (
+            $controller_group == 'uc'
+            && $controller_class != 'logreg'
+        ) {
 
             if ($SyscnfUcenterinfo && $SyscnfUcenterinfo['enableuc'] == -1) {
                 throw new Exception('用户中心未开放');

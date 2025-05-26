@@ -102,7 +102,8 @@ class Site extends AdminBase
                 case 'seluser':
                     $bllUser = new BllUser();
                     $users = $bllUser->paginator(
-                        username_phone: request()->get('username_phone', '')
+                        username: request()->get('username', ''),
+                        phone: request()->get('phone', '')
                     );
                     return $this->success(['users' => $users->items(), 'total' => $users->total()]);
                     break;
