@@ -6,6 +6,6 @@ return [
     'desc'    => '显示登录后的用户名，IP地址，时间等',
     'author'  => '流浪码农',
     'contact' => 'Email:hot12121212@163.com',
-    'url'     => '//framecoder.rovecoder.com/app_cms_page/31/22',
+    'url'     => '//fc.rovecoder.com/app_cms_page/31/22',
     'upgrade' => 'http://frameupgrade.rovecoder.com/widget/upgrade/admin/logininfo.txt'
 ];

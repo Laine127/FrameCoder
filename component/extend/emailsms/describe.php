@@ -8,7 +8,7 @@ return [
     'email'   => '3359964266@qq.com',
     'qq'      => '3359964266',
     'version' => '1.0.0',
-    'url'     => '//framecoder.rovecoder.com/app_cms_page/13/7',
+    'url'     => '//fc.rovecoder.com/app_cms_page/13/7',
     'upgrade' => 'http://frameupgrade.rovecoder.com/extend/upgrade/emailsms.txt',
     'method'  => [
         [
