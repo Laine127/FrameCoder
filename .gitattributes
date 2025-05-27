@@ -1,5 +1,4 @@
 .env merge=ours 
-.gitignore merge=ours 
 /vendor merge=ours
 /vendor/* merge=ours
 /template/install/install.php merge=ours
