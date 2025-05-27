@@ -194,7 +194,7 @@ class Index extends ElementBase
             $size = filesize($uploadDir . '/' . $fileName);
             return json_encode([
                 'jsonrpc' => '2.0',
-                'path'    => '/' . $uploadfloder . '/' . $fileName,
+                'path'    => '/upload/' . $uploadfloder . '/' . $fileName,
                 'size'    => format_bytes($size)
             ]);
         }
