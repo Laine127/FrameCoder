@@ -2,6 +2,7 @@
 /.idea
 /.vscode
 /vendor
+/vendor/*
 /plugin
 *.log
 .env
