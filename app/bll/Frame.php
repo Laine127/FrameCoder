@@ -102,11 +102,11 @@ class Frame
     {
         if (file_exists($sqlfile)) {
             try {
-                if (file_exists($sqlfile)) {
-                    $sql = file_get_contents($sqlfile);
-                    if (trim($sql) != '') {
-                        Db::unprepared($sql);
-                    }
+
+                $sql = file_get_contents($sqlfile);
+                if (trim($sql) != '') {
+                    $sql = str_replace('{{prefix}}', getDatabasePrefix(), $sql);
+                    Db::unprepared($sql);
                 }
             } catch (Exception $ex) {
                 throw $ex;
