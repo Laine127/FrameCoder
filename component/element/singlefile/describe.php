@@ -1,7 +1,7 @@
 <?php
 return [
     'title'   => '单文件上传',
-    'version' => '1.0.0',
+    'version' => '1.0.1',
     'desc'    => '基于webuploader上传组件的多文件上传,支持大文件上传，支持对文件下载权限控制',
     'author'  => '流浪码农',
     'wx'      => 'daimayongyi',

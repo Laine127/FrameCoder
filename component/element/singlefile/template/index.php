@@ -143,16 +143,27 @@
             // 具体逻辑...
         });
         uploader_<?php echo $name; ?>.on('uploadSuccess', function(file, response) {
-            $('#size_' + file.id).html(response.size);
-            $('#size_' + file.id + '_hide').val(response.size);
-            $('#path_' + file.id + '_hide').val(response.path);
-            $('#Progress_' + file.id).html('<i class="iconfont" style="color:green">&#xe63c; </i>');
+
+            if (typeof(response.error) != 'undefined') {
+                $('#size_' + file.id).parent().remove();
+                if (typeof toastr_error === 'function') {
+                    toastr_error(response.error.message);
+                } else {
+                    alert(response.error.message);
+                }
+
+            } else {
+                $('#size_' + file.id).html(response.size);
+                $('#size_' + file.id + '_hide').val(response.size);
+                $('#path_' + file.id + '_hide').val(response.path);
+                $('#Progress_' + file.id).html('<i class="iconfont" style="color:green">&#xe63c; </i>');
+            }
         });
 
 
         $('body').on('click', '.delfile<?php echo $name; ?>', function() {
             var fileId = $(this).attr('fileid');
-            var file =  uploader_<?php echo $name; ?>.getFile(fileId); // 获取文件对象
+            var file = uploader_<?php echo $name; ?>.getFile(fileId); // 获取文件对象
             if (file) {
                 uploader_<?php echo $name; ?>.removeFile(file);
             }

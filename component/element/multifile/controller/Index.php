@@ -5,6 +5,7 @@ namespace component\element\multifile\controller;
 use app\bll\UserGrade as BllUserGrade;
 use core\component\ElementBase;
 use core\traits\ElementView as TraitsElementView;
+use app\bll\SyscnfUpload as BllSyscnfUpload;
 
 class Index extends ElementBase
 {
@@ -58,6 +59,22 @@ class Index extends ElementBase
 
         $uploadfile = request()->file();
         $fileName = request()->file()['file']->getUploadName();
+
+        //检查后缀名
+        $extension         = request()->file()['file']->getUploadExtension();
+        $bllRcSyscnfUpload = new BllSyscnfUpload();
+        $uploadcnf         = $bllRcSyscnfUpload->find();
+        $exts              = explode(',', $uploadcnf['attachext']);
+        if (!in_array('.' . $extension, $exts)) {
+            return json_encode([
+                'jsonrpc' => '2.0',
+                'error'   => [
+                    'code'    => 100,
+                    'message' => "该格式不允许上传",
+                ]
+            ]);
+        }
+
 
         $filePath   = $targetDir . DIRECTORY_SEPARATOR . $fileName;
         $uploadPath = $uploadDir . DIRECTORY_SEPARATOR . $fileName;

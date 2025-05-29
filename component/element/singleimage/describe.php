@@ -1,7 +1,7 @@
 <?php
 return [
   'title'   => '单图上传',
-  'version' => '1.0.0',
+  'version' => '1.0.1',
   'desc'    => '上传单张图片',
   'author'  => '流浪码农',
   'wx'      => 'daimayongyi',
