@@ -4,15 +4,21 @@ namespace component\event\cleanruntime;
 
 use hulang\tool\FileHelper;
 
+/**
+ * 情况runtime目录
+ */
 class Index
 {
     public function index($param = [])
     {
-        // 升级文件目录
-        $path = runtime_path() . '/upgrade/';
+        $paths = [
+            runtime_path() . '/cache/',
+            runtime_path() . '/logs/',
+            runtime_path() . '/storage/',
 
-        echo '开始删除...';
-        FileHelper::delDir($path);
-        echo '删除成功...';
+        ];
+        foreach ($paths as $path) {
+            FileHelper::delDir($path);
+        }
     }
 }

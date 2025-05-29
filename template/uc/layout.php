@@ -82,13 +82,13 @@
         <div style="width: 200px;  border-right: 1px solid #eee;box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.1);min-height:100%">
             <div style="text-align: center;margin-top:15px;margin-bottom:15px">
 
-                <?php if (isset($SyscnfUcenterinfo) && $SyscnfUcenterinfo && $SyscnfUcenterinfo['ucentertitle']) {
+                <?php if (isset($SyscnfUcenterinfo) && $SyscnfUcenterinfo && $SyscnfUcenterinfo['ucenterlogo']) {
                 ?>
-                    <img src="/static/uc/images/logo.png" style="margin: 0 auto;" />
+                    <img src="<?php echo $SyscnfUcenterinfo['ucenterlogo'] ?>" style="margin: 0 auto;max-height:60px" />
                 <?php
                 } else {
                 ?>
-                    <img src="<?php echo $SyscnfUcenterinfo['ucenterlogo'] ?>" style="margin: 0 auto;" />
+                    <img src="/static/uc/images/logo.png" style="margin: 0 auto;max-height:60px" />
                 <?php
                 } ?>
 

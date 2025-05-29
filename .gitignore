@@ -2,10 +2,10 @@
 /.idea
 /.vscode
 /vendor
+/vendor/*
 /plugin
 *.log
 .env
-*.sql
 sample.env
 /tests/tmp
 /tests/.phpunit.result.cache
