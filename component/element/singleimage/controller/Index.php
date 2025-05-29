@@ -14,8 +14,13 @@ class Index extends ElementBase
 
     public function upload()
     {
+        $path = request()->elementinfo['plugin'] == '' ? 'frame'
+            : request()->elementinfo['plugin'];
+
+
+
         $uploadImage = new UploadImage(
-            path: (get_plugin() == '' ? 'frame' : get_plugin()),
+            path: $path,
         );
         $result = $uploadImage->upload();
         return $this->success($result);

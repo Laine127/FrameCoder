@@ -35,6 +35,22 @@ class HookEvent
         return $hookevents;
     }
 
+    /**
+     * 根据钩子IDENT 查询钩子执行事件
+     *
+     * @param string $ident
+     * @return array
+     */
+    public function selectByHookIdent(string $ident): array
+    {
+        return Db::table('frame_hook_event')
+            ->where('hook', '=', $ident)
+            ->get()
+            ->map(function ($value) {
+                return (array)$value;
+            })
+            ->toArray();
+    }
 
     /**
      * 根据事件组IDENT 查询钩子执行事件
