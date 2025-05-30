@@ -88,37 +88,5 @@ class ComponentEvent extends AdminBase
         }
         return $this->success();
     }
-    /**
-     * 事件挂载钩子
-     *
-     * @return void
-     */
-    public function mountHook()
-    {
-        $groupid = request()->get('groupid');
-        $bllComponentEvent = new BllComponentEvent();
-        if (is_post()) {
-            try {
-                $bllComponentEvent->mount(
-                    id: request()->post('eventid'),
-                    groupid: request()->post('groupid'),
-                    hook: request()->post('hook'),
-                );
-            } catch (Exception $ex) {
-                return $this->error($ex->getMessage());
-            }
-            return $this->success();
-        } else {
-
-            $events = $bllComponentEvent->select(groupid: $groupid);
-
-            //钩子
-            $bllHook = new BllHook();
-            $hooks   = $bllHook->cascader();
-
-            View::assign('events', $events);
-            View::assign('hooks', $hooks);
-            return $this->view(frame: false);
-        }
-    }
+   
 }
