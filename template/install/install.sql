@@ -1,5 +1,4 @@
 
-
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
 
@@ -124,7 +123,6 @@ INSERT INTO `{{prefix}}frame_admin_menu` VALUES (136, 'frame_admin_cnf_Message_d
 INSERT INTO `{{prefix}}frame_admin_menu` VALUES (137, 'frame_admin_cnf_hook_index', '钩子管理 ', 'frame_cnf_hook', NULL, '/admin/cnf/Hook/index', 'icon-bokeyuan', 0, 0, 2, 'frame');
 INSERT INTO `{{prefix}}frame_admin_menu` VALUES (138, 'frame_admin_cnf_ComponentEvent_index', 'Event事件', 'frame_admin_cnf_component_manage', '_self', '/admin/cnf/ComponentEvent/index', 'icon-bokeyuan', 0, 0, 2, 'frame');
 INSERT INTO `{{prefix}}frame_admin_menu` VALUES (139, 'frame_admin_cnf_ComponentEvent_install', '安装Event事件', 'frame_admin_cnf_ComponentEvent_index', '_self', '/admin/cnf/ComponentEvent/install', 'icon-bokeyuan', 1, 0, 2, 'frame');
-INSERT INTO `{{prefix}}frame_admin_menu` VALUES (140, 'frame_admin_cnf_ComponentEvent_mountHook', '挂载事件  ', 'frame_admin_cnf_ComponentEvent_index', '_self', '/admin/cnf/ComponentEvent/mountHook', 'icon-bokeyuan', 1, 0, 2, 'frame');
 INSERT INTO `{{prefix}}frame_admin_menu` VALUES (144, 'frame_admin_Admin_add', '添加管理员     ', 'frame_admin_Admin_index', NULL, '/admin/Admin/add', '', 1, 0, 1, 'frame');
 INSERT INTO `{{prefix}}frame_admin_menu` VALUES (145, 'frame_admin_cnf_AdminMenu_edit', '编辑菜单', 'frame_admin_cnf_AdminMenu_index', NULL, '/admin/cnf/AdminMenu/edit', '', 1, 0, 2, 'frame');
 INSERT INTO `{{prefix}}frame_admin_menu` VALUES (146, 'frame_admin_SiteRole_edit', '编辑角色 ', 'frame_admin_SiteRole_index', NULL, '/admin/SiteRole/edit', 'icon-bokeyuan', 1, 0, 1, 'frame');
