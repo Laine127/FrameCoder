@@ -29,7 +29,7 @@
                 <?php
                 if (config('frame.nextversion') != '') {
                 ?>
-                    <div class="item"> <span class="title">有新版本</span> <span> <b> 1.0.1</b> <a class="primary" id="upgrade"><b>在线升级</b></a> <a class="primary"><b>手动升级</b></a></span></div>
+                    <div class="item"> <span class="title">有新版本</span> <span> <b> <?php echo config('frame.nextversion');?></b> <a class="primary" id="upgrade"><b>在线升级</b></a> <a class="primary"><b>手动升级</b></a></span></div>
                 <?php
                 }
                 ?>
