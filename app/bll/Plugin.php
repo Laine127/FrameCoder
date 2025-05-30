@@ -394,9 +394,8 @@ class Plugin
         $tables = Schema::tables();
         foreach ($tables as $table) {
             if (str_starts_with($table['name'], getDatabasePrefix() . $plugininfo['ident'] . '_')) {
-
-
-                Schema::dropTable($table['name']);
+                $droptablename = substr($table['name'], strlen(getDatabasePrefix()));
+                Schema::dropTable($droptablename);
             }
         }
 
