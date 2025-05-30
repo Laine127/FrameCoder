@@ -590,7 +590,7 @@ class Plugin
 
 
 
-            return $installevent;
+            return $installhooks;
         }
         return [];
     }
