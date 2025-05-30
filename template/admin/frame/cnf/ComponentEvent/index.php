@@ -81,8 +81,7 @@
                             </div>
                         </div>
                         <div class="rc-opbar" style="width: 340px;margin-left:15px;text-align:right">
-                            <a class="info mount " eventid="<?php echo $event->id ?>" href="javascript:;"> <i class="iconfont">&#xe643;</i> 挂载钩子</a>
-
+                          
       
                             <?php if ( $event->nextversion) {
                             ?>
@@ -169,20 +168,7 @@
         });
 
 
-        $('.mount').click(function() {
-            var eventid = $(this).attr('eventid');
-            layer.open({
-                type: 2,
-                offset: 'r',
-                move: false,
-                anim: 'slideLeft', // 从右往左
-                area: ['800px', '100%'],
-                shade: 0.1,
-                title: '挂载钩子',
-                id: 'ID-demo-layer-direction-r',
-                content: '/admin/cnf/ComponentEvent/mountHook?eventid=' + eventid
-            });
-        });
+
 
         $('.onlineUpgrade').click(function() {
             var eventid = $(this).attr('eventid');
