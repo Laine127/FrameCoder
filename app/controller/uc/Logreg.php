@@ -106,18 +106,17 @@ class Logreg
             //设置登录后的跳转地址
             $referer = strtolower(request()->header('referer', ''));
             $tourl     = $referer;
-            if (StrHelper::Contains($referer,   [
+            
+            if ($tourl == '' || StrHelper::Contains($referer,   [
                 '/install',
                 '/uc/logreg',
             ])) {
-                if ($isadmin) {
-                    $tourl = '/';
-                }
+                $tourl = '/';
             }
+
             return $this->success([
                 'tourl' => $tourl
             ]);
-
         } else {
             View::assign('config', $config);
             return view('/template/uc/frame/Logreg/index');

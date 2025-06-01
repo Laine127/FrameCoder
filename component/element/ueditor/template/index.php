@@ -51,7 +51,7 @@
         elementPathEnabled: false, //隐藏元素路径
         autoHeightEnabled: true, //是否自动长高
         autoFloatEnabled: true, //是否保持toolbar的位置不动
-        serverUrl: '/element/ueditor/Index/ueconfig?path=article&token=<?php echo element_safe_token('ueconfig'); ?>'
+        serverUrl: '/element/ueditor/Index/upload?&token=<?php echo element_safe_token('ueconfig'); ?>'
     });
     ue_<?php echo $name; ?>.ready(function() {
         //ue.setHeight(400);
