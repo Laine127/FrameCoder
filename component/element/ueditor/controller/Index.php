@@ -27,15 +27,18 @@ class Index extends ElementBase
 
             case 'uploadimage':
                 try {
+                    $plugin = request()->elementinfo['plugin'] == '' ? 'frame'
+                        : request()->elementinfo['plugin'];
+
                     $uploadImage = new UploadImage(
-                        path: (get_plugin() == '' ? 'frame' : get_plugin()),
+                        path: ($plugin),
                     );
                     $result = $uploadImage->upload();
                     return json([
                         "state"    => "SUCCESS",       //上传状态，上传成功时必须返回"SUCCESS"
-                        "url"      =>  rtrim(config('app.domain'), '/') . '' . $result['path'],       //返回的地址
-                        "original" => $result[0]['orgname'],   //原始文件名
-                        "size"     => $result[0]['filesize'],       //文件大小
+                        "url"      => $result['path'],       //返回的地址
+                        "original" => $result['orgname'],   //原始文件名
+                        "size"     => $result['size'],       //文件大小
                     ]);
                 } catch (Exception $ex) {
                     return json([
@@ -52,7 +55,7 @@ class Index extends ElementBase
     {
         $bllSyscnfUpload = new BllSyscnfUpload();
         $cnfupload = $bllSyscnfUpload->find();
-        return json_encode([
+        return [
             /* 上传图片配置项 */
             'imageActionName' => 'uploadimage', //执行上传图片的action名称
             'imageFieldName' => 'uppic', //提交的图片表单名称
@@ -218,6 +221,6 @@ class Index extends ElementBase
             "catcherMaxSize" => 20480000, /* 上传大小限制，单位B */
             "catcherAllowFiles" => [".png", ".jpg", ".jpeg", ".gif", ".bmp"], /* 抓取图片格式显示 */
             "catchRemoteImageEnable" => true
-        ], JSON_UNESCAPED_UNICODE);
+        ];
     }
 }
