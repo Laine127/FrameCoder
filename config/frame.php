@@ -1,7 +1,7 @@
 <?php
 
 return array (
-  'version' => '1.0.4',
+  'version' => '1.0.5',
   'upgrade' => 'http://frameupgrade.rovecoder.com/frame/upgrade/frame.txt',
   'nextversion' => '',
 );

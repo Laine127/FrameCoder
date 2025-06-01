@@ -23,8 +23,11 @@ class Index extends ElementBase
     {
         try {
 
+            $plugin = request()->elementinfo['plugin'] == '' ? 'frame'
+                : request()->elementinfo['plugin'];
+
             $uploadImage = new UploadImage(
-                path: (get_plugin() == '' ? 'frame' : get_plugin()),
+                path: $plugin,
             );
             $res = $uploadImage->upload();
             return json([
