@@ -62,24 +62,7 @@
         var form = layui.form;
 
 
-        // 解决Sortable.create在火狐浏览器上会打开新窗口
-        document.body.ondrop = function(event) {
-            event.preventDefault();
-            event.stopPropagation();
-        }
-
-
-        var sortable = new Sortable(document.querySelector('#table_<?php echo $name ?> tbody'), {
-            animation: 150, // ms, animation speed moving items when sorting, `0` — without animation
-            dragClass: "sortable-drag", // 正在被拖拽中的css类名
-            handle: '.drap', // handle's class
-            // 列表单元拖放结束后的回调函数
-            onEnd: function( /**Event*/ evt) {
-                //可以写自己业务，其他的方法和参数参考文档：http://www.sortablejs.com/options.html 
-                console.log(evt);
-            },
-        });
-
+       
 
 
         uploader_<?php echo $name; ?> = WebUploader.create({
