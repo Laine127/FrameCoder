@@ -140,8 +140,7 @@ class Site
             ->when($status !== null, function ($query) use ($status) {
                 return $query->where('status', '=', $status);
             })
-            ->where('status', '=', $status)
-            ->whereIn('id', '=', $ids)
+            ->whereIn('id', $ids)
             ->get()
             ->map(function ($value) {
                 return (array)$value;
