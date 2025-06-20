@@ -112,9 +112,9 @@ if (!function_exists('get_plugin')) {
     /**
      * 获取应用插件名
      *
-     * @return void
+     * @return string
      */
-    function get_plugin()
+    function get_plugin():string
     {
         if (!is_plugin()) {
             return '';
@@ -128,9 +128,9 @@ if (!function_exists('get_widget')) {
     /**
      * 获取挂件
      *
-     * @return void
+     * @return string
      */
-    function get_widget()
+    function get_widget():string
     {
         $uri = request()->uri();
         if (strpos($uri, '/widget/') !== 0) {
@@ -363,7 +363,7 @@ if (!function_exists('is_management_backend')) {
 }
 
 if (!function_exists('element_safe_token')) {
-    function element_safe_token(string $element)
+    function element_safe_token(string $element = '')
     {
         return Token::issueToken([
             'element'    => $element,
