@@ -10,7 +10,7 @@ if (!function_exists('is_login')) {
      *
      * @return boolean
      */
-    function is_login()
+    function is_login():bool
     {
         if (request()->session()->get('userinfo')) {
             return true;
@@ -23,9 +23,9 @@ if (!function_exists('get_login_user')) {
     /**
      * 获取登录用户信息
      *
-     * @return void
+     * @return array
      */
-    function get_login_user()
+    function get_login_user():array
     {
         return request()->session()->get('userinfo');
     }
@@ -37,7 +37,7 @@ if (!function_exists('is_admin')) {
      *
      * @return boolean
      */
-    function is_admin()
+    function is_admin():bool
     {
         if (request()->session()->get('userinfo')) {
             return true;

@@ -75,7 +75,7 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">父级菜单</label>
                     <div class="layui-input-block">
-                        <input type="text" name="pident" id="pident" autocomplete="off" value="" lay-verify="required" class="layui-input" title="分类名称" />
+                        <input type="text" name="pident" id="pident" autocomplete="off" value=""  class="layui-input" title="分类名称" />
 
                     </div>
                 </div>

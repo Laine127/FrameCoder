@@ -298,7 +298,7 @@ if (count(explode('/cnf/', get_controller())) > 1) {
             form.on('submit(changepwd_submit)', function(data) {
                 var data = data.field;
                 $.ajax({
-                    url: "/uc/Personal/changepwd", //请求路径
+                    url: "/admin/Personal/changepwd", //请求路径
                     type: "POST", //请求方式
                     data: data,
                     success: function(data) {
