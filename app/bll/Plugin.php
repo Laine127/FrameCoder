@@ -110,19 +110,6 @@ class Plugin
      * 安装应用插件
      * 
      * 
-     * 插件的安装和其他组件安装流程不同
-     * 不能使用通用安装器 需要单独处理
-     * 具体流程
-     * 1 上传压缩包
-     * 2 释放压缩包到runtime某个文件夹 
-     * 3.检查要安装的菜单和HOOK钩子
-     * 4.安装数据库（执行数据库文件）
-     * 5.拷贝文件到指定目录
-     * 6.插入插件信息到插件
-     * 7.安装菜单和事件动作
-     * 8.清理工作
-     * 9.提交事务安装完成
-     * 
      * @return void
      */
     public function install()
@@ -195,11 +182,6 @@ class Plugin
 
     /**
      * 升级
-     * 升级流程
-     * 1.上传压缩包
-     * 2.释放压缩包到runtime某个文件夹
-     * 3.检查要安装的菜单和HOOK钩子
-     * ......类似安装目录
      * @return void
      */
     public function handleUpgrade(int $id)
@@ -270,6 +252,7 @@ class Plugin
         }
     }
 
+    
 
     public function onlineUpgrade(int $id)
     {

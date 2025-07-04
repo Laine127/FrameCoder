@@ -7,6 +7,9 @@ use hulang\tool\FileHelper;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
 
+/**
+ * 计划任务
+ */
 class CrontabTask
 {
 
@@ -138,9 +141,6 @@ class CrontabTask
 
     /**
      * 根据传入的数据创建定时任务规则
-     *
-     * 该方法根据传入的数组 $data 中的 'cycle' 字段确定定时任务的周期，
-     * 并根据不同的周期类型从 $data 中获取相应的时间信息，生成对应的cron表达式。
      *
      * @param array $data 包含定时任务配置信息的数组，可能包含 'cycle', 'minute', 'hour', 'time', 'day', 'week', 'monthday' 等字段。
      * @return string 生成的cron表达式，如果周期类型不匹配则返回空字符串。

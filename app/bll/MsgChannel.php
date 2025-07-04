@@ -8,6 +8,9 @@ use Exception;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
 
+/**
+ * 消息通道
+ */
 class MsgChannel
 {
 

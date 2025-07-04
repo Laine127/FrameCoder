@@ -4,11 +4,14 @@ namespace app\bll;
 
 use support\Db;
 
+/**
+ * 事件方法
+ */
 class ComponentEventMethod
 {
 
     /**
-     * 根据事件 ID 查找单个事件信息
+     * 根据ID 查找单个事件信息
      *
      *
      * @param int $id 事件的唯一标识 ID
@@ -28,8 +31,9 @@ class ComponentEventMethod
     /**
      * 根据路径查找事件方法信息
      *
-     * @param string $event 事件的名称
-     * @return array 包含事件信息的关联数组，如果未找到则返回空数组
+     * @param string $path 路径
+     * @param integer $eventid 事件ID
+     * @return array
      */
     public function findByPath(string $path, int $eventid): array
     {
@@ -41,7 +45,7 @@ class ComponentEventMethod
     }
 
     /**
-     * 根据事件 ID 查找具体事件里具体方法信息及其所属事件信息
+     * 根据方法ID获取方法信息及其所属事件信息
      *
      * @param int $id 事件的唯一标识 ID
      * @return array 包含事件信息和所属组信息的数组，键分别为 'event' 和 'eventgroup'
@@ -89,19 +93,6 @@ class ComponentEventMethod
      */
     public function mount(int $id, int $groupid, string $hook)
     {
-
-        //判断是否已经挂载过
-        $bllHookEvent           = new HookEvent();
-        //$bllComponentEvent = new ComponentEvent();
-        //$bllComponentEvent      = new ComponentEvent();
-
-        // $eventinfo = $bllComponentEvent->find($id);
-        // $groupinfo = $bllComponentEventGroup->find($groupid);
-
-        // $bllHookEvent->findHookAndEvent($hook, $groupinfo['event']);
-
-
-
 
 
         return  Db::table('frame_component_event_list')

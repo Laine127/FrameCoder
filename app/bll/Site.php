@@ -7,6 +7,9 @@ use Exception;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
 
+/**
+ * 站点
+ */
 class Site
 {
 

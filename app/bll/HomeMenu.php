@@ -10,9 +10,19 @@ use Exception;
 use support\Db;
 use Throwable;
 
+/**
+ * 前台导航菜单
+ */
 class HomeMenu
 {
 
+    /**
+     * 
+     * 查找单个菜单信息
+     * @param integer $id
+     * @param integer $siteid
+     * @return array
+     */
     public function find(int $id, int $siteid): array
     {
         $data =  Db::table('frame_home_menu')
@@ -22,7 +32,7 @@ class HomeMenu
         return $data === null ? [] : get_object_vars($data);
     }
     /**
-     * 查询菜单
+     * 查询某分类下菜单
      *
      * @param integer $siteid
      * @return array
@@ -40,6 +50,12 @@ class HomeMenu
             ->toArray();
     }
 
+    /**
+     * 添加菜单
+     *
+     * @param array $data
+     * @return integer
+     */
     public function add(array $data): int
     {
         $validateHomeMenu = new ValidateHomeMenu();
@@ -53,7 +69,7 @@ class HomeMenu
     }
 
     /**
-     * 编辑
+     * 编辑菜单
      *
      * @param integer $id
      * @param integer $siteid
@@ -167,7 +183,7 @@ class HomeMenu
                 'jsonSerializer' => new HierarchicalTreeJsonSerializer()
             ]
         );
-      
+
         return $tojson ? json_encode($tree, JSON_UNESCAPED_UNICODE) : $tree;
     }
 }

@@ -5,6 +5,9 @@ namespace app\bll;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
 
+/**
+ * 钩子
+ */
 class Hook
 {
 
@@ -109,6 +112,15 @@ class Hook
         return $tojson == true ? json_encode($plugins, JSON_UNESCAPED_UNICODE) : $plugins;
     }
 
+    /**
+     * 分页查询
+     *
+     * @param string $title 标题
+     * @param string $ident 标识
+     * @param string $plugin 插件
+     * @param integer $pagesize
+     * @return LengthAwarePaginator
+     */
     public function paginator(
         string $title = '',
         string $ident = '',

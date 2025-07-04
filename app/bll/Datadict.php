@@ -7,6 +7,9 @@ use Exception;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
 
+/**
+ * 数据字典
+ */
 class Datadict
 {
 
@@ -118,7 +121,7 @@ class Datadict
             ->when($title !== '', function ($query) use ($title) {
                 return $query->where('title', 'like', '%' . $title . '%');
             })
-            ->where('status','=',$status)
+            ->where('status', '=', $status)
             ->orderBy('id', 'desc')
             ->paginate($pagesize);
     }

@@ -10,8 +10,17 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Melihovv\Base64ImageDecoder\Base64ImageEncoder;
 
 
+/**
+ * 元素组件
+ */
 class ComponentElement
 {
+    /**
+     * 查找一个元素
+     *
+     * @param integer $id
+     * @return array
+     */
     public function find(int $id): array
     {
         $data =  Db::table('frame_component_element')
@@ -20,6 +29,9 @@ class ComponentElement
         return $data === null ? [] : get_object_vars($data);
     }
 
+    /**
+     * 查找所有元素
+     */
     public function select()
     {
         return Db::table('frame_component_element')

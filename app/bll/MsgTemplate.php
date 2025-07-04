@@ -7,6 +7,10 @@ use Exception;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
 
+
+/**
+ * 消息模板
+ */
 class MsgTemplate
 {
 
@@ -93,7 +97,7 @@ class MsgTemplate
         }
 
         $data['channel'] = ',' . implode(',', $data['channel']) . ',';
-        
+
         return Db::table('frame_msg_template')
             ->where('id', '=', $id)
             ->update($data);

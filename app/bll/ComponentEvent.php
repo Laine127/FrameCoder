@@ -12,10 +12,20 @@ use support\Db;
 use Throwable;
 use app\lib\installer\General as LibInstallerGeneral;
 
+
+/**
+ * 事件组件
+ */
 class ComponentEvent
 {
 
 
+    /**
+     * 查找一个事件
+     *
+     * @param integer $id
+     * @return array
+     */
     public function find(int $id): array
     {
         $data = Db::table('frame_component_event')
@@ -25,7 +35,12 @@ class ComponentEvent
     }
 
 
-    public function select()
+    /**
+     * 查找所有事件
+     *
+     * @return array
+     */
+    public function select():array
     {
         return Db::table('frame_component_event')
             ->get()
@@ -104,7 +119,7 @@ class ComponentEvent
                 $this->getEventPath(),
                 ['describe.php']
             );
-          
+
             $this->upgrade($event['ident'], $event['id'], $res['nextVersion']);
         } catch (Exception $ex) {
             throw $ex;
@@ -196,7 +211,12 @@ class ComponentEvent
 
 
 
-
+    /**
+     * 卸载
+     *
+     * @param integer $id
+     * @return void
+     */
     public function unInstall(int $id)
     {
         Db::beginTransaction();
@@ -320,9 +340,6 @@ class ComponentEvent
     /**
      * 获取级联数据
      *
-     * 该方法用于从数据库中获取级联数据，主要涉及两个表：`frame_component_extend_group` 和 `frame_component_extend`。
-     * 首先从 `frame_component_extend_group` 表中获取所有组数据，然后为每个组查询其对应的子组件数据，
-     * 最后根据传入的 `$json` 参数决定返回 JSON 格式的字符串还是数组格式的数据。
      *
      * @param bool $json 是否将结果转换为 JSON 格式，默认为 `true`。
      * @return array|string 如果 `$json` 为 `true`，则返回 JSON 格式的字符串；否则返回数组。

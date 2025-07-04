@@ -7,13 +7,17 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
 
 /**
- * Admin主表 区分SITE_Admin  
- * Admin UID唯一 type 区分系统管理员 OR普通管理员
- * 普通管理员 具体的权限 从SITE_Admin获取
+ * Admin主表
  */
 class Admin
 {
 
+    /**
+     * 根据UID查找管理员
+     *
+     * @param integer $uid uid
+     * @return array 
+     */
     public function findByUid(int $uid): array
     {
         $data =  Db::table('frame_admin')
@@ -56,6 +60,12 @@ class Admin
     }
 
 
+    /**
+     * 管理员登录后的第一个链接
+     *
+     * @param array $admin 管理员信息
+     * @return string 地址
+     */
     public function firstUrl(array $admin): string
     {
 
