@@ -308,7 +308,7 @@ class Plugin
 
 
         //执行SQL
-        $this->executeSqlFile($extractpath . '/sql.php');
+        $this->executeSqlFile($extractpath . '/install.sql');
 
 
         Db::beginTransaction();
