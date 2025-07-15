@@ -14,10 +14,6 @@ use clagiordano\weblibs\configmanager\ConfigManager;
  */
 class Frame
 {
-    /**
-     * 检查是否有版本更新
-     */
-
 
     /**
      * 在线升级
@@ -60,12 +56,21 @@ class Frame
         }
     }
 
-
+    /**
+     * 当前版本号
+     *
+     * @return string
+     */
     public function nowVersion(): string
     {
         return config('frame')['version'];
     }
 
+    /**
+     * 下一个版本号
+     *
+     * @return void
+     */
     public function nextVersion()
     {
 
@@ -82,6 +87,11 @@ class Frame
         return config('frame');
     }
 
+    /**
+     * 检查更新
+     *
+     * @return void
+     */
     public function checkUpgrade()
     {
         $upgrade = config('frame')['upgrade'];

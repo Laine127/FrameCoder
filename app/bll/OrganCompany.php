@@ -9,6 +9,9 @@ use BlueM\Tree\Serializer\HierarchicalTreeJsonSerializer;
 use Exception;
 use support\Db;
 
+/**
+ * 组织架构-单位
+ */
 class OrganCompany
 {
 

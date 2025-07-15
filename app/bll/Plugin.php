@@ -110,19 +110,6 @@ class Plugin
      * 安装应用插件
      * 
      * 
-     * 插件的安装和其他组件安装流程不同
-     * 不能使用通用安装器 需要单独处理
-     * 具体流程
-     * 1 上传压缩包
-     * 2 释放压缩包到runtime某个文件夹 
-     * 3.检查要安装的菜单和HOOK钩子
-     * 4.安装数据库（执行数据库文件）
-     * 5.拷贝文件到指定目录
-     * 6.插入插件信息到插件
-     * 7.安装菜单和事件动作
-     * 8.清理工作
-     * 9.提交事务安装完成
-     * 
      * @return void
      */
     public function install()
@@ -195,11 +182,6 @@ class Plugin
 
     /**
      * 升级
-     * 升级流程
-     * 1.上传压缩包
-     * 2.释放压缩包到runtime某个文件夹
-     * 3.检查要安装的菜单和HOOK钩子
-     * ......类似安装目录
      * @return void
      */
     public function handleUpgrade(int $id)
@@ -242,12 +224,12 @@ class Plugin
 
             //拷贝文件
             FileHelper::copyDir($extractpath . '/source', base_path());
-            $describe = $this->getDescribe($plugininfo['ident']);
+            $describe = $this->getDescribe($thisplugininfo['ident']);
             //修改插件信息
             $describe['nextversion'] = '';
             Db::table('frame_plugin')
                 ->where('id', '=', $id)
-                ->where('ident', '=', $plugininfo['ident'])
+                ->where('ident', '=', $thisplugininfo['ident'])
                 ->update($describe);
 
             // 安装菜单
@@ -270,6 +252,7 @@ class Plugin
         }
     }
 
+    
 
     public function onlineUpgrade(int $id)
     {
@@ -281,29 +264,38 @@ class Plugin
         if (! $thisplugininfo['upgrade']) {
             throw new Exception('应用没有升级地址');
         }
+
+
+
+        $upgrade = $thisplugininfo['upgrade'];
+        $libInstallerGeneral = new LibInstallerGeneral();
+
+        $nextVersion = $libInstallerGeneral->getNextUpgradeVersion($upgrade, $thisplugininfo['version']);
+        if (!$nextVersion) {
+            throw new Exception('没有找到升级包');
+        }
+
+        //下载升级包
+        $downpath = File::downloadRemoteFile($nextVersion['upgradeUrl'], 'upgrade');
+
+        $zipFile = new ZipFile();
+        $zipFile->openFile($downpath);
+
+        //释放升级包
+        $extractpath = runtime_path() . '/storage/upgrade/plugin/' . $thisplugininfo['ident'] . '/' . time();
+        if (!file_exists($extractpath)) {
+            mkdir($extractpath, 0777, true);
+        }
+
+        $zipFile->extractTo($extractpath);
+
+
+        //执行SQL
+        $this->executeSqlFile($extractpath . '/install.sql');
+
+
         Db::beginTransaction();
         try {
-            $upgrade = $thisplugininfo['upgrade'];
-            $libInstallerGeneral = new LibInstallerGeneral();
-
-            $nextVersion = $libInstallerGeneral->getNextUpgradeVersion($upgrade, $thisplugininfo['version']);
-            if (!$nextVersion) {
-                throw new Exception('没有找到升级包');
-            }
-
-            //下载升级包
-            $downpath = File::downloadRemoteFile($nextVersion['upgradeUrl'], 'upgrade');
-
-            $zipFile = new ZipFile();
-            $zipFile->openFile($downpath);
-
-            //释放升级包
-            $extractpath = runtime_path() . '/storage/upgrade/plugin/' . $thisplugininfo['ident'] . '/' . time();
-            if (!file_exists($extractpath)) {
-                mkdir($extractpath, 0777, true);
-            }
-
-            $zipFile->extractTo($extractpath);
 
 
             //检查安装菜单
@@ -783,7 +775,7 @@ class Plugin
         $filelists = $zipFile->getListFiles();
 
 
-        if (!in_array('source/plugin/' . $pluginident . '/describe.php', $filelists)) {
+        if ($type == 'install' && !in_array('source/plugin/' . $pluginident . '/describe.php', $filelists)) {
             throw new Exception('组件不正确，缺少配置文件');
         }
 

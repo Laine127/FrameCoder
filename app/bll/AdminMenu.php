@@ -13,6 +13,9 @@ use Exception;
 use support\Db;
 use Throwable;
 
+/**
+ * 后台菜单
+ */
 class AdminMenu
 {
 
@@ -169,7 +172,7 @@ class AdminMenu
             $menuinfo    = $this->find($id);
             $descendants = $this->getDescendantsAndSelfByIdent($menuinfo['ident']);
             $idents         = array_column($descendants, 'ident');
- 
+
             Db::table('frame_admin_menu')
                 ->whereIn('ident',  $idents)
                 ->delete();

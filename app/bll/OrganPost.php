@@ -8,6 +8,9 @@ use Exception;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
 
+/**
+ * 组织架构-岗位
+ */
 class OrganPost
 {
     /**
@@ -30,7 +33,7 @@ class OrganPost
      * @param string $title
      * @return array
      */
-    public function select(string $title = ''):array
+    public function select(string $title = ''): array
     {
         return Db::table('frame_organ_post')
             ->when($title !== '', function ($query) use ($title) {

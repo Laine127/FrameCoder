@@ -3,10 +3,14 @@
 namespace app\bll;
 
 use app\validate\Datadict as ValidateDatadict;
+use core\attribute\Template;
 use Exception;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
 
+/**
+ * 数据字典
+ */
 class Datadict
 {
 
@@ -17,6 +21,7 @@ class Datadict
      * @param integer $id
      * @return array
      */
+    #[Template]
     public function find(int $id, bool $jsondecode = true): array
     {
         $data =  Db::table('frame_datadict')
@@ -35,6 +40,7 @@ class Datadict
      *
      * @return array
      */
+    #[Template]
     public function select(int $status = 1): array
     {
         return  Db::table('frame_datadict')
@@ -118,7 +124,7 @@ class Datadict
             ->when($title !== '', function ($query) use ($title) {
                 return $query->where('title', 'like', '%' . $title . '%');
             })
-            ->where('status','=',$status)
+            ->where('status', '=', $status)
             ->orderBy('id', 'desc')
             ->paginate($pagesize);
     }

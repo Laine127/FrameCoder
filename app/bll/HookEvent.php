@@ -6,8 +6,17 @@ use app\validate\HookEvent as ValidateHookEvent;
 use Exception;
 use support\Db;
 
+/**
+ * 钩子事件
+ */
 class HookEvent
 {
+    /**
+     * 根据钩子ID查询事件
+     *
+     * @param int $hookid
+     * @return array
+     */
     public function select(int $hookid): array
     {
         $bllHook = new Hook();

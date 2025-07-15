@@ -7,6 +7,9 @@ use Exception;
 use support\Db;
 use Throwable;
 
+/**
+ * 前台菜单分类
+ */
 class HomeMenuCate
 {
     /**

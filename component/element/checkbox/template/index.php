@@ -1,6 +1,6 @@
 <?php
 $valuearr = [];
-if (isset($value)) {
+if (isset($value) && $value) {
     $valuearr = json_decode($value, true);
 }
 
