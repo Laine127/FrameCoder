@@ -242,12 +242,12 @@ class Plugin
 
             //拷贝文件
             FileHelper::copyDir($extractpath . '/source', base_path());
-            $describe = $this->getDescribe($plugininfo['ident']);
+            $describe = $this->getDescribe($thisplugininfo['ident']);
             //修改插件信息
             $describe['nextversion'] = '';
             Db::table('frame_plugin')
                 ->where('id', '=', $id)
-                ->where('ident', '=', $plugininfo['ident'])
+                ->where('ident', '=', $thisplugininfo['ident'])
                 ->update($describe);
 
             // 安装菜单
