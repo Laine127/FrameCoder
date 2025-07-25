@@ -25,6 +25,18 @@
                 </div>
 
 
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">等级图标</label>
+                    <div class="layui-input-block">
+                        <?php
+                        echo element('singleimage', name: 'icon', value: $gradeinfo['icon']);
+                        ?>
+                    </div>
+                </div>
+
+
+
                 <div class="layui-form-item">
                     <label class="layui-form-label">所需积分</label>
                     <div class="layui-input-block">
@@ -54,10 +66,12 @@
 
         var form = layui.form;
         form.on('submit(submit)', function(data) {
+            var postdata = data.field;
+            delete postdata.icon_file;
             $.ajax({
                 url: '/admin/cnf/UserGrade/edit?id=<?php echo request()->get('id') ?>', //请求路径
                 type: "POST", //请求方式
-                data: data.field, // 默认写法
+                data: postdata, // 默认写法
                 success: function(data) {
                     if (data.code == 0) {
                         toastr_success("编辑成功", function() {

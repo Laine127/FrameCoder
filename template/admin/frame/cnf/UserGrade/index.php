@@ -27,13 +27,14 @@
                     <colgroup>
                         <col>
                         <col>
+                        <col>
                         <col style="width: 180px;">
                     </colgroup>
                     <thead>
                         <tr>
                             <th>等级名</th>
+                            <th>等级图标</th>
                             <th>所需积分</th>
-
                             <th>
                             </th>
                         </tr>
@@ -44,9 +45,10 @@
                         ?>
                             <tr>
                                 <td><?php echo $grade['title']; ?></td>
+                                <td> <img src=" <?php echo $grade['icon']; ?>" /></td>
                                 <td><?php echo $grade['points']; ?></td>
                                 <td>
-                                    <div class="rc-opbar">
+                                    <div class=" rc-opbar">
                                         <a class="info" href="/admin/cnf/UserGrade/edit?id=<?php echo $grade['id'] ?>"><i class="iconfont">&#xe606;</i> 编辑</a>
                                         <a class="error delete" gradeid="<?php echo $grade['id'] ?>"><i class="iconfont">&#xe786;</i> 删除 </a>
                                     </div>
