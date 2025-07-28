@@ -3,153 +3,217 @@
 
 <head>
     <title>
-        <?php echo isset($SyscnfUcenterinfo) && $SyscnfUcenterinfo && $SyscnfUcenterinfo['ucentertitle'] ? $SyscnfUcenterinfo['ucentertitle'] : '用户中心' ?>
+        非可用户中心
     </title>
     <meta charset="utf-8">
-    <script src="/static/uc/lib/jquery/jquery.min.js"></script>
     <link href="/static/uc/css/theme.css" rel="stylesheet">
-    <link href="/static/uc/css/rovecoder.css" rel="stylesheet" />
     <link href="/static/uc/lib/layui/css/layui.css" rel="stylesheet">
-    <script src="/static/uc/lib/layui/layui.js"></script>
+    <link href="/static/uc/css/layout.css" rel="stylesheet">
+    <link href="/static/uc/css/index.css" rel="stylesheet">
     <script src="/static/uc/lib/toastr/toastr.min.js"></script>
     <link href="/static/uc/lib/toastr/toastr.min.css" rel="stylesheet">
+    <script src="/static/uc/lib/layui/layui.js"></script>
     <script src="/static/uc/js/rovecoder.js"></script>
-    <style>
-        html {
-            background-color: #F3F3F7;
-        }
-
-        .layui-nav {
-            background-color: #F3F3F7;
-
-        }
-
-        .layui-nav-tree .layui-nav-child {
-            background-color: #F3F3F7;
-        }
-
-        .layui-nav-tree .layui-nav-child a {
-            color: #333;
-        }
-
-        .layui-nav .layui-this a,
-        .layui-nav .layui-nav-item a,
-        .layui-nav .layui-nav-item a:hover {
-            color: #333;
-        }
-
-        .layui-nav .layui-nav-item a {
-            font-size: 14px;
-            font-weight: 600;
-        }
-
-        .layui-nav-itemed>a {
-            color: #333 !important;
-        }
-
-        .layui-nav-tree .layui-this {
-            background-color: unset !important;
-        }
-
-        .layui-this a {
-            border-radius: 8px;
-        }
-
-        .layui-nav-tree .layui-nav-item>a {
-            padding-top: 0;
-            padding-bottom: 0;
-        }
-
-        .layui-nav-tree .layui-this>a,
-        .layui-nav-tree .layui-this>a:hover {
-            background-color: var(--primary-color) !important;
-            color: #fff;
-        }
-
-        .layui-nav-tree .layui-nav-child dd a {
-            font-weight: normal;
-            padding-left: 40px;
-        }
-
-        .layui-nav-tree .layui-nav-item>a .layui-nav-more {
-            padding: 0;
-        }
-    </style>
 </head>
 
 <body>
-    <div class="rc-flex" style="height: 100%;">
-        <div style="width: 200px;  border-right: 1px solid #eee;box-shadow: 3px 3px 7px rgba(0, 0, 0, 0.1);min-height:100%">
-            <div style="text-align: center;margin-top:15px;margin-bottom:15px">
+    <div>
+        <img style="width: 100%;height: 40px; max-width: 100%;-o-object-fit: cover; object-fit: cover;"
+            src="https://p9-piu.byteimg.com/tos-cn-i-8jisjyls3a/8c759ddb57d0440986f4768fc644f879~tplv-8jisjyls3a-2:0:0:q75.image" />
+    </div>
+    <header>
+        <div class="rc-container">
+            <div class="rc-flex rc-flex-between">
+                <div class="logo">
+                    <img src="/static/uc/images/logo.jpg" />
+                </div>
 
-                <?php if (isset($SyscnfUcenterinfo) && $SyscnfUcenterinfo && $SyscnfUcenterinfo['ucenterlogo']) {
-                ?>
-                    <img src="<?php echo $SyscnfUcenterinfo['ucenterlogo'] ?>" style="margin: 0 auto;max-height:60px" />
-                <?php
-                } else {
-                ?>
-                    <img src="/static/uc/images/logo.png" style="margin: 0 auto;max-height:60px" />
-                <?php
-                } ?>
-
-
-            </div>
-
-
-            <ul class="layui-nav layui-nav-tree" style="padding: 0 10px;">
-                <?php
-                $nowurl = strtolower(get_now_url());
-                foreach ($firstMenuNode->getSiblingsAndSelf() as $sibling) {
-                    $secmenusurls = [];
-                    $url = $sibling->url == '' ? 'javascript:;' : $sibling->url;
-                    if ($sibling->hasChildren()) {
-                        $secmenus = $sibling->getChildren();
-                        foreach ($secmenus as $secmenu) {
-                            $secmenusurls[] = strtolower($secmenu->url);
-                        }
-                    }
-                ?>
-                    <li class="layui-nav-item 
-                    <?php echo in_array($nowurl, $secmenusurls) ? 'layui-nav-itemed' : '' ?>
-                     <?php echo !$sibling->hasChildren() && $sibling->id == $crumb[0]['id'] ? ' layui-this ' : '' ?>">
-
-                        <a href="<?php echo $url ?>">
-                            <i class="iconfont">&#xe640; </i> <?php echo $sibling->title ?>
+                <div class="rc-flex personal_bar">
+                    <div class="rc-dropdown">
+                        <a class="notice rc-dropbtn personal_bar_menu" id="notice">
+                            <img src="/static/uc/images/notice.png" />
                         </a>
 
-                        <?php
-                        if ($sibling->hasChildren()) {
+                        <div class="rc-dropdown-content  layui-anim layui-anim-downbit layui-panel">
+                            <ul>
+                                <li>asdawdasd</li>
+                            </ul>
+                        </div>
 
+
+                    </div>
+
+                    <div class=" rc-dropdown">
+                        <a class="rc-dropbtn personal_bar_menu" id="notice">
+                            <img src="/static/uc/images/avatar.png" />
+                        </a>
+
+                        <div class="rc-dropdown-content personal_tool_box  layui-anim layui-anim-downbit layui-panel">
+                            <div class=" widget personal_info">
+                                <div class="rc-flex rc-flex-item-center ">
+                                    <div class="avatar">
+                                        <img src="/static/uc/images/avatar.png" />
+                                    </div>
+                                    <div class="username">
+                                        流浪码农
+                                    </div>
+                                </div>
+
+                                <div class="vipgrade">
+                                    <div class="rc-flex rc-flex-between rc-flex-item-center ">
+                                        <div>会员等级：<span><img class="vipicon" src="/static/uc/images/vip1.png" /></span>
+                                        </div>
+
+                                        <div>12/1000</div>
+
+                                    </div>
+
+                                    <div class="progress_box">
+                                        <div class="layui-progress">
+                                            <div class="layui-progress-bar" lay-percent="50%"></div>
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+
+                            <div class="rc-flex rc-flex-between logout">
+                                <div><a>我的资料</a></div>
+                                <div><a href="/uc/Logreg/logout">退出登录</a></div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <div class="rc-container">
+            <div class="layui-row layui-col-space15">
+                <div class="layui-col-md2">
+                    <div class="menu">
+                        <?php $nowurl = strtolower(get_now_url()); ?>
+                        <div class="quick_btn_no">
+                            <a class="layui-btn"> <i class="iconfont icon-tianjia "></i>设置组件</a>
+                        </div>
+
+
+                        <?php
+                        foreach ($firstMenuNode->getSiblingsAndSelf() as $sibling) {
                         ?>
-                            <dl class="layui-nav-child ">
+
+                            <div>
+                                <a class="item firstmenu  <?php echo $nowurl == strtolower($sibling->url) ? 'current' : ''; ?>"
+                                    href="<?php echo $sibling->url == '' ? 'javascript:;' : $sibling->url; ?>">
+                                    <i class="iconfont icon-tiku"></i> <?php echo $sibling->title ?>
+                                    <?php
+                                    if ($sibling->hasChildren()) {
+                                    ?>
+                                        <i class="iconfont icon-xiala" style="float: right;"></i>
+                                    <?php
+                                    }
+                                    ?>
+
+                                </a>
                                 <?php
-                                foreach ($secmenus as $secmenu) {
+                                if ($sibling->hasChildren()) {
                                 ?>
-                                    <dd class="<?php echo $nowurl == strtolower($secmenu->url) ? 'layui-this' : ''; ?>"><a href="<?php echo $secmenu->url == '' ? 'javascript:;' : $secmenu->url ?>"><?php echo $secmenu->title ?></a></dd>
+                                    <div class="sec_menu_box">
+                                        <?php
+                                        $secmenus = $sibling->getChildren();
+                                        foreach ($secmenus as $secmenu) {
+                                        ?>
+                                            <a href="<?php echo $secmenu->url == '' ? 'javascript:;' : $secmenu->url ?>"
+                                                class="item secmenu <?php echo $nowurl == strtolower($secmenu->url) ? 'current' : ''; ?> ">
+                                                <?php echo $secmenu->title ?>
+                                            </a>
+                                        <?php
+                                        }
+                                        ?>
+
+                                    </div>
                                 <?php
                                 }
                                 ?>
-                            </dl>
+
+                            </div>
+
                         <?php
                         }
+
                         ?>
-                    </li>
 
-                <?php
-                }
-                ?>
+                        <div>
+                            <a class="item firstmenu current"><i class="iconfont icon-gongzuotai"></i>首页</a>
+                        </div>
+
+                        <div>
+                            <a class="item firstmenu">
+                                <i class="iconfont icon-tiku"></i>内容管理
+                                <i class="iconfont icon-xiala" style="float: right;"></i>
+                            </a>
+
+                            <div class="sec_menu_box">
+                                <a class="item secmenu ">我的投稿</a>
+                                <a class="item secmenu ">我的收藏</a>
+                                <a class="item secmenu ">沸点管理</a>
+                                <a class="item secmenu ">文章管理</a>
+                            </div>
+                        </div>
 
 
+                        <div>
+                            <a class="item firstmenu">
+                                <i class="iconfont icon-jiacuweixuanzhong"></i>内容管理
+                                <i class="iconfont icon-xiala" style="float: right;"></i>
+                            </a>
 
-            </ul>
+                            <div class="sec_menu_box">
+                                <a class="item secmenu ">文章管理</a>
+                                <a class="item secmenu ">专栏管理</a>
+                                <a class="item secmenu ">沸点管理</a>
+                                <a class="item secmenu ">文章管理</a>
+                            </div>
+                        </div>
 
+
+                        <div>
+                            <a class="item firstmenu">
+                                <i class="iconfont icon-tiku"></i>内容管理
+                                <i class="iconfont icon-xiala" style="float: right;"></i>
+                            </a>
+
+                            <div class="sec_menu_box">
+                                <a class="item secmenu ">文章管理</a>
+                                <a class="item secmenu ">专栏管理</a>
+                                <a class="item secmenu ">沸点管理</a>
+                                <a class="item secmenu ">文章管理</a>
+                            </div>
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+                <div class="layui-col-md10">
+                    <div class="rightbody">
+                        <?php include $template ?>
+                    </div>
+                </div>
+
+            </div>
         </div>
-        <div class="rc-flex1 rc-pagepadding rightcontent">
-            <?php include $template ?>
+
+    </main>
 
 
-        </div>
-    </div>
+
+
+
 
 </body>
 

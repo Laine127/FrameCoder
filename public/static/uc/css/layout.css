@@ -1,0 +1,331 @@
+@import url('../font/iconfont.css');
+@import url(../css/theme.css);
+
+.iconfont {
+    font-family: "iconfont" !important;
+    font-size: 16px;
+    font-style: normal;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-stroke-width: 0.2px;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+html,
+body {
+    background-color: #F2F3F5;
+    color: var(--font-color);
+}
+
+.rc-container {
+    max-width: 1440px;
+    padding: 0 15px;
+    margin: 0 auto;
+}
+
+.rc-pagepadding {
+    padding: 15px;
+}
+
+.rc-pagemargin {
+    margin: 15px;
+}
+
+.rc-flex {
+    display: flex;
+}
+
+.rc-flex-between {
+    justify-content: space-between;
+}
+
+.rc-flex-item-center {
+    align-items: center;
+}
+
+.rc-flex-space-around {
+    justify-content: space-around;
+}
+
+
+.layui-dropdown {
+    border-radius: 5px !important;
+    padding: 5px !important;
+    min-width: 165px !important;
+}
+
+
+
+/*pannel*/
+.rc-pannel {
+    background-color: #fff;
+
+    border-radius: 4px;
+    border: solid 1px #f3f2f2;
+}
+
+.rc-pannel .rc-pannel-header {
+    border-bottom: 1px solid #e3e9ed;
+}
+
+.rc-pannel .rc-pannel-header.nobottom {
+    border-bottom: 0;
+}
+
+.rc-pannel .rc-pannel-header .title {
+    font-size: 16px;
+    height: 40px;
+    line-height: 40px;
+    font-weight: 600;
+}
+
+.rc-pannel .rc-pannel-header .toolbar {
+    padding: 8px 15px;
+}
+
+.rc-pannel .rc-pannel-header .toolbar .checkAll {
+    margin-right: 5px;
+}
+
+.rc-pannel .rc-pannel-header .toolbar .batch {
+    width: 120px;
+}
+
+.rc-pannel .rc-pannel-footer {
+    width: 100%;
+    border-top: 1px solid #e3e9ed;
+}
+
+.rc-pannel .rc-pannel-footer .pagebar {
+    padding: 0 15px;
+}
+
+/** 下拉面板**/
+
+.rc-dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.rc-dropbtn {
+    border: none;
+    cursor: pointer;
+
+}
+
+.rc-dropdown-content:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 6px;
+    left: 0;
+    top: -6px
+}
+
+
+.rc-dropdown-content {
+    display: none;
+    position: absolute;
+    background-color: #fff;
+    min-width: 160px;
+    z-index: 1;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 6px;
+}
+
+
+
+header {
+    height: 60px;
+    background-color: #fff;
+}
+
+header .logo,
+header .personal_bar .personal_bar_menu {
+    line-height: 60px;
+}
+
+header .personal_bar>div {
+    margin: 0 20px;
+    cursor: pointer;
+    display: inline-block;
+}
+
+header .personal_bar a.notice img {
+    width: 25px;
+    height: 25px;
+}
+
+header .personal_bar a img {
+    width: 30px;
+    height: 30px;
+}
+
+
+
+/*点击右上角头像显示工具箱*/
+header .personal_tool_box {
+    line-height: unset;
+    padding: 20px !important;
+    width: 266px !important;
+    right: 0;
+}
+
+header .personal_tool_box .personal_info {
+    color: var(--font-color) !important;
+}
+
+header .personal_tool_box .personal_info .avatar img {
+    width: 40px;
+    height: 40px;
+}
+
+
+header .personal_tool_box .personal_info .username {
+    margin-left: 15px;
+
+}
+
+header .personal_tool_box .personal_info .vipgrade {
+    margin-top: 15px;
+}
+
+header .personal_tool_box .vipgrade {
+    background-image: url('../images/vipbg.png');
+    height: 40px;
+    background-size: 100% 100%;
+    margin-bottom: 16px;
+    padding: 5px 10px;
+    color: var(--primary-color);
+}
+
+header .personal_tool_box .vipgrade .vipicon {
+    height: 26px;
+}
+
+header .personal_tool_box .progress_box {
+    width: 100%;
+    margin-top: 10px;
+}
+
+header .personal_tool_box .widget {
+    border-bottom: 1px solid var(--max-grey-font-color);
+}
+
+header .personal_tool_box .logout {
+    margin-top: 10px;
+
+}
+
+header .personal_tool_box .logout a {
+    color: var(--grey-font-color) !important;
+    font-size: 14px;
+
+}
+
+header .add_widget {
+    height: 40px;
+    line-height: 40px;
+    background-color: #fff !important;
+    color: var(--font-color) !important;
+    margin-bottom: 15px;
+    border-radius: 2px;
+    border: 1px dashed var(--max-grey-font-color) !important;
+    display: block;
+    margin: 15px 0;
+    text-align: center;
+    cursor: pointer;
+}
+
+
+
+main .menu .quick_btn_no a {
+    height: 40px;
+    line-height: 40px;
+    background-color: #fff !important;
+    color: var(--font-color) !important;
+    margin-bottom: 15px;
+    border-radius: 2px;
+    border: 1px dashed var(--max-grey-font-color) !important;
+    display: block;
+}
+
+main .add_widget {
+    height: 40px;
+    line-height: 40px;
+    background-color: #fff !important;
+    color: var(--font-color) !important;
+    margin-bottom: 15px;
+    border-radius: 2px;
+    border: 1px dashed var(--max-grey-font-color) !important;
+    display: block;
+    margin: 15px 0;
+    text-align: center;
+    cursor: pointer;
+}
+
+
+
+
+main {
+    margin-top: 20px;
+}
+
+main .layui-row {
+    width: 100%;
+}
+
+main .menu {
+    background-color: #fff;
+    min-height: 400px;
+    border-radius: 5px;
+    padding: 15px;
+}
+
+main .menu .quick_btn a {
+    height: 40px;
+    line-height: 40px;
+    background-color: var(--primary-color) !important;
+    color: #fff !important;
+    margin-bottom: 15px;
+    border: 0 !important;
+    border-radius: 2px;
+}
+
+main .menu a {
+    display: block;
+    height: 48px;
+    line-height: 48px;
+    border-radius: 4px;
+    font-size: 16px;
+    color: var(font-color);
+    cursor: pointer;
+
+}
+
+main .menu a .iconfont {
+    font-size: 18px;
+    margin-right: 10px;
+}
+
+main .menu a.firstmenu {
+    padding-left: 20px;
+}
+
+
+main .menu a:not(.current):hover {
+    background-color: #F8F9FB;
+}
+
+
+
+main .menu a.secmenu {
+    padding-left: 46px;
+    color: var(--grey-font-color);
+
+}
+
+main .menu a.current {
+    background-color: var(--transition-color);
+    color: var(--primary-color);
+}

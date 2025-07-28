@@ -5,7 +5,7 @@
             <form class="layui-form " method="get">
                 <div class="rc-flex-vertical-center rc-searchbox">
                     <div class="layui-inline ">
-                        <label class="layui-form-label">岗位职务</label>
+                        <label class="layui-form-label">钩子名称</label>
                         <div class="layui-input-inline ">
                             <input type="text" name="title" placeholder="" value="<?php echo request()->get('title', ''); ?>" autocomplete="off" class="layui-input">
                         </div>
