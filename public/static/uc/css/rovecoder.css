@@ -131,6 +131,7 @@ body {
     padding: 15px;
     border-radius: 4px;
     margin-top: 6px;
+    z-index: 999;
 }
 
 
@@ -161,8 +162,19 @@ header .personal_bar a img {
     height: 30px;
 }
 
-
-
+/** 消息通知**/
+header .message li {
+    height: 40px;
+    line-height: 40px;
+    padding: 0 10px;
+    border-radius: 4px;
+}
+header .message li:hover{
+    background-color: var(--max-grey-font-color) ;
+}
+header .message .layui-badge{
+    margin-left: 15px;
+}
 /*点击右上角头像显示工具箱*/
 header .personal_tool_box {
     line-height: unset;

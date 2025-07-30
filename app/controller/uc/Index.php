@@ -39,7 +39,7 @@ class Index extends UcBase
             $bllUcenterIndexLayout = new  BllUcenterIndexLayout();
             $layouts               = $bllUcenterIndexLayout->getLayout();
             View::assign('layouts', $layouts);
-            dump($layouts);
+   
             return $this->view();
         }
     }

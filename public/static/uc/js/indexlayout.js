@@ -3,7 +3,9 @@ layui.use(function () {
     var $ = layui.jquery;
     var layer = layui.layer;
     var form = layui.form;
-
+    var element = layui.element;
+    var widgetTypeTabIdx = 0;
+    var checkwidgetident = '';
 
     function initAddWidgetBtn() {
         $('.widgets').each(function (i, v) {
@@ -35,7 +37,7 @@ layui.use(function () {
             area: ['90%', '90%'], // 宽高
             title: '选择组件',
             content: `
-                <div class="layui-tab layui-tab-brief">
+                <div class="layui-tab layui-tab-brief" lay-filter="widgetTypeTab">
                     <ul class="layui-tab-title">
                         <li class="layui-this">选择挂件</li>
                         <li>自定义内容</li>
@@ -51,12 +53,12 @@ layui.use(function () {
     `,
             btn: ['确定', '关闭'], //按钮
             btn1: function (index, layero, that) {
-                thisaddwidget.before('<div class="widget" type="2">' + $('#customWidgetContent').val() + '</div>');
-                // chooseWidget(thisaddwidget);
-
-                layer.closeAll();
-
-
+                if (widgetTypeTabIdx == 1) {
+                    thisaddwidget.before('<div class="widget" type="2">' + $('#customWidgetContent').val() + '</div>');
+                    layer.closeAll();
+                } else {
+                    chooseWidget(thisaddwidget);
+                }
             },
             success: function () {
                 getAllWidget();
@@ -66,23 +68,10 @@ layui.use(function () {
 
     })
 
-
-
-
-
-    var element = layui.element;
-
     // tab 切换事件
 
-    element.on('tab(filter)', function (data) {
-
-        console.log(this); // 当前 tab 标题所在的原始 DOM 元素
-
-        console.log(data.index); // 得到当前 tab 项的所在下标
-
-        console.log(data.elem); // 得到当前的 tab 容器
-
-        console.log(data.id); // 得到当前的 tab ID(2.9.11+)
+    element.on('tab(widgetTypeTab)', function (data) {
+        widgetTypeTabIdx = data.index;
 
     });
 
@@ -99,7 +88,7 @@ layui.use(function () {
                     $.each(data.data.widgets.data, function (i, v) {
                         html += `  <div class="layui-col-md4">
                                             <div class=""><img src="` + v.logo + `"/></div>
-                                            <div ><input type="radio" title="` + v.title + `"/></div>
+                                            <div ><input name="widget" lay-filter="checkwidget" type="radio"value="`+ v.ident + `" title="` + v.title + `"/></div>
                                        </div>`;
                     })
                     html += '</div">';
@@ -115,7 +104,17 @@ layui.use(function () {
         });
     }
 
+    // 选择Widget 事件
+    form.on('radio(checkwidget)', function (data) {
+        checkwidgetident = elem.value;
+    });
+
     function chooseWidget(thisaddwidget) {
+
+
+
+
+
         $.ajax({
             url: '/uc/Index/index?optype=chooseWidget', //请求路径
             type: "POST", //请求方式
@@ -126,6 +125,7 @@ layui.use(function () {
                 if (data.code == 0) {
                     console.log(data.data.widget);
                     thisaddwidget.before(data.data.widget);
+                    layer.closeAll();
                 } else {
 
                 }
@@ -154,7 +154,6 @@ layui.use(function () {
 
         });
 
-        console.log(widgets);
         $.ajax({
             url: '/uc/Index/index?optype=saveLayout', //请求路径
             type: "POST", //请求方式

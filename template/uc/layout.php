@@ -48,10 +48,18 @@
                             <img src="/static/uc/images/notice.png" />
                         </a>
 
-                        <div class="rc-dropdown-content  layui-anim layui-anim-downbit layui-panel">
+                        <div class="rc-dropdown-content  layui-anim layui-anim-downbit layui-panel message">
+
                             <ul>
-                                <li>asdawdasd</li>
+                                <li>系统消息 <span class="layui-badge">2</span></li>
+                                <li>赞和收藏 <span class="layui-badge">99+</span></li>
+                                <li>评论</li>
                             </ul>
+                            <div class="widgets" area="2">
+
+                            </div>
+
+
                         </div>
 
 
@@ -113,7 +121,23 @@
                     <div class="menu">
                         <?php $nowurl = strtolower(get_now_url()); ?>
 
-                        <div class="widgets" area="3"></div>
+                        <div class="widgets" area="3">
+
+
+                            <?php
+                            if (isset($layouts[3])) {
+                                foreach ($layouts[3] as $layout) {
+                                    if ($layout['type'] == 2) {
+                            ?>
+                                        <div class="widget" type="2"><?php echo $layout['html'] ?></div>
+                            <?php
+                                    }
+                                }
+                            }
+                            ?>
+
+
+                        </div>
 
                         <?php
                         foreach ($firstMenuNode->getSiblingsAndSelf() as $sibling) {
@@ -230,6 +254,8 @@
     ?>
         <div class="save-layout-bar">
             <button class="layui-btn layui-btn-primary" id="save-layout">保存布局</button>
+            <a class="layui-btn " href="/uc/Index/index">完成布局</a>
+            <a class="layui-btn " href="/uc/Index/index" id="" target="_blank">预览</a>
         </div>
     <?php
     }
