@@ -8,12 +8,24 @@
     <meta charset="utf-8">
     <link href="/static/uc/css/theme.css" rel="stylesheet">
     <link href="/static/uc/lib/layui/css/layui.css" rel="stylesheet">
-    <link href="/static/uc/css/layout.css" rel="stylesheet">
-    <link href="/static/uc/css/index.css" rel="stylesheet">
+    <link href="/static/uc/css/rovecoder.css" rel="stylesheet">
+
     <script src="/static/uc/lib/toastr/toastr.min.js"></script>
     <link href="/static/uc/lib/toastr/toastr.min.css" rel="stylesheet">
     <script src="/static/uc/lib/layui/layui.js"></script>
     <script src="/static/uc/js/rovecoder.js"></script>
+
+    <?php
+    if (is_sys_admin() && request()->get('layout', '') == 'layout') {
+    ?>
+        <link href="/static/uc/css/indexlayout.css" rel="stylesheet">
+        <script src="/static/uc/js/indexlayout.js"></script>
+    <?php
+
+    }
+    ?>
+
+
 </head>
 
 <body>
@@ -21,6 +33,8 @@
         <img style="width: 100%;height: 40px; max-width: 100%;-o-object-fit: cover; object-fit: cover;"
             src="https://p9-piu.byteimg.com/tos-cn-i-8jisjyls3a/8c759ddb57d0440986f4768fc644f879~tplv-8jisjyls3a-2:0:0:q75.image" />
     </div>
+    <div class="widgets" area="1"></div>
+
     <header>
         <div class="rc-container">
             <div class="rc-flex rc-flex-between">
@@ -49,7 +63,7 @@
                         </a>
 
                         <div class="rc-dropdown-content personal_tool_box  layui-anim layui-anim-downbit layui-panel">
-                            <div class=" widget personal_info">
+                            <div class="  personal_info">
                                 <div class="rc-flex rc-flex-item-center ">
                                     <div class="avatar">
                                         <img src="/static/uc/images/avatar.png" />
@@ -78,6 +92,8 @@
                                 </div>
                             </div>
 
+                            <div class="widgets" area="2"></div>
+
                             <div class="rc-flex rc-flex-between logout">
                                 <div><a>我的资料</a></div>
                                 <div><a href="/uc/Logreg/logout">退出登录</a></div>
@@ -96,10 +112,8 @@
                 <div class="layui-col-md2">
                     <div class="menu">
                         <?php $nowurl = strtolower(get_now_url()); ?>
-                        <div class="quick_btn_no">
-                            <a class="layui-btn"> <i class="iconfont icon-tianjia "></i>设置组件</a>
-                        </div>
 
+                        <div class="widgets" area="3"></div>
 
                         <?php
                         foreach ($firstMenuNode->getSiblingsAndSelf() as $sibling) {
@@ -208,10 +222,18 @@
             </div>
         </div>
 
+
     </main>
 
-
-
+    <?php
+    if (is_sys_admin() && request()->get('layout', '') == 'layout') {
+    ?>
+        <div class="save-layout-bar">
+            <button class="layui-btn layui-btn-primary" id="save-layout">保存布局</button>
+        </div>
+    <?php
+    }
+    ?>
 
 
 

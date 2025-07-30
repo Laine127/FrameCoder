@@ -212,6 +212,7 @@ header .personal_tool_box .widget {
     border-bottom: 1px solid var(--max-grey-font-color);
 }
 
+
 header .personal_tool_box .logout {
     margin-top: 10px;
 
@@ -223,46 +224,6 @@ header .personal_tool_box .logout a {
 
 }
 
-header .add_widget {
-    height: 40px;
-    line-height: 40px;
-    background-color: #fff !important;
-    color: var(--font-color) !important;
-    margin-bottom: 15px;
-    border-radius: 2px;
-    border: 1px dashed var(--max-grey-font-color) !important;
-    display: block;
-    margin: 15px 0;
-    text-align: center;
-    cursor: pointer;
-}
-
-
-
-main .menu .quick_btn_no a {
-    height: 40px;
-    line-height: 40px;
-    background-color: #fff !important;
-    color: var(--font-color) !important;
-    margin-bottom: 15px;
-    border-radius: 2px;
-    border: 1px dashed var(--max-grey-font-color) !important;
-    display: block;
-}
-
-main .add_widget {
-    height: 40px;
-    line-height: 40px;
-    background-color: #fff !important;
-    color: var(--font-color) !important;
-    margin-bottom: 15px;
-    border-radius: 2px;
-    border: 1px dashed var(--max-grey-font-color) !important;
-    display: block;
-    margin: 15px 0;
-    text-align: center;
-    cursor: pointer;
-}
 
 
 
@@ -271,9 +232,6 @@ main {
     margin-top: 20px;
 }
 
-main .layui-row {
-    width: 100%;
-}
 
 main .menu {
     background-color: #fff;
