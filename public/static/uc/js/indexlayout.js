@@ -8,23 +8,22 @@ layui.use(function () {
     var checkwidgetident = '';
 
     function initAddWidgetBtn() {
+        var add_widgethtml = `
+                        <div class="add_widget">
+                             <i class="iconfont icon-tianjia "></i>  插入组件
+                        </div>
+        `;
         $('.widgets').each(function (i, v) {
             if ($(this).children().length == 0) {
                 var area = $(this).attr('area');
-                $(this).html(`
-                        <div class="add_widget" area="` + area + `">
-                             <i class="iconfont icon-tianjia "></i>  插入组件
-                        </div>
-                    `);
+                $(this).html(add_widgethtml);
             }
         });
 
         $('.widget').next('.add_widget').remove();
-        $('.widget').after(`
-            <div class="add_widget">
-                <i class="iconfont icon-tianjia "></i>  插入组件
-            </div>
-        `);
+        $('.widgets').find('.widget:first').prev().remove();
+        $('.widgets').find('.widget:first').before(add_widgethtml);
+        $('.widget').after(add_widgethtml);
     }
     initAddWidgetBtn();
 
@@ -55,6 +54,7 @@ layui.use(function () {
             btn1: function (index, layero, that) {
                 if (widgetTypeTabIdx == 1) {
                     thisaddwidget.before('<div class="widget" type="2">' + $('#customWidgetContent').val() + '</div>');
+                    initAddWidgetBtn();
                     layer.closeAll();
                 } else {
                     chooseWidget(thisaddwidget);
@@ -111,10 +111,6 @@ layui.use(function () {
 
     function chooseWidget(thisaddwidget) {
 
-
-
-
-
         $.ajax({
             url: '/uc/Index/index?optype=chooseWidget', //请求路径
             type: "POST", //请求方式
@@ -124,7 +120,7 @@ layui.use(function () {
             success: function (data) {
                 if (data.code == 0) {
                     console.log(data.data.widget);
-                    thisaddwidget.before(data.data.widget);
+                    thisaddwidget.before('<div class="widget" type="0">' + data.data.widget + '</div>');
                     layer.closeAll();
                 } else {
 
@@ -137,6 +133,28 @@ layui.use(function () {
 
         });
     }
+
+
+
+    /**** 移除挂件******/
+    $('body').on('mouseenter', '.widget', function (e) {
+        $(this).find('.delwidget').remove();
+        $(this).append('<div class="delwidget"><i class="icon-a-shanchu iconfont"></i></div>');
+    });
+
+
+    $('body').on('mouseleave', '.widget', function (e) {
+        $(this).find('.delwidget').remove();
+    });
+
+
+
+    $('body').on('click', '.delwidget', function (e) {
+        $(this).parent().next('.add_widget').remove();
+        $(this).parent().remove();
+        initAddWidgetBtn();
+    });
+    /**** 移除挂件结束******/
 
 
     $('#save-layout').click(function () {

@@ -14,9 +14,20 @@
     text-align: center;
     width: 100%;
     box-sizing: border-box;
+
 }
 
+.widget {
+    position: relative;
+}
 
+.widget .delwidget {
+    position: absolute;
+    top: 0;
+    right: 0;
+    cursor: pointer;
+    color: #ff5722;
+}
 
 .save-layout-bar {
     position: fixed;
