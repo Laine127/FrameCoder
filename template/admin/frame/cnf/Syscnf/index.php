@@ -79,7 +79,12 @@
 
 
 
-
+                                <div class="layui-form-item">
+                                    <label class="layui-form-label">自定义首页布局</label>
+                                    <div class="layui-input-block">
+                                        <a class="primary" href="/uc/Index/index?layout=layout" target="_blank" style="line-height: 30px;">立即去设计</a>
+                                    </div>
+                                </div>
 
 
 

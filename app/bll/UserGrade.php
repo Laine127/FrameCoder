@@ -90,4 +90,23 @@ class UserGrade
             ->where('id', '=', $id)
             ->delete();
     }
+
+
+    /**
+     * 当前积分所在会员等级区间
+     *
+     * @param integer $points
+     * @return array
+     */
+    public function nowGradeRange(int $points): array
+    {
+        $grades = $this->select();
+        $nowGrade = [];
+        foreach ($grades as $key => $value) {
+            if ($points >= $value['points']) {
+                $nowGrade = $value;
+            }
+        }
+        return $nowGrade;
+    }
 }

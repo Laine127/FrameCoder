@@ -59,6 +59,9 @@ class Message
                     $instance = $reflectionClass->newInstance();
                     $content = $temp['content'];
                     foreach ($data as $dkey => $d) {
+                        if (!is_string($d)) {
+                            continue;
+                        }
                         $content =  str_replace('{#' . $dkey . '#}', $d, $content);
                     }
 

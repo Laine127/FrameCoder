@@ -128,7 +128,7 @@ layui.use(function () {
             if (elementOffset.left + elementWidth > $(window).width()) {
                 dropdownContent.css({ "right": 0 });
             }
-           
+
             console.log(elementOffset);
 
 
@@ -178,6 +178,20 @@ layui.use(function () {
     $('.rc-tips').mouseleave(function () {
         layer.close(rc_tip_lay);
     });
+
+
+    //菜单展开收起
+    $('.menu').find('.icon-xiala').click(function () {
+        if ($(this).hasClass('shou')) {
+            $(this).removeClass('shou');
+            $(this).parent().parent().find('.sec_menu_box').show();
+        }
+        else {
+            $(this).addClass('shou');
+            $(this).parent().parent().find('.sec_menu_box').hide();
+        }
+
+    })
 
 });
 

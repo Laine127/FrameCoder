@@ -31,7 +31,7 @@
                             <?php
                             foreach ($cates as $cate) {
                             ?>
-                                <option value="<?php echo $cate['id']?>" <?php echo $menuinfo['cid'] == $cate['id'] ? 'selected' : '' ?>><?php echo $cate['title']; ?></option>
+                                <option value="<?php echo $cate['id'] ?>" <?php echo $menuinfo['cid'] == $cate['id'] ? 'selected' : '' ?>><?php echo $cate['title']; ?></option>
                             <?php
                             }
                             ?>
@@ -62,6 +62,14 @@
                     <label class="layui-form-label">链接地址</label>
                     <div class="layui-input-block">
                         <input type="text" name="url" autocomplete="off" value="<?php echo $menuinfo['url']; ?>" lay-verify="required" class="layui-input" title="分类名称" />
+
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">导航图标</label>
+                    <div class="layui-input-block">
+                        <?php echo element('singleimage', name: 'iconpic', value: $menuinfo['iconpic']) ?>
 
                     </div>
                 </div>
@@ -116,13 +124,14 @@
         el_cascader_.setValue(<?php echo $menuinfo['pid'] ?>);
 
         form.on('submit(submit)', function(data) {
+        delete data['iconpic_file'];
             $.ajax({
                 url: '/admin/HomeMenu/editemenu?id=<?php echo request()->get('id') ?>', //请求路径
                 type: "POST", //请求方式
                 data: data.field, // 默认写法
                 success: function(data) {
                     if (data.code == 0) {
-                        toastr_success("添加成功", function() {
+                        toastr_success("编辑成功", function() {
                             window.location.href = '/admin/HomeMenu/menus';
                         });
                     } else {

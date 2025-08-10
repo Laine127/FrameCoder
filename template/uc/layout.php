@@ -9,9 +9,9 @@
     <link href="/static/uc/css/theme.css" rel="stylesheet">
     <link href="/static/uc/lib/layui/css/layui.css" rel="stylesheet">
     <link href="/static/uc/css/rovecoder.css" rel="stylesheet">
+    <script src="/static/uc/lib/jquery/jquery.min.js"></script>
     <script src="/static/uc/lib/toastr/toastr.min.js"></script>
     <link href="/static/uc/lib/toastr/toastr.min.css" rel="stylesheet">
-    <script href="/static/uc/lib/jquery/jquery.min.js"></script>
     <script src="/static/uc/lib/layui/layui.js"></script>
     <script src="/static/uc/js/rovecoder.js"></script>
 
@@ -29,37 +29,40 @@
 </head>
 
 <body>
-    <div>
-        <img style="width: 100%;height: 40px; max-width: 100%;-o-object-fit: cover; object-fit: cover;"
-            src="https://p9-piu.byteimg.com/tos-cn-i-8jisjyls3a/8c759ddb57d0440986f4768fc644f879~tplv-8jisjyls3a-2:0:0:q75.image" />
-    </div>
+
+    <?php
+    if (isset($layouts[1])) {
+        foreach ($layouts[1] as $layout) {
+            if ($layout['type'] == 2) {
+    ?>
+                <div class="widget" type="2"><?php echo $layout['html'] ?></div>
+    <?php
+            }
+        }
+    }
+    ?>
+
     <div class="widgets" area="1"></div>
 
     <header>
         <div class="rc-container">
             <div class="rc-flex rc-flex-between">
                 <div class="logo">
-                    <img src="/static/uc/images/logo.jpg" />
+                    <img src="<?php echo $SyscnfUcenterinfo['ucenterlogo'] ?>" />
+
                 </div>
 
                 <div class="rc-flex personal_bar">
                     <div class="rc-dropdown">
                         <a class="notice rc-dropbtn personal_bar_menu" id="notice">
                             <img src="/static/uc/images/notice.png" />
+                            <span class="layui-badge-dot"></span>
                         </a>
 
                         <div class="rc-dropdown-content  layui-anim layui-anim-downbit layui-panel message">
-
                             <ul>
                                 <li>系统消息 <span class="layui-badge">2</span></li>
-                                <li>赞和收藏 <span class="layui-badge">99+</span></li>
-                                <li>评论</li>
                             </ul>
-                            <div class="widgets" area="2">
-
-                            </div>
-
-
                         </div>
 
 
@@ -146,11 +149,11 @@
                             <div>
                                 <a class="item firstmenu  <?php echo $nowurl == strtolower($sibling->url) ? 'current' : ''; ?>"
                                     href="<?php echo $sibling->url == '' ? 'javascript:;' : $sibling->url; ?>">
-                                    <i class="iconfont icon-tiku"></i> <?php echo $sibling->title ?>
+                                    <i class="iconfont  <?php echo $sibling->icon ?>"></i> <?php echo $sibling->title ?>
                                     <?php
                                     if ($sibling->hasChildren()) {
                                     ?>
-                                        <i class="iconfont icon-xiala" style="float: right;"></i>
+                                        <i class="iconfont icon-xiala " style="float: right;"></i>
                                     <?php
                                     }
                                     ?>
@@ -184,53 +187,7 @@
 
                         ?>
 
-                        <div>
-                            <a class="item firstmenu current"><i class="iconfont icon-gongzuotai"></i>首页</a>
-                        </div>
 
-                        <div>
-                            <a class="item firstmenu">
-                                <i class="iconfont icon-tiku"></i>内容管理
-                                <i class="iconfont icon-xiala" style="float: right;"></i>
-                            </a>
-
-                            <div class="sec_menu_box">
-                                <a class="item secmenu ">我的投稿</a>
-                                <a class="item secmenu ">我的收藏</a>
-                                <a class="item secmenu ">沸点管理</a>
-                                <a class="item secmenu ">文章管理</a>
-                            </div>
-                        </div>
-
-
-                        <div>
-                            <a class="item firstmenu">
-                                <i class="iconfont icon-jiacuweixuanzhong"></i>内容管理
-                                <i class="iconfont icon-xiala" style="float: right;"></i>
-                            </a>
-
-                            <div class="sec_menu_box">
-                                <a class="item secmenu ">文章管理</a>
-                                <a class="item secmenu ">专栏管理</a>
-                                <a class="item secmenu ">沸点管理</a>
-                                <a class="item secmenu ">文章管理</a>
-                            </div>
-                        </div>
-
-
-                        <div>
-                            <a class="item firstmenu">
-                                <i class="iconfont icon-tiku"></i>内容管理
-                                <i class="iconfont icon-xiala" style="float: right;"></i>
-                            </a>
-
-                            <div class="sec_menu_box">
-                                <a class="item secmenu ">文章管理</a>
-                                <a class="item secmenu ">专栏管理</a>
-                                <a class="item secmenu ">沸点管理</a>
-                                <a class="item secmenu ">文章管理</a>
-                            </div>
-                        </div>
 
 
                     </div>

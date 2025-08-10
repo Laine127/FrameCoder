@@ -16,6 +16,10 @@ body {
     color: var(--font-color);
 }
 
+a.primary {
+    color: var(--primary-color);
+}
+
 .rc-container {
     max-width: 1440px;
     padding: 0 15px;
@@ -169,12 +173,15 @@ header .message li {
     padding: 0 10px;
     border-radius: 4px;
 }
-header .message li:hover{
-    background-color: var(--max-grey-font-color) ;
+
+header .message li:hover {
+    background-color: var(--max-grey-font-color);
 }
-header .message .layui-badge{
+
+header .message .layui-badge {
     margin-left: 15px;
 }
+
 /*点击右上角头像显示工具箱*/
 header .personal_tool_box {
     line-height: unset;
@@ -298,4 +305,13 @@ main .menu a.secmenu {
 main .menu a.current {
     background-color: var(--transition-color);
     color: var(--primary-color);
+}
+
+main .menu a .icon-xiala {
+    color: var(--grey-font-color);
+}
+
+main .menu a .icon-xiala.shou {
+    transform: rotate(-90deg);
+
 }

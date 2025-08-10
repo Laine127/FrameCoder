@@ -1,3 +1,8 @@
+<style>
+    .formdesc {
+        line-height: 35px;
+    }
+</style>
 <div class=" rc-pannel ">
     <div class="rc-pannel-body">
         <div class="layui-tab layui-tab-brief" lay-filter="tab_personal">
@@ -20,14 +25,14 @@
                     <form class="layui-form" action="">
                         <div class="layui-form-item">
                             <label class="layui-form-label">账号：</label>
-                            <div class="layui-input-block" style="line-height: 30px;">
-                                <?php echo request()->userinfo['username']; ?> <a class="primary" href="/uc/Logreg/logout" style="margin-left: 10px;">退出登录</a>
+                            <div class="layui-input-block formdesc">
+                                <?php echo request()->userinfo['username']; ?>
                             </div>
 
                         </div>
                         <div class="layui-form-item">
                             <label class="layui-form-label">密码：</label>
-                            <div class="layui-input-block" style="line-height: 30px;">
+                            <div class="layui-input-block formdesc" >
                                 <a href="javascript:;" id="changepwd" class="primary">修改密码</a>
                             </div>
 
@@ -35,7 +40,7 @@
 
                         <div class="layui-form-item">
                             <label class="layui-form-label">手机：</label>
-                            <div class="layui-input-block" style="line-height: 30px;">
+                            <div class="layui-input-block formdesc" >
                                 <?php echo request()->userinfo['phone']; ?>
                             </div>
 
@@ -43,7 +48,7 @@
 
                         <div class="layui-form-item">
                             <label class="layui-form-label">邮箱：</label>
-                            <div class="layui-input-block" style="line-height: 30px;">
+                            <div class="layui-input-block formdesc">
                                 <?php echo request()->userinfo['email']; ?>
                             </div>
 
@@ -51,14 +56,14 @@
 
                         <div class="layui-form-item">
                             <label class="layui-form-label">积分：</label>
-                            <div class="layui-input-block" style="line-height: 30px;">
+                            <div class="layui-input-block formdesc">
                                 <?php echo request()->userinfo['integral']; ?>
                             </div>
 
                         </div>
 
 
-                   
+
 
                     </form>
 

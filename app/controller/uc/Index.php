@@ -36,10 +36,7 @@ class Index extends UcBase
                     break;
             }
         } else {
-            $bllUcenterIndexLayout = new  BllUcenterIndexLayout();
-            $layouts               = $bllUcenterIndexLayout->getLayout();
-            View::assign('layouts', $layouts);
-   
+      
             return $this->view();
         }
     }
