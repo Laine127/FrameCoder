@@ -102,11 +102,18 @@ class UserGrade
     {
         $grades = $this->select();
         $nowGrade = [];
+        $nextPoints = 0;
         foreach ($grades as $key => $value) {
             if ($points >= $value['points']) {
                 $nowGrade = $value;
+                if ($key == count($grades) - 1) {
+                    $nextPoints = $value['points'];
+                } else {
+                    $nextPoints = $grades[$key + 1]['points'];
+                }
             }
         }
+        $nowGrade['nextPoints'] = $nextPoints;
         return $nowGrade;
     }
 }

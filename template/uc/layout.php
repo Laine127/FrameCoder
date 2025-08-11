@@ -29,18 +29,20 @@
 </head>
 
 <body>
-
-    <?php
-    if (isset($layouts[1])) {
-        foreach ($layouts[1] as $layout) {
-            if ($layout['type'] == 2) {
-    ?>
-                <div class="widget" type="2"><?php echo $layout['html'] ?></div>
-    <?php
+    <div class="widgets" area="5">
+        <?php
+        if (isset($layouts[1])) {
+            foreach ($layouts[1] as $layout) {
+                if ($layout['type'] == 2) {
+        ?>
+                    <div class="widget" type="2"><?php echo $layout['html'] ?></div>
+        <?php
+                }
             }
         }
-    }
-    ?>
+        ?>
+    </div>
+
 
     <div class="widgets" area="1"></div>
 
@@ -56,12 +58,29 @@
                     <div class="rc-dropdown">
                         <a class="notice rc-dropbtn personal_bar_menu" id="notice">
                             <img src="/static/uc/images/notice.png" />
-                            <span class="layui-badge-dot"></span>
+                            <?php if ($messageUnreadCount > 0) {
+                            ?>
+                                <span class="layui-badge-dot"></span>
+                            <?php
+                            } ?>
+
+
                         </a>
 
                         <div class="rc-dropdown-content  layui-anim layui-anim-downbit layui-panel message">
                             <ul>
-                                <li>系统消息 <span class="layui-badge">2</span></li>
+                                <li>
+                                    <a href="/uc/UserMessage/system">
+                                        系统消息
+                                        <?php if ($messageUnreadCount > 0) {
+                                        ?>
+                                            <span class="layui-badge"><?php echo $messageUnreadCount; ?></span>
+                                        <?php
+                                        } ?>
+
+                                    </a>
+
+                                </li>
                             </ul>
                         </div>
 
@@ -77,36 +96,51 @@
                             <div class="  personal_info">
                                 <div class="rc-flex rc-flex-item-center ">
                                     <div class="avatar">
-                                        <img src="/static/uc/images/avatar.png" />
+                                        <img src="<?php echo $userBasicInfo && $userBasicInfo['avatar'] ? $userBasicInfo['avatar'] : '/static/uc/images/avatar.png' ?>" />
+
                                     </div>
                                     <div class="username">
-                                        流浪码农
+                                        <?php echo request()->userinfo['username']; ?>
                                     </div>
                                 </div>
+                                <?php if (isset($nowGrade) &&  $nowGrade['nextPoints'] > 0) {
+                                ?>
+                                    <div class="vipgrade">
+                                        <div class="rc-flex rc-flex-between rc-flex-item-center ">
+                                            <div>会员等级：
+                                                <span>
+                                                    <?php if ($nowGrade['icon']) {
+                                                    ?>
+                                                        <img class="vipicon" src="<?php echo $nowGrade['icon'] ?>" />
+                                                    <?php
+                                                    } else {
+                                                        echo $nowGrade['title'];
+                                                    } ?>
 
-                                <div class="vipgrade">
-                                    <div class="rc-flex rc-flex-between rc-flex-item-center ">
-                                        <div>会员等级：<span><img class="vipicon" src="/static/uc/images/vip1.png" /></span>
+                                                </span>
+                                            </div>
+
+                                            <div><?php echo request()->userinfo['integral']; ?>/<?php echo $nowGrade['nextPoints'] ?></div>
+
                                         </div>
 
-                                        <div>12/1000</div>
-
-                                    </div>
-
-                                    <div class="progress_box">
-                                        <div class="layui-progress">
-                                            <div class="layui-progress-bar" lay-percent="50%"></div>
+                                        <div class="progress_box">
+                                            <div class="layui-progress">
+                                                <div class="layui-progress-bar" lay-percent="<?php echo request()->userinfo['integral'] / $nowGrade['nextPoints'] * 100; ?>%"></div>
+                                            </div>
                                         </div>
                                     </div>
 
+                                <?php
+                                } ?>
 
-                                </div>
                             </div>
 
                             <div class="widgets" area="2"></div>
 
                             <div class="rc-flex rc-flex-between logout">
-                                <div><a>我的资料</a></div>
+                                <div><a href="/uc/personal/index">我的资料</a></div>
+
                                 <div><a href="/uc/Logreg/logout">退出登录</a></div>
                             </div>
                         </div>
