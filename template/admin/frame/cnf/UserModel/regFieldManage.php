@@ -75,11 +75,13 @@ $regex_arr = common_regex();
                                 <td>
                                     <div class="layui-input-inline" style="width: 100px;">
                                         <select name="field[<?php echo $key ?>][type]" <?php echo $field['issystem'] = 1 ? 'disabled ' : '' ?>>
-                                            <option value="string">字符串</option>
-                                            <option value="text">文本</option>
-                                            <option value="integer">整数</option>
-                                            <option value="decimal">小数</option>
-                                            <option value="datetime">时间</option>
+                                            <option value="string" <?php echo $field['type'] == 'string' ? 'selected' : '' ?>>字符串</option>
+                                            <option value="text" <?php echo $field['type'] == 'text' ? 'selected' : '' ?>>文本</option>
+                                            <option value="integer" <?php echo $field['type'] == 'integer' ? 'selected' : '' ?>>整数</option>
+                                            <option value="decimal" <?php echo $field['type'] == 'decimal' ? 'selected' : '' ?>>小数</option>
+                                            <option value="date" <?php echo $field['type'] == 'date' ? 'selected' : '' ?>>日期</option>
+                                            <option value="datetime" <?php echo $field['type'] == 'datetime' ? 'selected' : '' ?>>日期含时间</option>
+
                                         </select>
                                     </div>
                                 </td>
@@ -246,8 +248,9 @@ $regex_arr = common_regex();
                                             <option value="string">字符串</option>
                                             <option value="text">文本</option>
                                             <option value="integer">整数</option>
-                                            <option>小数</option>
-                                            <option>时间</option>
+                                            <option value="decimal">小数</option>
+                                            <option value="date" >日期</option>
+                                            <option value="datetime" >日期含时间</option>
                                         </select>
                                     </div>
                                 </td>
