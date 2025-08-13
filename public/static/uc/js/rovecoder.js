@@ -95,7 +95,7 @@ function getTreeCheckedIds(jsonobj) {
  * @returns 
  */
 function getAllChkIds() {
-    var item = $('.item_checkbox');
+    var item = $('.item_checkbox:checked');
     var ids = "";
     $.each(item, function (i, v) {
         ids += $(this).val() + ',';

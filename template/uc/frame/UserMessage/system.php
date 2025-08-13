@@ -28,11 +28,11 @@
             </div>
             <div>
 
-                <button type="button" class="layui-btn layui-btn-sm">
+                <button type="button" class="layui-btn layui-btn-sm" id="setAllRead">
                     <i class="layui-icon layui-icon-fonts-clear"></i>
                     全部标记已读
                 </button>
-                <button type="button" class="layui-btn layui-btn-sm layui-border-blue">
+                <button type="button" class="layui-btn layui-btn-sm layui-border-blue" id="delmessage">
                     <i class="layui-icon layui-icon-reduce-circle"></i>
                     删除
                 </button>
@@ -46,55 +46,28 @@
 
         <div class="messages">
 
-            <div class="item rc-flex rc-flex-between rc-flex-item-center bold">
-                <div class="title">
-                    <input type="checkbox" class="item_checkbox" /> <a href=""> admin收藏了你的文章 </a>
-                </div>
-                <div class="time">
-                    2028-08-08
+            <?php
+            foreach ($messages as $key => $message) {
+            ?>
+                <div class="item rc-flex rc-flex-between rc-flex-item-center <?php echo $message->isread == 0 ? 'bold' : '' ?>">
+                    <div class="title">
+                        <input type="checkbox" class="item_checkbox" value="<?php echo $message->id ?>" autocomplete="off" />
+                        <a <?php echo $message->link ? 'target="_blank"' : '' ?> href="<?php echo $message->link ? $message->link : 'javascript:void(0)' ?>">
+                            <?php echo $message->content ?>
+                        </a>
+
+
+                    </div>
+                    <div class="time">
+                        <?php echo $message->sendtime ?>
+                    </div>
+
                 </div>
 
-            </div>
 
-            <div class="item rc-flex rc-flex-between rc-flex-item-center ">
-                <div class="title">
-                    <input type="checkbox" class="item_checkbox" /> <a href=""> admin收藏了你的文章 </a>
-                </div>
-                <div class="time">
-                    2028-08-08
-                </div>
-
-            </div>
-
-            <div class="item rc-flex rc-flex-between rc-flex-item-center bold">
-                <div class="title">
-                    <input type="checkbox" class="item_checkbox" /> <a href=""> admin收藏了你的文章 </a>
-                </div>
-                <div class="time">
-                    2028-08-08
-                </div>
-
-            </div>
-
-            <div class="item rc-flex rc-flex-between rc-flex-item-center ">
-                <div class="title">
-                    <input type="checkbox" class="item_checkbox" /> <a href=""> admin收藏了你的文章《uluCloud高防服务器-限时特惠:支持BTC/USDT付款，CMIN2/9929优化线路》 </a>
-                </div>
-                <div class="time">
-                    2028-08-08
-                </div>
-
-            </div>
-
-            <div class="item rc-flex rc-flex-between rc-flex-item-center ">
-                <div class="title">
-                    <input type="checkbox" class="item_checkbox" /> <a href=""> admin收藏了你的文章 </a>
-                </div>
-                <div class="time">
-                    2028-08-08
-                </div>
-
-            </div>
+            <?php
+            }
+            ?>
 
 
         </div>
@@ -103,6 +76,69 @@
     </div>
 
     <div class="rc-pannel-footer">
-        <div id="pagebar"></div>
+        <div id="pagebar">
+            <?php echo paginator($messages->total(), 20); ?>
+
+        </div>
     </div>
 </div>
+
+
+
+<script>
+    layui.use(function() {
+        var form = layui.form;
+        $('#delmessage').click(function() {
+            var ids = getAllChkIds();
+            if (ids == '') {
+                toastr_error('请选择要删除的消息');
+                return;
+            }
+
+            $.ajax({
+                url: '/uc/UserMessage/delete', //请求路径
+                type: "POST", //请求方式
+                data: {
+                    ids: ids,
+                },
+                success: function(data) {
+                    if (data.code == 0) {
+                        window.location.reload();
+
+                    } else {
+                        toastr_error(data.message);
+                    }
+                },
+                error: function() {
+
+                },
+
+            });
+        });
+
+
+        $('#setAllRead').click(function() {
+            $.ajax({
+                url: '/uc/UserMessage/setAllRead', //请求路径
+                type: "POST", //请求方式
+                success: function(data) {
+                    if (data.code == 0) {
+                        toastr_success('标记已读成功', function() {
+                            window.location.reload();
+                        });
+
+
+
+                    } else {
+                        toastr_error(data.message);
+                    }
+                },
+                error: function() {
+
+                },
+
+            });
+        })
+
+    });
+</script>
