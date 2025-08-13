@@ -79,7 +79,8 @@ class Plugin
 
             //检查安装菜单
             $install_database_menus =  $this->checkInstallMenu($extractpath . '/menu.php', $plugininfo['ident']);
-            $install_database_ucmenus =  $this->checkInstallMenu($extractpath . '/ucmenu.php', $plugininfo['ident']); //用户中心菜单
+            $install_database_ucmenus =  $this->checkInstallUcMenu($extractpath . '/ucmenu.php', $plugininfo['ident']); //用户中心菜单
+
 
             //检查安装事件动作
             $intsall_hooks = $this->checkHook($extractpath . '/hook.php', $plugininfo['ident']);
@@ -163,7 +164,7 @@ class Plugin
             // 安装菜单
             $this->installMenu($install_database_menus);
             // 安装用户中心菜单
-            $this->installMenu($install_database_ucmenus);
+            $this->installUcMenu($install_database_ucmenus);
             //安装 Hook
             $this->installHook($intsall_hooks);
 
@@ -238,7 +239,7 @@ class Plugin
 
             // 安装菜单
             $this->installMenu($install_database_menus);
-            $this->installMenu($install_database_ucmenus);
+            $this->installUcMenu($install_database_ucmenus);
             //安装 Hook
             $this->installHook($intsall_hooks);
 
@@ -323,7 +324,7 @@ class Plugin
             // 安装菜单
             $this->installMenu($install_database_menus);
             // 安装用户中心菜单
-            $this->installMenu($install_database_ucmenus);
+            $this->installUcMenu($install_database_ucmenus);
 
             //安装 Hook
             $this->installHook($intsall_hooks);
@@ -559,6 +560,126 @@ class Plugin
         return [];
     }
 
+
+    /**
+     * 检查安装用户中心菜单
+     *
+     * @param string $menufile
+     * @return array
+     */
+    private function checkInstallUcMenu(string $menufile, string $pluginname): array
+    {
+        if (file_exists($menufile)) {
+            $installmenus = include $menufile;
+
+            //获取数据库所有的菜单 ident做主键
+            $bllAdminMenu  = new AdminMenu();
+            $databasemenus = $bllAdminMenu->select();
+            $databasemenus = array_column($databasemenus, null, 'ident');
+
+            /**判断删除的菜单 */
+            $delmenus = [];
+            if (isset($installmenus['delete']) && $installmenus['delete']) {
+
+                $delmenus = $installmenus['delete'];
+            }
+
+
+            /**判断添加的菜单 */
+            $addmenus = [];
+            if (isset($installmenus['add']) && $installmenus['add']) {
+                foreach ($installmenus['add'] as $key => $imenu) {
+
+                    if (trim($imenu['title']) == '') {
+                        throw new Exception('菜单名不能为空');
+                    }
+                    if (trim($imenu['ident']) == '') {
+                        throw new Exception('菜单' . $imenu['title'] . '标识不能为空');
+                    }
+                    $addmenus[] = [
+                        'ident'    => $imenu['ident'],
+                        'title'    => $imenu['title'],
+                        'pident'   => isset($imenu['pident']) ? $imenu['pident'] : '',
+                        'url'      => isset($imenu['url']) ? $imenu['url'] : '',
+                        'icon'     => isset($imenu['icon']) ? $imenu['icon'] : '',
+                        'type'     => isset($imenu['type']) ? $imenu['type'] : 0,
+                        'sort'     => isset($imenu['sort']) ? $imenu['sort'] : 0,
+                        'plugin'   => $pluginname
+                    ];
+                }
+
+                $addmenuidents = array_column($addmenus, 'ident');
+
+                foreach ($installmenus['add'] as $key => $imenu) {
+                    if ($imenu['pident'] !== '' && in_array($imenu['pident'], $delmenus)) {
+                        throw new Exception('菜单 "' . $imenu['title'] . '"父标识错误(找不到)');
+                    }
+
+                    if (
+                        $imenu['pident'] !== '' &&
+                        !in_array($imenu['pident'], $addmenuidents) &&
+                        !key_exists($imenu['pident'], $databasemenus)
+                    ) {
+                        throw new Exception('菜单"' . $imenu['title'] . '"父标识错误(找不到)');
+                    }
+                }
+            }
+
+
+            /**判断编辑的菜单 */
+            $editmenus = [];
+            if (isset($installmenus['edit']) && $installmenus['edit']) {
+                foreach ($installmenus['edit'] as $key => $imenu) {
+
+                    if (trim($imenu['title']) == '') {
+                        throw new Exception('菜单名不能为空');
+                    }
+                    if (trim($imenu['ident']) == '') {
+                        throw new Exception('菜单' . $imenu['title'] . '标识不能为空');
+                    }
+                    $editmenus[] = [
+                        'ident'    => $imenu['ident'],
+                        'title'    => $imenu['title'],
+                        'pident'   => isset($imenu['pident']) ? $imenu['pident'] : '',
+                        'url'      => isset($imenu['url']) ? $imenu['url'] : '',
+                        'icon'     => isset($imenu['icon']) ? $imenu['icon'] : '',
+                        'type'     => isset($imenu['type']) ? $imenu['type'] : 0,
+                        'sort'     => isset($imenu['sort']) ? $imenu['sort'] : 0,
+                        'plugin'   => $pluginname
+                    ];
+                }
+
+                $editmenuidents = array_column($editmenus, 'ident');
+
+                foreach ($installmenus['edit'] as $key => $imenu) {
+                    if (
+                        $imenu['pident'] !== '' &&
+                        in_array($imenu['pident'], $delmenus)
+                    ) {
+                        throw new Exception('菜单' . $imenu['title'] . '父标识错误(找不到)');
+                    }
+
+                    if (
+                        $imenu['pident'] !== '' &&
+                        !in_array($imenu['pident'], $addmenuidents)
+                        && !key_exists($imenu['pident'], $editmenuidents)
+                    ) {
+                        throw new Exception('菜单' . $imenu['title'] . '父标识错误(找不到)');
+                    }
+                }
+            }
+
+            return [
+                'delmenus'  => $delmenus,
+                'addmenus'  => $addmenus,
+                'editmenus' => $editmenus,
+            ];
+        }
+
+        return [];
+    }
+
+
     /**
      * 检查安装的动作事件
      *
@@ -675,7 +796,48 @@ class Plugin
             }
 
             Db::commit();
-        } catch (Exception $ex) {
+        } catch (Throwable $ex) {
+            Db::rollBack();
+            throw $ex;
+        }
+    }
+
+
+    private function installUcMenu(array $menus)
+    {
+        Db::beginTransaction();
+        try {
+
+            //删除 
+            if (isset($menus['delmenus']) && $menus['delmenus']) {
+                foreach ($menus['delete'] as $key => $imenu) {
+                    Db::table('frame_ucenter_menu')
+                        ->where('ident', '=', $imenu['ident'])
+                        ->delete();
+                }
+            }
+
+
+            //新增
+            if (isset($menus['addmenus']) && $menus['addmenus']) {
+                foreach ($menus['addmenus'] as $key => $imenu) {
+                    Db::table('frame_ucenter_menu')
+                        ->insertGetId($imenu);
+                }
+            }
+
+            //编辑
+            if (isset($menus['editmenus']) && $menus['editmenus']) {
+
+                foreach ($menus['editmenus'] as $key => $imenu) {
+                    Db::table('frame_ucenter_menu')
+                        ->where('ident', '=', $imenu['ident'])
+                        ->update($imenu);
+                }
+            }
+
+            Db::commit();
+        } catch (Throwable $ex) {
             Db::rollBack();
             throw $ex;
         }
