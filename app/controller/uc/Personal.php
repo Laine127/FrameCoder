@@ -2,6 +2,7 @@
 
 namespace app\controller\uc;
 
+use app\bll\Datadict as BllDatadict;
 use app\bll\User as BllUser;
 use app\bll\UserField as BllUserField;
 use app\bll\UserTable as BllUserTable;
@@ -19,8 +20,16 @@ class Personal extends UcBase
         $bllUser      = new BllUser();
         $bllUserField = new BllUserField();
 
+        $bllDatadict = new BllDatadict();
+        $dicts = $bllDatadict->select();
+        if ($dicts) {
+            $dicts = array_column($dicts, null, 'id');
+        }
+
         foreach ($infotables as $key => $infotable) {
-            $infotables[$key]['fields'] = $bllUserField->select($infotable['name']);
+            $fields = $bllUserField->select($infotable['name']);
+            $infotables[$key]['dicts'] = $dicts;
+            $infotables[$key]['fields'] = $fields;
             $infotables[$key]['infomation'] = $bllUser->userInfomation($infotable, request()->userinfo['id']);
         }
 

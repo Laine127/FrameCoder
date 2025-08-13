@@ -1,6 +1,11 @@
 :root {
-    --primary-color: #088178 /*2c7ef8*/
+    --primary-color: #1E80FF;
+    --transition-color: #EAF2FF;
+    --font-color: #515756;
+    --grey-font-color: #8a919f;
+    --max-grey-font-color: #e5e6eb;
 }
+
 .layui-btn{background-color: #fff !important ;border: 1px solid #d2d2d2 !important;color:#5f5f5f !important }
 .layui-btn.layui-btn-primary {background-color:var(--primary-color) !important;color: #fff !important; border: 1px solid var(--primary-color) !important;}
 .layui-btn-primary:hover{color:#fff !important}
@@ -10,7 +15,7 @@
 .layui-border-green{border-color: var(--primary-color) !important; color: var(--primary-color) !important;}
 .layui-font-green{color: var(--primary-color) !important;} /*绿*/
 .layui-btn-primary:hover{border-color: var(--primary-color) !important;}
-.layui-btn-group .layui-btn-primary:hover{ color: var(--primary-color) !important;}
+.layui-btn-group .layui-btn-primary:hover{ color: #fff !important;}
 .layui-laypage a:hover{color: var(--primary-color) !important;}
 .layui-laypage .layui-laypage-curr .layui-laypage-em{ background-color: var( --primary-color) !important; }
 .layui-laypage input:focus,.layui-laypage select:focus{border-color: var(--primary-color) !important;}
@@ -31,3 +36,8 @@
 .layui-form .layui-form-radioed, .layui-form .layui-form-radioed > i, .layui-form .layui-form-radio:hover > *{color: var(--primary-color);}
 .layui-upload-drag .layui-icon{color: var(--primary-color) !important;}
 .layui-tab-brief > .layui-tab-title .layui-this::after, .layui-tab-brief > .layui-tab-more li.layui-this::after { border-bottom: 2px solid var(--primary-color) !important;}
+.layui-layer-btn .layui-layer-btn0 {border-color: transparent;background-color: var(--primary-color) !important;color: #fff;}
+.layui-form-onswitch{border-color: var(--primary-color) !important;background-color: var(--primary-color) !important;}
+.layui-elem-quote {border-left: 5px solid var(--primary-color) !important; }
+.layui-input:focus{border-color: var(--primary-color) !important;}
+.layui-progress-bar{background-color: var(--primary-color) !important;}

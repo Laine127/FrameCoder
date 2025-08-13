@@ -81,7 +81,8 @@ $regex_arr = common_regex();
                                             <option value="text" <?php echo $field['type'] == 'text' ? 'selected' : '' ?>>文本</option>
                                             <option value="integer" <?php echo $field['type'] == 'integer' ? 'selected' : '' ?>>整数</option>
                                             <option value="decimal" <?php echo $field['type'] == 'decimal' ? 'selected' : '' ?>>小数</option>
-                                            <option value="datetime" <?php echo $field['type'] == 'datetime' ? 'selected' : '' ?>>时间</option>
+                                            <option value="date" <?php echo $field['type'] == 'date' ? 'selected' : '' ?>>日期</option>
+                                            <option value="datetime" <?php echo $field['type'] == 'datetime' ? 'selected' : '' ?>>日期含时间</option>
                                         </select>
                                     </div>
                                 </td>
@@ -246,7 +247,8 @@ $regex_arr = common_regex();
                                             <option value="text">文本</option>
                                             <option value="integer">整数</option>
                                             <option value="decimal">小数</option>
-                                            <option value="datetime">时间</option>
+                                            <option value="date" >日期</option>
+                                            <option value="datetime" >日期含时间</option>
                                         </select>
                                     </div>
                                 </td>

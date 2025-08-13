@@ -83,6 +83,21 @@ class pluginExport extends Command
 
             file_put_contents($path . '/menu.php', $content);
         }
+
+
+        $menus = Db::table('frame_ucenter_menu')
+            ->where('plugin', '=', $name)
+            ->get()
+            ->map(function ($value) {
+                return (array)$value;
+            })
+            ->toArray();
+
+        if ($menus) {
+            $content = '<?php  return [\'add\' =>' . var_export($menus, true) . '];';
+
+            file_put_contents($path . '/ucmenu.php', $content);
+        }
     }
 
     /**

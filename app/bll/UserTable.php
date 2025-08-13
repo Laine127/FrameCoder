@@ -180,6 +180,11 @@ class UserTable
             $table->drop();
         });
 
+        //删除字段
+        Db::table('frame_user_field')
+            ->where('tablename', '=', $oldtableinfo['name'])
+            ->delete();
+
         return Db::table('frame_user_table')
             ->where('id', '=', $id)
             ->delete();

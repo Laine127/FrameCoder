@@ -1,18 +1,4 @@
-/*
- Navicat Premium Data Transfer
 
- Source Server         : 个人腾讯云
- Source Server Type    : MySQL
- Source Server Version : 50740 (5.7.40-log)
- Source Host           : 124.222.56.242:3306
- Source Schema         : framecoder-1.0.7
-
- Target Server Type    : MySQL
- Target Server Version : 50740 (5.7.40-log)
- File Encoding         : 65001
-
- Date: 20/06/2025 19:29:50
-*/
 
 SET NAMES utf8mb4;
 SET FOREIGN_KEY_CHECKS = 0;
@@ -26,11 +12,12 @@ CREATE TABLE `{{prefix}}frame_admin`  (
   `uid` int(11) NULL DEFAULT NULL,
   `issystem` tinyint(4) NULL DEFAULT 0 COMMENT '管理员类型 1 超管 0普通站点管理员',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '所有管理员表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '所有管理员表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_admin
 -- ----------------------------
+INSERT INTO `{{prefix}}frame_admin` VALUES (3, 1, 1);
 
 -- ----------------------------
 -- Table structure for pf_frame_admin_menu
@@ -50,7 +37,7 @@ CREATE TABLE `{{prefix}}frame_admin_menu`  (
   `plugin` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '来源应用插件',
   PRIMARY KEY (`id`, `title`) USING BTREE,
   INDEX `ident`(`ident`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 244 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '后台管理菜单\r\n' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 244 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '后台管理菜单\r\n' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_admin_menu
@@ -212,7 +199,7 @@ CREATE TABLE `{{prefix}}frame_component_element`  (
   `upgrade` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '在线更新地址',
   `nextversion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '下一个版本',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 22 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '元素组件' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 22 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '元素组件' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_component_element
@@ -253,7 +240,7 @@ CREATE TABLE `{{prefix}}frame_component_event`  (
   `upgrade` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   `nextversion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '事件组件' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '事件组件' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_component_event
@@ -272,7 +259,7 @@ CREATE TABLE `{{prefix}}frame_component_event_method`  (
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   `desc` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 25 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '事件里的方法' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 25 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '事件里的方法' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_component_event_method
@@ -300,7 +287,7 @@ CREATE TABLE `{{prefix}}frame_component_extend`  (
   `upgrade` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '检查更新地址',
   `nextversion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '下一个版本',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 23 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '扩展组件' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 23 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '扩展组件' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_component_extend
@@ -317,7 +304,7 @@ CREATE TABLE `{{prefix}}frame_component_extend_group`  (
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '分组名',
   `interface` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '接口名',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '扩展分组' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '扩展分组' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_component_extend_group
@@ -336,7 +323,7 @@ CREATE TABLE `{{prefix}}frame_component_extend_method`  (
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '名称',
   `desc` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 19 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '扩展具体方法' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 19 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '扩展具体方法' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_component_extend_method
@@ -362,7 +349,7 @@ CREATE TABLE `{{prefix}}frame_component_widget`  (
   `upgrade` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   `nextversion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '元素组件' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '元素组件' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_component_widget
@@ -387,7 +374,7 @@ CREATE TABLE `{{prefix}}frame_crontab_task`  (
   `rule` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '规则',
   `status` tinyint(4) NULL DEFAULT 1 COMMENT '状态 -1 禁用 1启用',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '计划任务' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '计划任务' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_crontab_task
@@ -404,7 +391,7 @@ CREATE TABLE `{{prefix}}frame_datadict`  (
   `values` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
   `status` tinyint(4) NULL DEFAULT 1 COMMENT '1正常 -1删除',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '数据字典' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '数据字典' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_datadict
@@ -423,10 +410,11 @@ CREATE TABLE `{{prefix}}frame_home_menu`  (
   `pid` int(11) NULL DEFAULT 0,
   `cid` int(11) NULL DEFAULT NULL,
   `target` varchar(50) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '1' COMMENT ' 本窗口/ 新窗口',
+  `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '图标',
   `sort` decimal(10, 2) NULL DEFAULT 0.00 COMMENT '排序',
   `siteid` int(11) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '前台菜单' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '前台菜单' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_home_menu
@@ -441,11 +429,12 @@ CREATE TABLE `{{prefix}}frame_home_menu_cate`  (
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   `siteid` int(11) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '前台菜单分类' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '前台菜单分类' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_home_menu_cate
 -- ----------------------------
+INSERT INTO `{{prefix}}frame_home_menu_cate` VALUES (1, '主导航', 1);
 
 -- ----------------------------
 -- Table structure for pf_frame_hook
@@ -459,7 +448,7 @@ CREATE TABLE `{{prefix}}frame_hook`  (
   `remark` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '描述备注',
   `plugin` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '来源应用插件',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '钩子' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '钩子' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_hook
@@ -479,7 +468,7 @@ CREATE TABLE `{{prefix}}frame_hook_event`  (
   `hook` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'hook ident',
   `event` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT 'group/event',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '钩子执行的事件' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '钩子执行的事件' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_hook_event
@@ -497,7 +486,7 @@ CREATE TABLE `{{prefix}}frame_msg_channel`  (
   `extendid` int(11) NULL DEFAULT NULL COMMENT '扩展ID',
   `methodid` int(11) NULL DEFAULT NULL COMMENT '方法ID',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '消息通道' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '消息通道' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_msg_channel
@@ -516,7 +505,7 @@ CREATE TABLE `{{prefix}}frame_msg_template`  (
   `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
   `channel` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '发送通道',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '消息模板' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 7 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '消息模板' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_msg_template
@@ -536,7 +525,7 @@ CREATE TABLE `{{prefix}}frame_organ_company`  (
   `type` tinyint(4) NULL DEFAULT 1 COMMENT '1单位 2 部门',
   `sort` int(11) NULL DEFAULT 0 COMMENT '排序',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '公司部门' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '公司部门' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_organ_company
@@ -550,7 +539,7 @@ CREATE TABLE `{{prefix}}frame_organ_post`  (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '职位岗位表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '职位岗位表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_organ_post
@@ -575,7 +564,7 @@ CREATE TABLE `{{prefix}}frame_plugin`  (
   `upgrade` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '检查升级的版本地址',
   `nextversion` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '下一个可升级版本号',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '应用插件' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '应用插件' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_plugin
@@ -593,7 +582,7 @@ CREATE TABLE `{{prefix}}frame_region`  (
   `pid` int(11) NULL DEFAULT 0,
   `level` int(11) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 3718 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '省份信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 3718 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '省份信息表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_region
@@ -4334,11 +4323,8 @@ CREATE TABLE `{{prefix}}frame_site`  (
   `statistics` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL COMMENT '统计代码',
   `status` tinyint(4) NULL DEFAULT 1 COMMENT '-1 关闭 1 正常',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '所有站点' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '所有站点' ROW_FORMAT = Dynamic;
 
--- ----------------------------
--- Records of pf_frame_site
--- ----------------------------
 
 -- ----------------------------
 -- Table structure for pf_frame_site_admin
@@ -4352,7 +4338,7 @@ CREATE TABLE `{{prefix}}frame_site_admin`  (
   `issuperadmin` tinyint(4) NULL DEFAULT 0 COMMENT '是否超级管理员',
   `roleids` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '角色',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '站点管理员' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '站点管理员' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_site_admin
@@ -4367,7 +4353,7 @@ CREATE TABLE `{{prefix}}frame_site_role`  (
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   `siteid` int(11) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '站点角色' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '站点角色' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_site_role
@@ -4383,7 +4369,7 @@ CREATE TABLE `{{prefix}}frame_site_role_menu`  (
   `roleid` int(11) NULL DEFAULT NULL,
   `ident` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '站点角色菜单' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '站点角色菜单' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_site_role_menu
@@ -4399,7 +4385,7 @@ CREATE TABLE `{{prefix}}frame_site_role_widget`  (
   `siteid` int(11) NULL DEFAULT NULL,
   `ident` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '站点角色挂件' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '站点角色挂件' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_site_role_widget
@@ -4416,7 +4402,7 @@ CREATE TABLE `{{prefix}}frame_syscnf_safe`  (
   `loginerrcount` int(11) NULL DEFAULT 0 COMMENT '登录错误次数',
   `disablelogintime` int(11) NULL DEFAULT 1 COMMENT '禁止登录分钟',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '安全配置' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '安全配置' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_syscnf_safe
@@ -4435,12 +4421,12 @@ CREATE TABLE `{{prefix}}frame_syscnf_ucenter`  (
   `ucentertitle` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   `welcomepic` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户中心相关配置' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户中心相关配置' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_syscnf_ucenter
 -- ----------------------------
-INSERT INTO `{{prefix}}frame_syscnf_ucenter` VALUES (1, -1, '', 'FrameCoder(非可)通行证', 'FrameCoder(非可)用户中心', '');
+INSERT INTO `{{prefix}}frame_syscnf_ucenter` VALUES (1, 1, '/upload/frame/17548312224243.jpg', 'FrameCoder(非可)通行证', 'FrameCoder(非可)用户中心', '');
 
 -- ----------------------------
 -- Table structure for pf_frame_syscnf_upload
@@ -4453,12 +4439,45 @@ CREATE TABLE `{{prefix}}frame_syscnf_upload`  (
   `attachext` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   `attachsize` int(11) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统配置 上传配置' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统配置 上传配置' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_syscnf_upload
 -- ----------------------------
 INSERT INTO `{{prefix}}frame_syscnf_upload` VALUES (1, '.jpg,.gif,.png', 20, '.zip,.xlsx,.xls,.rar,.doc,.docx', 100);
+
+-- ----------------------------
+-- Table structure for pf_frame_ucenter_index_area
+-- ----------------------------
+DROP TABLE IF EXISTS `{{prefix}}frame_ucenter_index_area`;
+CREATE TABLE `{{prefix}}frame_ucenter_index_area`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '标题',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 6 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户中心首页布局区域' ROW_FORMAT = Dynamic;
+
+-- ----------------------------
+-- Records of pf_frame_ucenter_index_area
+-- ----------------------------
+INSERT INTO `{{prefix}}frame_ucenter_index_area` VALUES (1, '顶部横幅区域');
+INSERT INTO `{{prefix}}frame_ucenter_index_area` VALUES (2, '顶部横幅区域');
+INSERT INTO `{{prefix}}frame_ucenter_index_area` VALUES (3, '菜单上方');
+INSERT INTO `{{prefix}}frame_ucenter_index_area` VALUES (4, '中间区域');
+INSERT INTO `{{prefix}}frame_ucenter_index_area` VALUES (5, '右侧区域');
+
+-- ----------------------------
+-- Table structure for pf_frame_ucenter_index_layout
+-- ----------------------------
+DROP TABLE IF EXISTS `{{prefix}}frame_ucenter_index_layout`;
+CREATE TABLE `{{prefix}}frame_ucenter_index_layout`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `areaid` int(11) NULL DEFAULT NULL,
+  `widgetid` int(11) NULL DEFAULT 0,
+  `html` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  `type` tinyint(4) NULL DEFAULT 1 COMMENT '1 widget ,2 自定义代码',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 39 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户中心首页布局' ROW_FORMAT = Dynamic;
+
 
 -- ----------------------------
 -- Table structure for pf_frame_ucenter_menu
@@ -4477,18 +4496,23 @@ CREATE TABLE `{{prefix}}frame_ucenter_menu`  (
   `plugin` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '来源应用插件',
   PRIMARY KEY (`id`, `title`) USING BTREE,
   INDEX `ident`(`ident`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 11 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户中心菜单\r\n' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 16 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户中心菜单\r\n' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_ucenter_menu
 -- ----------------------------
-INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (4, 'frame_uc_personal', '个人信息   ', '', 'javascript:;', '_self', 'icon-bokeyuan', 0, 0, 'frame');
+INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (4, 'frame_uc_personal', '个人信息    ', '', 'javascript:;', '_self', 'icon-morentouxiang ', 0, 9999, 'frame');
 INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (5, 'frame_uc_personal_index', '账户信息', 'frame_uc_personal', '/uc/personal/index', '_self', '', 0, 0, 'frame');
 INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (6, 'frame_uc_personal_changepwd', '修改密码', 'frame_uc_personal_index', '/uc/Personal/changePwd', '_self', '', 1, 0, 'frame');
 INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (7, 'frame_uc_personal_Infomation', '基本信息 ', 'frame_uc_personal', '', '_self', 'icon-bokeyuan', 1, 0, 'frame');
 INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (8, 'frame_uc_personal_addInfomation', '添加个人资料', 'frame_uc_personal_Infomation', '/uc/Personal/addInfomation', '_self', '', 1, 0, 'frame');
 INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (9, 'frame_uc_personal_delInfomation', '删除基础信息', 'frame_uc_personal_Infomation', '/uc/Personal/delInfomation', '_self', '', 1, 0, 'frame');
 INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (10, 'frame_uc_personal_editInfomation', '编辑基础信息', 'frame_uc_personal_Infomation', '/uc/Personal/editInfomation', '_self', '', 1, 0, 'frame');
+INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (11, 'frame_uc_Index', '首页  ', '', '/uc/Index/index', '_self', 'icon-gongzuotai ', 0, 0, 'frame');
+INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (12, 'frame_uc_UserMessage', '消息中心 ', '', 'javascript:;', '_self', 'icon-xinjian', 0, 9998, 'frame');
+INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (13, 'frame_uc_UserMessage_system', '系统消息', 'frame_uc_UserMessage', '/uc/UserMessage/system', '_self', '', 0, 0, 'frame');
+INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (14, 'frame_uc_UserMessage_system_delete', '删除系统消息', 'frame_uc_UserMessage_system', '/uc/UserMessage/delete', '_self', '', 1, 0, 'frame');
+INSERT INTO `{{prefix}}frame_ucenter_menu` VALUES (15, 'frame_uc_UserMessage_system_setAllRead', '全部标记已读', 'frame_uc_UserMessage_system', '/uc/UserMessage/setAllRead', '_self', '', 1, 0, 'frame');
 
 -- ----------------------------
 -- Table structure for pf_frame_user
@@ -4504,11 +4528,8 @@ CREATE TABLE `{{prefix}}frame_user`  (
   `registertime` int(11) NULL DEFAULT NULL COMMENT '注册时间',
   `status` tinyint(4) NULL DEFAULT 1 COMMENT '1正常 -1 禁用',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户表' ROW_FORMAT = Dynamic;
 
--- ----------------------------
--- Records of pf_frame_user
--- ----------------------------
 
 -- ----------------------------
 -- Table structure for pf_frame_user_basicinfo
@@ -4522,8 +4543,9 @@ CREATE TABLE `{{prefix}}frame_user_basicinfo`  (
   `sex` int(11) NULL DEFAULT NULL,
   `organcompanyid` int(11) NULL DEFAULT NULL COMMENT '所属单位部门',
   `organpostid` int(11) NULL DEFAULT NULL COMMENT '岗位',
+  `avatar` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户基本信息表' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户基本信息表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_user_basicinfo
@@ -4553,7 +4575,7 @@ CREATE TABLE `{{prefix}}frame_user_field`  (
   `default` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '默认值',
   `sort` int(11) NULL DEFAULT 0 COMMENT '排序',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 28 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户字段信息' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 33 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户字段信息' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_user_field
@@ -4561,16 +4583,13 @@ CREATE TABLE `{{prefix}}frame_user_field`  (
 INSERT INTO `{{prefix}}frame_user_field` VALUES (1, 'frame_user', '用户名', 'username', 'string', 'input', '', 1, 1, 0, 1, '', 0, '', 1, '', '', 0);
 INSERT INTO `{{prefix}}frame_user_field` VALUES (2, 'frame_user', '手机', 'phone', 'string', 'input', '', 0, 1, 0, 0, '/^(?:(?:\\+|00)86)?1[3-9]\\d{9}$/', 0, '', 1, '', '', 1);
 INSERT INTO `{{prefix}}frame_user_field` VALUES (3, 'frame_user', '密码', 'pwd', 'string', 'password', '', 1, 0, 0, 1, '', 0, '', 1, '', '', 3);
-INSERT INTO `{{prefix}}frame_user_field` VALUES (12, 'frame_user_basicinfo', '姓名', 'name', 'string', 'input', '', 0, 1, 0, 1, '', 0, '', 1, '', '', 0);
-INSERT INTO `{{prefix}}frame_user_field` VALUES (14, 'frame_user_basicinfo', '出生日期', 'birthday', 'datetime', 'datecontrol', '1', 0, 1, 0, 1, '/^\\d{1,4}(-)(1[0-2]|0?[1-9])\\1(0?[1-9]|[1-2]\\d|30|31)$/', 0, '0', 1, '', '', 2);
+INSERT INTO `{{prefix}}frame_user_field` VALUES (12, 'frame_user_basicinfo', '姓名', 'name', 'string', 'input', '', 0, 0, 0, 1, '', 0, '', 1, '', '', 1);
+INSERT INTO `{{prefix}}frame_user_field` VALUES (14, 'frame_user_basicinfo', '出生日期', 'birthday', 'datetime', 'datecontrol', '1', 0, 0, 0, 1, '/^\\d{1,4}(-)(1[0-2]|0?[1-9])\\1(0?[1-9]|[1-2]\\d|30|31)$/', 0, '0', 1, '', '', 3);
 INSERT INTO `{{prefix}}frame_user_field` VALUES (15, 'frame_user', '邮箱', 'email', 'string', 'input', '', 1, 1, 0, 1, '/^(([^<>()[\\]\\.,;:\\s@\"]+(\\.[^<>()[\\]\\.,;:\\s@\"]+)*)|(\".+\"))@((\\[[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\.[0-9]{1,3}\\])|(([a-zA-Z\\-0-9]+\\.)+[a-zA-Z]{2,}))$/', 0, '', 1, '', '', 2);
-INSERT INTO `{{prefix}}frame_user_field` VALUES (19, 'frame_user_jobs', '单位', 'company', 'string', 'input', '', 0, 0, 0, 1, '', 0, '0', 0, NULL, '', 0);
-INSERT INTO `{{prefix}}frame_user_field` VALUES (20, 'frame_user_jobs', '开始时间', 'starttime', 'string', 'datecontrol', '1', 0, 0, 0, 1, '/^\\d{1,4}(-)(1[0-2]|0?[1-9])\\1(0?[1-9]|[1-2]\\d|30|31)$/', 0, '0', 0, NULL, '', 1);
-INSERT INTO `{{prefix}}frame_user_field` VALUES (23, 'frame_user_basicinfo', '性别', 'sex', 'integer', 'select', '', 0, 0, 0, 1, '', 1, '1', 1, NULL, '', 1);
-INSERT INTO `{{prefix}}frame_user_field` VALUES (24, 'frame_user_jobs', '截止时间', 'endtime', 'datetime', 'datecontrol', '5', 0, 0, 0, 1, '', 0, '0', 0, NULL, '2024-02-12', 2);
-INSERT INTO `{{prefix}}frame_user_field` VALUES (25, 'frame_user_basicinfo', '所在单位', 'organcompanyid', 'integer', 'organcascader', '1', 0, 0, 0, 0, '/^(?:0|(?:-?[1-9]\\d*))$/', 0, '0', 1, NULL, '', 3);
-INSERT INTO `{{prefix}}frame_user_field` VALUES (26, 'frame_user_basicinfo', '岗位', 'organpostid', 'integer', 'organpost', '', 0, 0, 0, 0, '/^(?:0|(?:-?[1-9]\\d*))$/', 0, '0', 1, NULL, '', 4);
-INSERT INTO `{{prefix}}frame_user_field` VALUES (27, 'frame_user_jobs', '学历', 'xl', 'string', 'select', '', 0, 0, 0, 0, '', 1, '2', 0, NULL, '', 3);
+INSERT INTO `{{prefix}}frame_user_field` VALUES (23, 'frame_user_basicinfo', '性别', 'sex', 'integer', 'select', '', 0, 0, 0, 1, '', 1, '1', 1, NULL, '', 2);
+INSERT INTO `{{prefix}}frame_user_field` VALUES (25, 'frame_user_basicinfo', '所在单位', 'organcompanyid', 'integer', 'organcascader', '1', 0, 0, 0, 0, '/^(?:0|(?:-?[1-9]\\d*))$/', 0, '0', 1, NULL, '', 4);
+INSERT INTO `{{prefix}}frame_user_field` VALUES (26, 'frame_user_basicinfo', '岗位', 'organpostid', 'integer', 'organpost', '', 0, 0, 0, 0, '/^(?:0|(?:-?[1-9]\\d*))$/', 0, '0', 1, NULL, '', 5);
+INSERT INTO `{{prefix}}frame_user_field` VALUES (28, 'frame_user_basicinfo', '头像', 'avatar', 'string', 'singleimage', '', 0, 0, 0, 0, '', 0, '0', 1, NULL, '', 0);
 
 -- ----------------------------
 -- Table structure for pf_frame_user_grade
@@ -4579,16 +4598,18 @@ DROP TABLE IF EXISTS `{{prefix}}frame_user_grade`;
 CREATE TABLE `{{prefix}}frame_user_grade`  (
   `id` int(11) NOT NULL AUTO_INCREMENT,
   `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '等级图标',
   `points` int(11) NULL DEFAULT NULL,
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '会员等级' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '会员等级' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_user_grade
 -- ----------------------------
-INSERT INTO `{{prefix}}frame_user_grade` VALUES (1, '注册会员', 0);
-INSERT INTO `{{prefix}}frame_user_grade` VALUES (2, '黄金会员', 5000);
-INSERT INTO `{{prefix}}frame_user_grade` VALUES (3, '金钻会员', 10000);
+INSERT INTO `{{prefix}}frame_user_grade` VALUES (1, '注册会员', '/upload/frame/175344856885.png', 0);
+INSERT INTO `{{prefix}}frame_user_grade` VALUES (2, '黄金会员', NULL, 5000);
+INSERT INTO `{{prefix}}frame_user_grade` VALUES (3, '金钻会员', NULL, 10000);
+INSERT INTO `{{prefix}}frame_user_grade` VALUES (4, 'svip', '/upload/frame/17534486816952.png', 8000);
 
 -- ----------------------------
 -- Table structure for pf_frame_user_integral_log
@@ -4603,7 +4624,7 @@ CREATE TABLE `{{prefix}}frame_user_integral_log`  (
   `integral` int(11) NULL DEFAULT NULL COMMENT '积分数',
   `addtime` int(11) NULL DEFAULT NULL COMMENT '获取时间',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '积分日志' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '积分日志' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_user_integral_log
@@ -4622,7 +4643,7 @@ CREATE TABLE `{{prefix}}frame_user_integral_rule`  (
   `daylimit` int(11) NULL DEFAULT NULL COMMENT '每日限额',
   `alllimit` int(11) NULL DEFAULT NULL COMMENT '总限额',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '积分规则' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '积分规则' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_user_integral_rule
@@ -4641,12 +4662,9 @@ CREATE TABLE `{{prefix}}frame_user_loginlog`  (
   `logintime` datetime NULL DEFAULT NULL,
   `status` tinyint(4) NULL DEFAULT NULL COMMENT '-1 失败 1 成功',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '登录日志' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 10 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '登录日志' ROW_FORMAT = Dynamic;
 
--- ----------------------------
--- Records of pf_frame_user_loginlog
--- ----------------------------
-INSERT INTO `{{prefix}}frame_user_loginlog` VALUES (1, 0, 'admin', 1, '127.0.0.1', '2025-05-18 21:28:14', -1);
+
 
 -- ----------------------------
 -- Table structure for pf_frame_user_logreg_config
@@ -4660,12 +4678,30 @@ CREATE TABLE `{{prefix}}frame_user_logreg_config`  (
   `forgetpwd` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '找回密码方式',
   `mustperfected` tinyint(4) NULL DEFAULT NULL COMMENT '必须完善资料',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '注册登录配置' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '注册登录配置' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_user_logreg_config
 -- ----------------------------
 INSERT INTO `{{prefix}}frame_user_logreg_config` VALUES (1, -1, '1', 1, '2', -1);
+
+-- ----------------------------
+-- Table structure for pf_frame_user_message
+-- ----------------------------
+DROP TABLE IF EXISTS `{{prefix}}frame_user_message`;
+CREATE TABLE `{{prefix}}frame_user_message`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `sender` int(11) NULL DEFAULT 0 COMMENT '发信人',
+  `recipient` int(11) NULL DEFAULT NULL COMMENT '收信人',
+  `title` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL,
+  `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL,
+  `link` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '连接地址',
+  `sendtime` int(11) NULL DEFAULT NULL COMMENT '发送时间',
+  `isread` tinyint(4) NULL DEFAULT 0 COMMENT '是否阅读',
+  PRIMARY KEY (`id`) USING BTREE,
+  INDEX `recipient_idx`(`recipient`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户信息' ROW_FORMAT = Dynamic;
+
 
 -- ----------------------------
 -- Table structure for pf_frame_user_table
@@ -4679,7 +4715,7 @@ CREATE TABLE `{{prefix}}frame_user_table`  (
   `multiline` tinyint(4) NULL DEFAULT 0 COMMENT '多行记录',
   `improve` tinyint(4) NULL DEFAULT NULL COMMENT '完善资料填写',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户模型' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 5 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户模型' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_user_table
@@ -4702,7 +4738,7 @@ CREATE TABLE `{{prefix}}frame_user_widget`  (
   `height` int(11) NULL DEFAULT NULL COMMENT '高度',
   `content` text CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL COMMENT '设置的内容',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户挂件' ROW_FORMAT = DYNAMIC;
+) ENGINE = InnoDB AUTO_INCREMENT = 1 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户挂件' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of pf_frame_user_widget

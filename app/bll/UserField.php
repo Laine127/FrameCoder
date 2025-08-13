@@ -98,6 +98,9 @@ class UserField
             case 'integer':
                 $table->integer($name)->default($default == '' ? null : $default)->nullable();
                 break;
+            case 'date':
+                $table->date($name)->default($default == '' ? null : $default)->nullable();
+                break;
             case 'datetime':
                 $table->dateTime($name)->default($default == '' ? null : $default)->nullable();
                 break;
@@ -122,6 +125,9 @@ class UserField
                 break;
             case 'integer':
                 $table->integer($name)->default($default == '' ? null : $default)->change();
+                break;
+            case 'date':
+                $table->date($name)->default($default == '' ? null : $default)->nullable();
                 break;
             case 'datetime':
                 $table->dateTime($name)->default($default == '' ? null : $default)->change();
@@ -331,7 +337,7 @@ class UserField
                 $d['reg'] = htmlspecialchars_decode($d['reg']); //reg转码
 
                 if (!isset($d['register'])) {
-                    $d['register'] = 0; 
+                    $d['register'] = 0;
                 }
                 if (!isset($d['unique'])) {
                     $d['unique'] = 0;

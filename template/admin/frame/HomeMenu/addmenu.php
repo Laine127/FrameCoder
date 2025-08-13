@@ -52,7 +52,7 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">导航名称</label>
                     <div class="layui-input-block">
-                        <input type="text" name="title" value="<?php echo request()->get('title',''); ?>" autocomplete="off" value="" lay-verify="required" class="layui-input" title="分类名称" />
+                        <input type="text" name="title" value="<?php echo request()->get('title', ''); ?>" autocomplete="off" value="" lay-verify="required" class="layui-input" title="分类名称" />
 
                     </div>
                 </div>
@@ -61,7 +61,15 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">链接地址</label>
                     <div class="layui-input-block">
-                        <input type="text" name="url" value="<?php echo request()->get('url',''); ?>" autocomplete="off" value="" lay-verify="required" class="layui-input" title="分类名称" />
+                        <input type="text" name="url" value="<?php echo request()->get('url', ''); ?>" autocomplete="off" value="" lay-verify="required" class="layui-input" title="分类名称" />
+
+                    </div>
+                </div>
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">导航图标</label>
+                    <div class="layui-input-block">
+                        <?php echo element('singleimage', name: 'iconpic') ?>
 
                     </div>
                 </div>
@@ -142,6 +150,7 @@
 
 
         form.on('submit(submit)', function(data) {
+            delete data.field['iconpic_file'];
             $.ajax({
                 url: '/admin/HomeMenu/addmenu', //请求路径
                 type: "POST", //请求方式

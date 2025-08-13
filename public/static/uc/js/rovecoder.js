@@ -95,7 +95,7 @@ function getTreeCheckedIds(jsonobj) {
  * @returns 
  */
 function getAllChkIds() {
-    var item = $('.item_checkbox');
+    var item = $('.item_checkbox:checked');
     var ids = "";
     $.each(item, function (i, v) {
         ids += $(this).val() + ',';
@@ -111,27 +111,43 @@ layui.use(function () {
     var form = layui.form;
 
     //dropdown
-    var dropdown = layui.dropdown;
-    $('.rc-dropdown-btn').click(function () {
-        let that = $(this);
-        dropdownOBJ = dropdown.render({
-            elem: that,
-            content: [that.find('.rc-dropdown').html()].join(''),
-            show: true,
-            className: 'dropdown-box',
-            style: 'box-shadow: 1px 1px 30px rgb(0 0 0 / 12%);',
-            // shade: 0.3, // 弹出时开启遮罩 --- 2.8+
-            ready: function (elemPanel, elem) {
-                let endfunc = that.attr('endfunc');
-                if (typeof (endfunc) != 'undefined') {
-                    window[endfunc]();
-                }
+    $('.rc-dropdown').click(function (e) {
+
+        if (!$('.rc-dropdown-content:visible').is($(this).find('.rc-dropdown-content'))) {
+            $('.rc-dropdown-content').hide();
+        }
+        if (e.target.className != 'add_widget') {
+            e.stopPropagation();
+        }
+        var dropdownContent = $(this).find(".rc-dropdown-content");
+        if (!dropdownContent.is(":visible")) {
+            dropdownContent.show();
+
+            var elementOffset = dropdownContent.offset();
+            var elementWidth = dropdownContent.outerWidth(true);
+            if (elementOffset.left + elementWidth > $(window).width()) {
+                dropdownContent.css({ "right": 0 });
             }
-        });
+
+            console.log(elementOffset);
+
+
+        }
+
+    })
+
+    $(document).on('click', ':not(.rc-dropdown)', function (e) {
+
+        if (e.target.className != 'add_widget'
+        ) {
+            var dropdownContent = $('header').find(".rc-dropdown-content");
+            if (dropdownContent.is(":visible")) {
+                dropdownContent.hide();
+            }
+        }
+
+
     });
-
-
-
 
     //全选取消全选
     form.on('checkbox(checkAll)', function (data) {
@@ -163,7 +179,24 @@ layui.use(function () {
         layer.close(rc_tip_lay);
     });
 
+
+    //菜单展开收起
+    $('.menu').find('.icon-xiala').click(function () {
+        if ($(this).hasClass('shou')) {
+            $(this).removeClass('shou');
+            $(this).parent().parent().find('.sec_menu_box').show();
+        }
+        else {
+            $(this).addClass('shou');
+            $(this).parent().parent().find('.sec_menu_box').hide();
+        }
+
+    })
+
 });
+
+
+
 
 
 

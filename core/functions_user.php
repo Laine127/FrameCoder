@@ -10,7 +10,7 @@ if (!function_exists('is_login')) {
      *
      * @return boolean
      */
-    function is_login():bool
+    function is_login(): bool
     {
         if (request()->session()->get('userinfo')) {
             return true;
@@ -25,7 +25,7 @@ if (!function_exists('get_login_user')) {
      *
      * @return array
      */
-    function get_login_user():array
+    function get_login_user(): array
     {
         return request()->session()->get('userinfo');
     }
@@ -37,9 +37,9 @@ if (!function_exists('is_admin')) {
      *
      * @return boolean
      */
-    function is_admin():bool
+    function is_admin(): bool
     {
-        if (request()->session()->get('userinfo')) {
+        if (request()->session()->get('admininfo')) {
             return true;
         }
         return false;
@@ -57,4 +57,14 @@ if (!function_exists('get_login_admin')) {
     {
         return request()->session()->get('admininfo');
     }
+}
+
+
+function is_sys_admin(): bool
+{
+    if (is_admin()) {
+        $admininfo = get_login_admin();
+        return $admininfo['issystem'] == 1;
+    }
+    return false;
 }

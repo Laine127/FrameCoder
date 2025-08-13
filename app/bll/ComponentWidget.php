@@ -300,13 +300,16 @@ class ComponentWidget
     /**
      * 分页查询
      *
-     * @param string $ident
+     * @param string $ident 标识
+     * @param string $title 名称
+     * @param integer $type 类型
      * @param integer $pagesize
      * @return LengthAwarePaginator
      */
     public function paginator(
         string $ident = '',
         string $title = '',
+        ?int $type = null,
         int $pagesize = 20
     ): LengthAwarePaginator {
         return  Db::table('frame_component_widget')
@@ -315,6 +318,9 @@ class ComponentWidget
             })
             ->when($title != '', function ($query) use ($title) {
                 return $query->where('title', 'like', '%' . $title . '%');
+            })
+            ->when($type !== null, function ($query) use ($type) {
+                return $query->where('type', '=', $type);
             })
             ->orderBy('id', 'desc')
             ->paginate($pagesize);
