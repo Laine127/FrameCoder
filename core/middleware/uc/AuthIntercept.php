@@ -7,12 +7,13 @@ use support\View;
 use Webman\Http\Request;
 use Webman\Http\Response;
 use Webman\MiddlewareInterface;
-use app\bll\UserLogregConfig as BllUserLogregConfig;
+use core\traits\Response as TraitsResponse;
 use Exception;
 use app\bll\SyscnfUcenter as BllSyscnfUcenter;
 
 class AuthIntercept implements MiddlewareInterface
 {
+    use TraitsResponse;
     public function process(Request $request, callable $handler): Response
     {
 
@@ -37,6 +38,10 @@ class AuthIntercept implements MiddlewareInterface
 
             if (!request()->session()->get('userinfo')) {
                 if (request()->isAjax()) {
+                    return $this->error(
+                        message: '请登录',
+                        code: -999
+                    );
                 } else {
                     return redirect('/uc/Logreg/index');
                 }
