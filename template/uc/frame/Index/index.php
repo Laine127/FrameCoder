@@ -6,6 +6,10 @@
                 if ($layout['type'] == 2) {
         ?>
                     <div class="widget" type="2"><?php echo $layout['html'] ?></div>
+                <?php
+                } else {
+                ?>
+                    <div class="widget" type="1"><?php echo widget('uc/' . $layout['widgetident']) ?></div>
         <?php
                 }
             }
@@ -20,6 +24,11 @@
                 if ($layout['type'] == 2) {
         ?>
                     <div class="widget" type="2"><?php echo $layout['html'] ?></div>
+                <?php
+                } else {
+                ?>
+                    <div class="widget" type="1"><?php echo widget('uc/' . $layout['widgetident']) ?></div>
+
         <?php
                 }
             }

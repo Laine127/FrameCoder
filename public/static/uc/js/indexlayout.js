@@ -29,7 +29,7 @@ layui.use(function () {
 
     $('body').on('click', '.add_widget', function (e) {
         var area = $(this).attr('area');
-        e.preventDefault();
+        e.stopPropagation();
         var thisaddwidget = $(this);
         layer.open({
             type: 1,
@@ -86,10 +86,10 @@ layui.use(function () {
                 if (data.code == 0) {
                     var html = '<div class="layui-row layui-col-space5 layui-form" style="text-algin:center">';
                     $.each(data.data.widgets.data, function (i, v) {
-                        html += `  <div class="layui-col-md4">
+                        html += `  <div class="layui-col-md4"  style="text-align: center;">
                                             <div class=""><img src="` + v.logo + `"/></div>
-                                            <div ><input name="widget" lay-filter="checkwidget" type="radio"value="`+ v.ident + `" title="` + v.title + `"/></div>
-                                       </div>`;
+                                            <div><input name="widget" lay-filter="checkwidget" type="radio" value="`+ v.ident + `" title="` + v.title + `"/></div>
+                                    </div>`;
                     })
                     html += '</div">';
 
@@ -106,7 +106,7 @@ layui.use(function () {
 
     // 选择Widget 事件
     form.on('radio(checkwidget)', function (data) {
-        checkwidgetident = elem.value;
+        checkwidgetident = data.value;
     });
 
     function chooseWidget(thisaddwidget) {
@@ -115,12 +115,12 @@ layui.use(function () {
             url: '/uc/Index/index?optype=chooseWidget', //请求路径
             type: "POST", //请求方式
             data: {
+                widgetident: checkwidgetident,
 
             }, // 默认写法
             success: function (data) {
                 if (data.code == 0) {
-                    console.log(data.data.widget);
-                    thisaddwidget.before('<div class="widget" type="0">' + data.data.widget + '</div>');
+                    thisaddwidget.before('<div class="widget" type="0" widgetident=' + checkwidgetident + '>' + data.data.widget + '</div>');
                     layer.closeAll();
                 } else {
 
@@ -165,7 +165,7 @@ layui.use(function () {
                 widgets.push({
                     areaid: area,
                     html: $(_v).attr('type') == 2 ? $(_v).html() : '',
-                    widgetid: $(_v).attr('type') == 2 ? 0 : $(_v).attr('widgetid'),
+                    widgetident: $(_v).attr('type') == 2 ? 0 : $(_v).attr('widgetident'),
                     type: $(_v).attr('type')
                 });
             })
@@ -180,9 +180,10 @@ layui.use(function () {
             }, // 默认写法
             success: function (data) {
                 if (data.code == 0) {
+                    toastr_success('保存成功');
 
                 } else {
-
+                    toastr_error(data.message);
                 }
 
             },

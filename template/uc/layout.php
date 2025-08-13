@@ -29,22 +29,30 @@
 </head>
 
 <body>
-    <div class="widgets" area="5">
+
+
+
+    <div class="widgets" area="1">
+
         <?php
         if (isset($layouts[1])) {
             foreach ($layouts[1] as $layout) {
                 if ($layout['type'] == 2) {
         ?>
                     <div class="widget" type="2"><?php echo $layout['html'] ?></div>
+                <?php
+                } else {
+                ?>
+                    <div class="widget" type="1"><?php echo widget('uc/' . $layout['widgetident']) ?></div>
+
         <?php
                 }
             }
         }
         ?>
+
+
     </div>
-
-
-    <div class="widgets" area="1"></div>
 
     <header>
         <div class="rc-container">
@@ -136,7 +144,26 @@
 
                             </div>
 
-                            <div class="widgets" area="2"></div>
+                            <div class="widgets" area="2">
+
+                                <?php
+                                if (isset($layouts[2])) {
+                                    foreach ($layouts[2] as $layout) {
+                                        if ($layout['type'] == 2) {
+                                ?>
+                                            <div class="widget" type="2"><?php echo $layout['html'] ?></div>
+                                        <?php
+                                        } else {
+                                        ?>
+                                            <div class="widget" type="1"><?php echo widget('uc/' . $layout['widgetident']) ?></div>
+
+                                <?php
+                                        }
+                                    }
+                                }
+                                ?>
+
+                            </div>
 
                             <div class="rc-flex rc-flex-between logout">
                                 <div><a href="/uc/personal/index">我的资料</a></div>
@@ -167,6 +194,11 @@
                                     if ($layout['type'] == 2) {
                             ?>
                                         <div class="widget" type="2"><?php echo $layout['html'] ?></div>
+                                    <?php
+                                    } else {
+                                    ?>
+                                        <div class="widget" type="1"><?php echo widget('uc/' . $layout['widgetident']) ?></div>
+
                             <?php
                                     }
                                 }

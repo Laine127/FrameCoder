@@ -54,7 +54,11 @@
             url: '/admin/cnf/ComponentWidget/install',
             data: {
 
-                type: $('#type').val()
+                type: function() {
+
+                    return $('#type').val();
+
+                },
 
             },
             done: function(res) {

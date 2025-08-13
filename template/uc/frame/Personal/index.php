@@ -32,7 +32,7 @@
                         </div>
                         <div class="layui-form-item">
                             <label class="layui-form-label">密码：</label>
-                            <div class="layui-input-block formdesc" >
+                            <div class="layui-input-block formdesc">
                                 <a href="javascript:;" id="changepwd" class="primary">修改密码</a>
                             </div>
 
@@ -40,7 +40,7 @@
 
                         <div class="layui-form-item">
                             <label class="layui-form-label">手机：</label>
-                            <div class="layui-input-block formdesc" >
+                            <div class="layui-input-block formdesc">
                                 <?php echo request()->userinfo['phone']; ?>
                             </div>
 
@@ -150,9 +150,26 @@
                                         <tr>
                                             <?php
                                             foreach ($infotable['fields'] as $field) {
+
+                                                //重数据字典里获值
+                                                if ($field['sourcetype'] == 1) {
+                                                    if (isset($infotable['dicts'][$field['sourceval']])) {
+                                                        $dictvalues = json_decode($infotable['dicts'][$field['sourceval']]['values'], true);
+                                                        $dictvalues = array_column($dictvalues, null, 'realvalue');
                                             ?>
-                                                <td><?php echo $infomation[$field['name']]; ?></td>
+                                                        <td><?php echo isset($dictvalues[$infomation[$field['name']]]) ? $dictvalues[$infomation[$field['name']]]['displayname'] : $infomation[$field['name']]; ?></td>
+
+                                                    <?php
+                                                    } else {
+                                                    ?>
+                                                        <td><?php echo $infomation[$field['name']]; ?></td>
+                                                    <?php
+                                                    }
+                                                } else {
+                                                    ?>
+                                                    <td><?php echo $infomation[$field['name']]; ?></td>
                                             <?php
+                                                }
                                             }
                                             ?>
                                             <td>

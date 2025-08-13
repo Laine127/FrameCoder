@@ -25,8 +25,8 @@ class UcenterIndexLayout
                 ->insert($data);
             Db::commit();
         } catch (Exception $ex) {
-            throw $ex;
             Db::rollBack();
+            throw $ex;
         }
     }
 

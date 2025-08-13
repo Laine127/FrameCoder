@@ -12,7 +12,7 @@ trait UcView
     {
         $controller = get_controller();
         if (is_plugin()) {
-            View::assign('template',   base_path() . '/template/uc/' . get_plugin() . '/' . mb_substr(get_controller(), 6) . '/' . request()->action . '.php');
+            View::assign('template',   base_path() . '/template/uc/' . get_plugin() . '/' . mb_substr(get_controller(), 3) . '/' . request()->action . '.php');
         } else {
             View::assign('template',   base_path() . '/template/uc/frame/' . mb_substr($controller, 3) . '/' . request()->action . '.php');
         }
