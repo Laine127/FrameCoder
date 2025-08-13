@@ -124,7 +124,7 @@
         el_cascader_.setValue(<?php echo $menuinfo['pid'] ?>);
 
         form.on('submit(submit)', function(data) {
-        delete data['iconpic_file'];
+            delete data.field['iconpic_file'];
             $.ajax({
                 url: '/admin/HomeMenu/editemenu?id=<?php echo request()->get('id') ?>', //请求路径
                 type: "POST", //请求方式

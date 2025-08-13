@@ -79,7 +79,7 @@ class Plugin
 
             //检查安装菜单
             $install_database_menus =  $this->checkInstallMenu($extractpath . '/menu.php', $plugininfo['ident']);
-
+            $install_database_ucmenus =  $this->checkInstallMenu($extractpath . '/ucmenu.php', $plugininfo['ident']); //用户中心菜单
 
             //检查安装事件动作
             $intsall_hooks = $this->checkHook($extractpath . '/hook.php', $plugininfo['ident']);
@@ -99,11 +99,12 @@ class Plugin
         }
 
         return [
-            'fileinfo'               => $fileinfo,
-            'extractpath'            => $extractpath,
-            'install_database_menus' => $install_database_menus,
-            'intsall_hooks'          => $intsall_hooks,
-            'plugininfo'             => $plugininfo
+            'fileinfo'                 => $fileinfo,
+            'extractpath'              => $extractpath,
+            'install_database_menus'   => $install_database_menus,
+            'install_database_ucmenus' => $install_database_ucmenus,
+            'intsall_hooks'            => $intsall_hooks,
+            'plugininfo'               => $plugininfo
         ];
     }
     /**
@@ -126,12 +127,13 @@ class Plugin
             //检查上传文件
             $this->checkInstallUpload();
 
-            $basicdata              = $this->beforeInstallUpgrade();
-            $extractpath            = $basicdata['extractpath'];
-            $fileinfo               = $basicdata['fileinfo'];
-            $install_database_menus = $basicdata['install_database_menus'];
-            $intsall_hooks          = $basicdata['intsall_hooks'];
-            $plugininfo             = $basicdata['plugininfo'];
+            $basicdata                = $this->beforeInstallUpgrade();
+            $extractpath              = $basicdata['extractpath'];
+            $fileinfo                 = $basicdata['fileinfo'];
+            $install_database_menus   = $basicdata['install_database_menus'];
+            $install_database_ucmenus = $basicdata['install_database_ucmenus'];
+            $intsall_hooks            = $basicdata['intsall_hooks'];
+            $plugininfo               = $basicdata['plugininfo'];
         } catch (Exception $ex) {
             //删除压缩包和文件
             if (isset($fileinfo['path'])) {
@@ -160,7 +162,8 @@ class Plugin
 
             // 安装菜单
             $this->installMenu($install_database_menus);
-
+            // 安装用户中心菜单
+            $this->installMenu($install_database_ucmenus);
             //安装 Hook
             $this->installHook($intsall_hooks);
 
@@ -192,12 +195,13 @@ class Plugin
         $intsall_hooks          = [];  //事件动作
         $plugininfo             = [];  //插件信息 包含名称和版本
         try {
-            $basicdata              = $this->beforeInstallUpgrade('upgrade');
-            $extractpath            = $basicdata['extractpath'];
-            $fileinfo               = $basicdata['fileinfo'];
-            $install_database_menus = $basicdata['install_database_menus'];
-            $intsall_hooks          = $basicdata['intsall_hooks'];
-            $plugininfo             = $basicdata['plugininfo'];
+            $basicdata                = $this->beforeInstallUpgrade('upgrade');
+            $extractpath              = $basicdata['extractpath'];
+            $fileinfo                 = $basicdata['fileinfo'];
+            $install_database_menus   = $basicdata['install_database_menus'];
+            $install_database_ucmenus = $basicdata['install_database_ucmenus'];
+            $intsall_hooks            = $basicdata['intsall_hooks'];
+            $plugininfo               = $basicdata['plugininfo'];
         } catch (Exception $ex) {
             //删除压缩包和文件
             if (isset($fileinfo['path'])) {
@@ -234,7 +238,7 @@ class Plugin
 
             // 安装菜单
             $this->installMenu($install_database_menus);
-
+            $this->installMenu($install_database_ucmenus);
             //安装 Hook
             $this->installHook($intsall_hooks);
 
@@ -252,7 +256,7 @@ class Plugin
         }
     }
 
-    
+
 
     public function onlineUpgrade(int $id)
     {
@@ -300,11 +304,11 @@ class Plugin
 
             //检查安装菜单
             $install_database_menus =  $this->checkInstallMenu($extractpath . '/menu.php', $thisplugininfo['ident']);
+            $install_database_ucmenus =  $this->checkInstallMenu($extractpath . '/ucmenu.php', $thisplugininfo['ident']);
 
 
             //检查安装事件动作
             $intsall_hooks = $this->checkHook($extractpath . '/hook.php', $thisplugininfo['ident']);
-
 
             //拷贝文件
             FileHelper::copyDir($extractpath . '/source', base_path());
@@ -318,6 +322,8 @@ class Plugin
 
             // 安装菜单
             $this->installMenu($install_database_menus);
+            // 安装用户中心菜单
+            $this->installMenu($install_database_ucmenus);
 
             //安装 Hook
             $this->installHook($intsall_hooks);

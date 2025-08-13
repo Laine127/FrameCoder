@@ -46,6 +46,7 @@
 
         var form = layui.form;
         form.on('submit(submit)', function(data) {
+     
             $.ajax({
                 url: '/admin/HomeMenu/editcate?id=<?php echo request()->get('id') ?>', //请求路径
                 type: "POST", //请求方式

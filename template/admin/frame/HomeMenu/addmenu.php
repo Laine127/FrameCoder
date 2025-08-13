@@ -150,7 +150,7 @@
 
 
         form.on('submit(submit)', function(data) {
-            delete data['iconpic_file'];
+            delete data.field['iconpic_file'];
             $.ajax({
                 url: '/admin/HomeMenu/addmenu', //请求路径
                 type: "POST", //请求方式

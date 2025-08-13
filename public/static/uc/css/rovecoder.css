@@ -34,6 +34,35 @@ a.primary {
     margin: 15px;
 }
 
+.rc-margin-right-default {
+    margin-right: 15px;
+}
+
+.rc-margin-left-default {
+    margin-left: 15px;
+}
+
+.rc-padding-top-default {
+    padding-top: 15px;
+}
+
+.rc-padding-bottom-default {
+    padding-bottom: 15px;
+}
+
+
+.rc-padding-right-default {
+    padding-right: 15px;
+}
+
+.rc-padding-left-default {
+    padding-left: 15px;
+}
+
+.rc-margin-bottom0 {
+    margin-bottom: 0 !important;
+}
+
 .rc-flex {
     display: flex;
 }
