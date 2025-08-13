@@ -58,7 +58,7 @@
         <div class="rc-container">
             <div class="rc-flex rc-flex-between">
                 <div class="logo">
-                    <img src="<?php echo $SyscnfUcenterinfo['ucenterlogo'] ?>" />
+                    <img style="max-height: 60px;" src="<?php echo $SyscnfUcenterinfo['ucenterlogo'] ?>" />
 
                 </div>
 
