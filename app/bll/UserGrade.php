@@ -3,6 +3,7 @@
 namespace app\bll;
 
 use app\validate\UserGrade as ValidateUserGrade;
+use core\attribute\Template;
 use Exception;
 use support\Db;
 
@@ -98,6 +99,7 @@ class UserGrade
      * @param integer $points
      * @return array
      */
+    #[Template]
     public function nowGradeRange(int $points): array
     {
         $grades = $this->select();

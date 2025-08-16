@@ -113,7 +113,7 @@ if (!function_exists('pic_crop_noscale')) {
         if (trim($imgpath) == '' || !file_exists(public_path() . $imgpath)) {
             return $imgpath;
         }
-        
+
         $pathinfo = pathinfo($imgpath);
         $readpath = $pathinfo['dirname'] . '/' . $pathinfo['filename'] . '_' . $w . '_' . $h . '.' . $pathinfo['extension'];
         $savepath = public_path() . $readpath;
@@ -214,3 +214,34 @@ if (!function_exists('common_regex')) {
 }
 
 
+
+if (!function_exists('regroup_url_param')) {
+    /**
+     * 重组URL GET参数
+     *
+     * @param array $excludes 排除的GET参数
+     * @param array $appends 追加的GET参数
+     * @param string $url
+     * @return string
+     */
+    function regroup_url_param(array $excludes = [], array $appends = [], string $url = ''): string
+    {
+
+        $gets = request()->get();
+        foreach ($excludes as $exclude) {
+            if (isset($gets[$exclude])) {
+                unset($gets[$exclude]);
+            }
+        }
+        foreach ($appends as $key => $append) {
+            $gets[$key] = $append;
+        }
+
+        if ($url == '') {
+            $url = get_now_url();
+        } else {
+            $url = explode('?', $url)[0];
+        }
+        return $url .= '?' . http_build_query($gets);
+    }
+}

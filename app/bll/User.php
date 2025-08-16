@@ -28,6 +28,26 @@ class  User
         return $data === null ? [] : get_object_vars($data);
     }
 
+    #[Template]
+    /**
+     * 查询信息【不包含密码】
+     *
+     * @param integer $id
+     * @return array
+     */
+    public function findWithoutPassword(int $id): array
+    {
+        $data =  Db::table('frame_user')
+            ->where('id', '=', $id)
+            ->first();
+        if ($data !== null) {
+            $data =  get_object_vars($data);
+            unset($data['pwd']);
+            return $data;
+        }
+        return [];
+    }
+
     /**
      * 添加用户 用户注册
      *
@@ -300,6 +320,7 @@ class  User
      * @param integer $uid 用户uid
      * @return array
      */
+    #[Template]
     public function userInfomation(string|array $table, int $uid): array
     {
         if (is_string($table)) {
