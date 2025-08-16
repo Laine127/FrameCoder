@@ -111,7 +111,7 @@ layui.use(function () {
     var form = layui.form;
 
     //dropdown
-    $('.rc-dropdown').click(function (e) {
+    $(document).on('click', '.rc-dropdown', function (e) {
 
         if (!$('.rc-dropdown-content:visible').is($(this).find('.rc-dropdown-content'))) {
             $('.rc-dropdown-content').hide();
