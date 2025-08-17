@@ -573,8 +573,8 @@ class Plugin
             $installmenus = include $menufile;
 
             //获取数据库所有的菜单 ident做主键
-            $bllAdminMenu  = new AdminMenu();
-            $databasemenus = $bllAdminMenu->select();
+            $bllUcenterMenu  = new UcenterMenu();
+            $databasemenus = $bllUcenterMenu->select();
             $databasemenus = array_column($databasemenus, null, 'ident');
 
             /**判断删除的菜单 */
