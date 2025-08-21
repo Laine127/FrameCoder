@@ -573,8 +573,19 @@
                 </g>
             </g>
         </svg>
-        <h1 class="error-title">Woops!<br><?php echo $exception->getMessage(); ?></h1>
-        <h2 class="error-subtitle"><?php echo htmlspecialchars(config('app.debug') ? $exception :'') ?> </h2>
+        <?php
+        if ($exception instanceof PDOException) {
+        ?>
+            <h1 class="error-title">Woops!<br><?php echo $exception->getPrevious() ? $exception->getPrevious()->getMessage() : $exception->getMessage(); ?></h1>
+
+        <?php
+        } else {
+        ?>
+            <h1 class="error-title">Woops!<br><?php echo $exception->getMessage(); ?></h1>
+        <?php
+        }
+        ?>
+        <h2 class="error-subtitle"><?php echo htmlspecialchars(config('app.debug') ? $exception : '') ?> </h2>
     </div><!-- partial -->
 
 </body>

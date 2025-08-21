@@ -3,6 +3,7 @@
 namespace app\bll;
 
 use app\controller\uc\Logreg;
+use core\attribute\Template;
 use core\lib\schema\Table;
 use Exception;
 use hulang\tool\StrHelper;
