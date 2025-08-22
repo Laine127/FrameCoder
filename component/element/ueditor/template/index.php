@@ -55,6 +55,6 @@
     });
     ue_<?php echo $name; ?>.ready(function() {
         //ue.setHeight(400);
-        ue_<?php echo $name; ?>.setContent('<?php echo  isset($value) ? $value : '' ?>');
+        ue_<?php echo $name; ?>.setContent(`<?php echo  isset($value) ? $value : '' ?>`);
     });
 </script>
