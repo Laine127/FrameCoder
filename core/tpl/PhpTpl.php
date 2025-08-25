@@ -90,8 +90,12 @@ class PhpTpl
                             }
                         }
                         $data = [
-                            'items'      => $items,
-                            'paginator' => paginator($data->total(), $data->perPage())
+                            'items'       => $items,
+                            'paginator'   => paginator($data->total(), $data->perPage()),
+                            'total'       => $data->total(),
+                            'pagesize'    => $data->perPage(),
+                            'currentPage' => $data->currentPage(),
+                            'lastPage'    => $data->lastPage(),
                         ];
                     }
 
