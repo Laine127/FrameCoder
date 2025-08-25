@@ -90,7 +90,7 @@ class Index  extends AdminBase
         try {
             $data = request()->post();
             $bllUserWidget = new BllUserWidget();
-            $userwidgetid  = $bllUserWidget->add(1, $data['widget'], $data);
+            $userwidgetid  = $bllUserWidget->add( request()->admininfo['id'], $data['widget'], $data);
             $userwidget    = $bllUserWidget->findByUid($userwidgetid, request()->admininfo['id']);
 
             $widget = ($userwidget['widgettype'] == 1 ? 'admin' : 'uc') . '\\' . $userwidget['widget'];
