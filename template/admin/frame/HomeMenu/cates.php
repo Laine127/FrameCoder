@@ -20,12 +20,14 @@
 
                 <table class="layui-table">
                     <colgroup>
+                        <col style="width: 80px;">
                         <col>
                         <col style="width: 240px;">
 
                     </colgroup>
                     <thead>
                         <tr>
+                            <th>编号</th>
                             <th>分类名</th>
                             <th></th>
                         </tr>
@@ -35,6 +37,7 @@
                         foreach ($cates as $cate) {
                         ?>
                             <tr>
+                                <td><?php echo $cate['id'] ?></td>
                                 <td><?php echo $cate['title'] ?></td>
                                 <td>
                                     <div class="rc-opbar">
@@ -66,7 +69,7 @@
                 icon: 3
             }, function() {
                 $.ajax({
-                    url: '/admin/HomeMenu/delcate?id=' +cateid, //请求路径
+                    url: '/admin/HomeMenu/delcate?id=' + cateid, //请求路径
                     type: "POST", //请求方式
                     success: function(data) {
                         if (data.code == 0) {

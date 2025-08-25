@@ -20,7 +20,7 @@ class Index  extends AdminBase
 
     public function index(Request $request)
     {
-       
+
         $op = request()->get('op');
         switch ($op) {
             case 'init':
@@ -91,7 +91,7 @@ class Index  extends AdminBase
             $data = request()->post();
             $bllUserWidget = new BllUserWidget();
             $userwidgetid  = $bllUserWidget->add(1, $data['widget'], $data);
-            $userwidget    = $bllUserWidget->findByUid($userwidgetid, 1);
+            $userwidget    = $bllUserWidget->findByUid($userwidgetid, request()->admininfo['id']);
 
             $widget = ($userwidget['widgettype'] == 1 ? 'admin' : 'uc') . '\\' . $userwidget['widget'];
             $html = '';
