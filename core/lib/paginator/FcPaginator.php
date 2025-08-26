@@ -15,7 +15,8 @@ class FcPaginator
      */
     public function __construct(
         public int $total,
-        public int $pagesize
+        public int $pagesize,
+        public string $url = ''
     ) {}
 
     /**
@@ -29,7 +30,7 @@ class FcPaginator
                 $this->total,
                 $this->pagesize,
                 request()->get('page', 1),
-                $this->bulidUrlStr()
+                $this->url == '' ? $this->bulidUrlStr() : $this->url
             );
         }
 
@@ -37,7 +38,7 @@ class FcPaginator
             $this->total,
             $this->pagesize,
             request()->get('page', 1),
-            $this->bulidUrlStr()
+            $this->url == '' ? $this->bulidUrlStr() : $this->url
         );
     }
 

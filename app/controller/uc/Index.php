@@ -17,11 +17,11 @@ class Index extends UcBase
             switch ($optype) {
                 case 'selWidget': //获取挂件
                     $bllComponentWidget = new BllComponentWidget();
-                    $widgets = $bllComponentWidget->paginator(type: null);
+                    $widgets = $bllComponentWidget->paginator(type: 2);
                     return $this->success(['widgets' => $widgets]);
                     break;
                 case 'chooseWidget': //选择挂件
-                    return $this->success(['widget' => widget('admin/logininfo')]);
+                    return $this->success(['widget' => widget('uc/' . request()->input('widgetident'))]);
                     break;
                 case 'saveLayout': //保存布局
 
@@ -36,7 +36,7 @@ class Index extends UcBase
                     break;
             }
         } else {
-      
+
             return $this->view();
         }
     }

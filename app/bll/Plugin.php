@@ -71,7 +71,7 @@ class Plugin
 
             //获取安装或更新的插件名称和版本
             $libInstallerGeneral = new LibInstallerGeneral();
-            $plugininfo          = $libInstallerGeneral->getNameAndVersion($fileinfo['orgnamenoext']);
+            $plugininfo          = $libInstallerGeneral->getNameAndVersion($fileinfo['orgname']);
             $plugininfo['ident'] = $plugininfo['name'];
 
             //释放压缩包

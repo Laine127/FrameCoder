@@ -63,13 +63,15 @@ if (!function_exists('paginator')) {
      *
      * @param integer $total
      * @param integer $pagesize
+     * @param string $url
      * @return string
      */
-    function paginator(int $total, int $pagesize): string
+    function paginator(int $total, int $pagesize, string $url = ''): string
     {
         $RcPaginator = new FcPaginator(
             total: $total,
-            pagesize: $pagesize
+            pagesize: $pagesize,
+            url: $url
         );
         return $RcPaginator
             ->getPaginator()
