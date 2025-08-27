@@ -227,6 +227,19 @@
 
         });
 
-
+        $('.configplugin').click(function() {
+            var url = $(this).attr('href-url');
+            layer.open({
+                type: 2,
+                offset: 'r',
+                move: false,
+                anim: 'slideLeft', // 从右往左
+                area: ['600px', '100%'],
+                shade: 0.1,
+                title: '配置插件',
+                id: 'ID-demo-layer-direction-r',
+                content: url
+            });
+        });
     });
 </script>
