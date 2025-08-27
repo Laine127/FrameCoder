@@ -5,6 +5,7 @@ namespace app\controller\admin\cnf;
 use app\bll\Plugin as BllPlugin;
 use core\controller\AdminBase;
 use Exception;
+use Noodlehaus\Config;
 use support\View;
 
 class Plugin extends AdminBase
@@ -29,7 +30,7 @@ class Plugin extends AdminBase
             } catch (Exception $ex) {
                 return $this->error($ex->getMessage());
             }
-              return $this->success();
+            return $this->success();
         } else {
             return $this->view(frame: false);
         }
@@ -70,5 +71,35 @@ class Plugin extends AdminBase
             return $this->error($ex->getMessage());
         }
         return $this->success();
+    }
+
+    public function setConfig()
+    {
+        $id         = request()->get('id');
+        $bllPlugin  = new BllPlugin();
+        $Plugininfo = $bllPlugin->find($id);
+
+
+        if (is_post()) {
+            try {
+                $config = Config::load(base_path() . '/plugin/' . $Plugininfo['ident'] . '/config.ini');
+                $data = request()->post();
+                foreach ($data as $key => $d) {
+                    $config->set('value.' . $key, $d);
+                }
+                $config->toFile(base_path() . '/plugin/' . $Plugininfo['ident'] . '/config.ini');
+            } catch (Exception $ex) {
+                return $this->error($ex->getMessage());
+            }
+            return $this->success();
+        } else {
+
+            $config = Config::load(base_path() . '/plugin/' . $Plugininfo['ident'] . '/config.ini');
+            View::assign('config', $config->all());
+
+            return $this->view(
+                frame: false
+            );
+        }
     }
 }

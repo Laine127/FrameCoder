@@ -20,7 +20,7 @@ use core\middleware\element\AuthIntercept as ElementAuthIntercept;
 use core\middleware\uc\AuthIntercept as UcAuthIntercept;
 
 return [
-    '' => [
+    '@' => [
         CheckSite::class,
         UcAuthIntercept::class,
         AdminAuthIntercept::class,

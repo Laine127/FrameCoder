@@ -98,7 +98,7 @@
                             <a class="info handleUpgrade" elementid="<?php echo $element->id ?>" href="javascript:;"> <i class="iconfont icon-update"></i> 手动升级</a>
                             <?php if (file_exists(get_element_path() . '/' . $element->ident . '/config.ini')) {
                             ?>
-                                <a class="configelement" href-url="/admin/cnf/ComponentElement/setConfig?id=<?php echo $element->id ?>"><i class="iconfont icon-xitong">&#xe622;</i> 配置</a>
+                                <a class="configelement" href-url="/admin/cnf/ComponentElement/setConfig?id=<?php echo $element->id ?>"><i class="iconfont icon-xitong"></i> 配置</a>
                             <?php
                             } ?>
 
@@ -197,7 +197,7 @@
                 anim: 'slideLeft', // 从右往左
                 area: ['600px', '100%'],
                 shade: 0.1,
-                title: '升级元素',
+                title: '配置元素',
                 id: 'ID-demo-layer-direction-r',
                 content: url
             });
