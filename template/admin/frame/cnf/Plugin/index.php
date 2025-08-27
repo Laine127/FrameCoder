@@ -97,6 +97,12 @@
 
 
                             <a class="info handleUpgrade" pluginid="<?php echo $plugin->id ?>" href="javascript:;"> <i class="iconfont  icon-update"></i> 手动升级</a>
+                            <?php if (file_exists(base_path() . '/plugin/' . $plugin->ident . '/config.ini')) {
+                            ?>
+                                <a class="configplugin" href-url="/admin/cnf/Plugin/setConfig?id=<?php echo $plugin->id ?>"><i class="iconfont icon-xitong"></i> 配置</a>
+                            <?php
+                            }
+                            ?>
                             <a class="error uninstall" pluginid="<?php echo $plugin->id ?>"><i class="iconfont">&#xe622;</i> 卸载</a>
                         </div>
                     </div>
