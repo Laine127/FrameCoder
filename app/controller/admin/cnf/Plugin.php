@@ -87,6 +87,7 @@ class Plugin extends AdminBase
                 foreach ($data as $key => $d) {
                     $config->set('value.' . $key, $d);
                 }
+                
                 $config->toFile(base_path() . '/plugin/' . $Plugininfo['ident'] . '/config.ini');
             } catch (Exception $ex) {
                 return $this->error($ex->getMessage());
