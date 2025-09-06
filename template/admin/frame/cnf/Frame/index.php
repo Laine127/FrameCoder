@@ -29,7 +29,7 @@
                 <?php
                 if (config('frame.nextversion') != '') {
                 ?>
-                    <div class="item"> <span class="title">有新版本</span> <span> <b> <?php echo config('frame.nextversion');?></b> <a class="primary" id="upgrade"><b>在线升级</b></a> <a class="primary"><b>手动升级</b></a></span></div>
+                    <div class="item"> <span class="title">有新版本</span> <span> <b> <?php echo config('frame.nextversion'); ?></b> <a class="primary" id="upgrade"><b>在线升级</b></a> <a class="primary"><b>手动升级</b></a></span></div>
                 <?php
                 }
                 ?>
@@ -76,6 +76,7 @@
                         return;
                     }
 
+                    layer.load(2);
                     $.ajax({
                         url: '/admin/cnf/Frame/upgrade', //请求路径
                         type: "POST", //请求方式
@@ -88,9 +89,10 @@
                             } else {
                                 toastr_error(data.message);
                             }
+                            layer.closeAll();
                         },
                         error: function() {
-
+                            layer.closeAll();
                         },
 
                     });

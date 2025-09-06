@@ -81,7 +81,7 @@
                                 <div class="rc-text-color-primary title "> <?php echo $plugin->title ?>（<?php echo $plugin->version ?>）</div>
                                 <div class="biaoshi">应用目录/标识：<?php echo $plugin->ident ?></div>
                                 <div class="desc">描述：<?php echo $plugin->desc ?></div>
-                                <div class="author">作者：<?php echo $plugin->author ?> | Email:<?php echo $element->email ?> | 微信:<?php echo $element->wx ?> | QQ:<?php echo $element->qq ?></div>
+                                <div class="author">作者：<?php echo $plugin->author ?> | Email:<?php echo $plugin->email ?> | 微信:<?php echo $plugin->wx ?> | QQ:<?php echo $plugin->qq ?></div>
                             </div>
                         </div>
                         <div class="rc-opbar" style="margin-left:15px">
