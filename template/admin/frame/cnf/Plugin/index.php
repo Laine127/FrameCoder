@@ -30,7 +30,7 @@
             <form class="layui-form " method="get">
                 <div class="rc-flex-vertical-center rc-searchbox">
                     <div class="layui-inline ">
-                        <label class="layui-form-label">元素名称</label>
+                        <label class="layui-form-label">应用名称</label>
                         <div class="layui-input-inline ">
                             <input type="text" name="name" placeholder="" value="<?php echo request()->get('name', ''); ?>" autocomplete="off" class="layui-input">
                         </div>
@@ -78,10 +78,10 @@
                                 <img src="<?php echo $plugin->logo ? $plugin->logo : '/static/admin/images/logo.png' ?>" />
                             </div>
                             <div class="extendinfo">
-                                <div class="rc-text-color-primary title "> <?php echo $plugin->title ?> </div>
-                                <div class="biaoshi">元素目录/标识：<?php echo $plugin->ident ?></div>
+                                <div class="rc-text-color-primary title "> <?php echo $plugin->title ?>（<?php echo $plugin->version ?>）</div>
+                                <div class="biaoshi">应用目录/标识：<?php echo $plugin->ident ?></div>
                                 <div class="desc">描述：<?php echo $plugin->desc ?></div>
-                                <div class="author">作者：<?php echo $plugin->author ?></div>
+                                <div class="author">作者：<?php echo $plugin->author ?> | Email:<?php echo $element->email ?> | 微信:<?php echo $element->wx ?> | QQ:<?php echo $element->qq ?></div>
                             </div>
                         </div>
                         <div class="rc-opbar" style="margin-left:15px">

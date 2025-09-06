@@ -4,7 +4,7 @@
     }
 </style>
 <script src="/component/element/organcascader/public/static/js/cascader.js"></script>
-<input type="text" id="<?php echo $id ?? $name ?>" name="<?php echo $name ?>" value="<?php echo isset($value) ? $value : '' ?>" autocomplete="off" class="layui-input">
+<input type="text" id="<?php echo $id ?? $name ?>" name="<?php echo $name ?>" value="<?php echo isset($value) && $value ? $value : '' ?>" autocomplete="off" class="layui-input">
 
 <script>
     layui.use(function() {
@@ -17,7 +17,7 @@
         var el_orgcascader_<?php echo $name ?> = layCascader({
             elem: '#<?php echo $id ?? $name ?>',
             filterable: true,
-            value: <?php echo isset($value) ? $value : 0 ?>,
+            value: <?php echo isset($value)  && $value ? $value : 0 ?>,
             options: el_orgcascaderdata_<?php echo $name ?>_obj,
             clearable: true,
             props: {
