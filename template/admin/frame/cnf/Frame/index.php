@@ -12,7 +12,7 @@
     <div class="rc-pagepadding">
         <div class=" rc-pannel ">
             <div class=" rc-pannel-header rc-pagepadding rc-bold nobottom">
-                系统信息
+                系统信息 
             </div>
 
 
