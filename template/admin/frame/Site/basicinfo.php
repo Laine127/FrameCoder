@@ -23,7 +23,7 @@
 
                 <div class="layui-form-item">
                     <label class="layui-form-label">站点域名
-                        <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="如需更改，请通知超管进入配置中心修改" ></i>
+                        <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="如需更改，请通知超管进入配置中心修改"></i>
                     </label>
 
                     <div class="layui-input-block" style="padding-top: 5px;">
@@ -49,7 +49,7 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">站点LOGO</label>
                     <div class="layui-input-block">
-                        <?php echo element('singleimage', name: 'logo'); ?>
+                        <?php echo element('singleimage', name: 'logo', value: $siteinfo['logo']); ?>
 
                     </div>
                 </div>
@@ -88,7 +88,7 @@
 
                 <div class="layui-form-item">
                     <label class="layui-form-label">站点主题
-                        <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="站点主题不是必须，如果填写，则前台模板路径为/template/home/站点标识/主题" ></i>
+                        <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="站点主题不是必须，如果填写，则前台模板路径为/template/home/站点标识/主题"></i>
                     </label>
                     <div class="layui-input-block">
                         <input type="text" name="theme" autocomplete="off" value="<?php echo $siteinfo['theme'] ?>" class="layui-input" />
