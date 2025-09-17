@@ -30,7 +30,7 @@
             <form class="layui-form " method="get">
                 <div class="rc-flex-vertical-center rc-searchbox">
                     <div class="layui-inline ">
-                        <label class="layui-form-label">元素名称</label>
+                        <label class="layui-form-label">应用名称</label>
                         <div class="layui-input-inline ">
                             <input type="text" name="name" placeholder="" value="<?php echo request()->get('name', ''); ?>" autocomplete="off" class="layui-input">
                         </div>
@@ -78,10 +78,10 @@
                                 <img src="<?php echo $plugin->logo ? $plugin->logo : '/static/admin/images/logo.png' ?>" />
                             </div>
                             <div class="extendinfo">
-                                <div class="rc-text-color-primary title "> <?php echo $plugin->title ?> </div>
-                                <div class="biaoshi">元素目录/标识：<?php echo $plugin->ident ?></div>
+                                <div class="rc-text-color-primary title "> <?php echo $plugin->title ?>（<?php echo $plugin->version ?>）</div>
+                                <div class="biaoshi">应用目录/标识：<?php echo $plugin->ident ?></div>
                                 <div class="desc">描述：<?php echo $plugin->desc ?></div>
-                                <div class="author">作者：<?php echo $plugin->author ?></div>
+                                <div class="author">作者：<?php echo $plugin->author ?> | Email:<?php echo $plugin->email ?> | 微信:<?php echo $plugin->wx ?> | QQ:<?php echo $plugin->qq ?></div>
                             </div>
                         </div>
                         <div class="rc-opbar" style="margin-left:15px">
@@ -97,6 +97,12 @@
 
 
                             <a class="info handleUpgrade" pluginid="<?php echo $plugin->id ?>" href="javascript:;"> <i class="iconfont  icon-update"></i> 手动升级</a>
+                            <?php if (file_exists(base_path() . '/plugin/' . $plugin->ident . '/config.ini')) {
+                            ?>
+                                <a class="configplugin" href-url="/admin/cnf/Plugin/setConfig?id=<?php echo $plugin->id ?>"><i class="iconfont icon-xitong"></i> 配置</a>
+                            <?php
+                            }
+                            ?>
                             <a class="error uninstall" pluginid="<?php echo $plugin->id ?>"><i class="iconfont">&#xe622;</i> 卸载</a>
                         </div>
                     </div>
@@ -221,6 +227,19 @@
 
         });
 
-
+        $('.configplugin').click(function() {
+            var url = $(this).attr('href-url');
+            layer.open({
+                type: 2,
+                offset: 'r',
+                move: false,
+                anim: 'slideLeft', // 从右往左
+                area: ['600px', '100%'],
+                shade: 0.1,
+                title: '配置插件',
+                id: 'ID-demo-layer-direction-r',
+                content: url
+            });
+        });
     });
 </script>
