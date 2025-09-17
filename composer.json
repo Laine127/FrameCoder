@@ -64,7 +64,8 @@
     "vlucas/phpdotenv": "^5.6",
     "yansongda/pay": "~3.7.0",
     "illuminate/container": "^10.48",
-    "utopia-php/domains": "^0.5.0"
+    "utopia-php/domains": "^0.5.0",
+    "webman/rate-limiter": "^1.1"
   },
   "suggest": {
     "ext-event": "For better performance. "

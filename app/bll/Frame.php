@@ -98,9 +98,11 @@ class Frame
         $libInstallerGeneral = new LibInstallerGeneral();
         $nextVersion = $libInstallerGeneral->getNextUpgradeVersion($upgrade, $this->nowVersion());
         if ($nextVersion && $nextVersion['nextVersion'] != '') {
-            $config = new ConfigManager(config_path() . "/frame.php");
-            $config->setValue('nextversion', $nextVersion['nextVersion']);
-            $config->saveConfigFile();
+            if (config('frame')['nextversion'] != $nextVersion['nextVersion']) {
+                $config = new ConfigManager(config_path() . "/frame.php");
+                $config->setValue('nextversion', $nextVersion['nextVersion']);
+                $config->saveConfigFile();
+            }
         }
     }
 

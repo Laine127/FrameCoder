@@ -318,7 +318,7 @@ if (count(explode('/cnf/', get_controller())) > 1) {
             });
 
             $('#closeFrameTips').click(function() {
-                document.cookie = "showFrameTips_box=1";
+                document.cookie = "showFrameTips_box=1;path=/; ";
                 $('#FrameTips_box').hide();
             });
         });
