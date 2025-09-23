@@ -348,6 +348,7 @@ $regex_arr = common_regex();
             if (polymorphic) {
                 chooseElement.push(parseInt(polymorphic));
             }
+            console.log(chooseElement);
             setValueSource(chooseElement);
         });
 
