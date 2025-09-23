@@ -70,11 +70,11 @@ $regex_arr = common_regex();
                         foreach ($fields as $key => $field) {
                         ?>
                             <tr>
-                                <td><input type="text" class="layui-input" <?php echo $field['issystem'] = 1 ? 'readonly' : '' ?> style="width: 60px;" name="field[<?php echo $key ?>][title]" value="<?php echo $field['title'] ?>" lay-verify="required" /></td>
-                                <td><input type="text" class="layui-input" <?php echo $field['issystem'] = 1 ? 'readonly' : '' ?> style="width: 60px;" name="field[<?php echo $key ?>][name]" value="<?php echo $field['name'] ?>" /></td>
+                                <td><input type="text" class="layui-input" <?php echo $field['issystem'] == 1 ? 'readonly' : '' ?> style="width: 60px;" name="field[<?php echo $key ?>][title]" value="<?php echo $field['title'] ?>" lay-verify="required" /></td>
+                                <td><input type="text" class="layui-input" <?php echo $field['issystem'] == 1 ? 'readonly' : '' ?> style="width: 60px;" name="field[<?php echo $key ?>][name]" value="<?php echo $field['name'] ?>" /></td>
                                 <td>
                                     <div class="layui-input-inline" style="width: 100px;">
-                                        <select name="field[<?php echo $key ?>][type]" <?php echo $field['issystem'] = 1 ? 'disabled ' : '' ?>>
+                                        <select name="field[<?php echo $key ?>][type]" <?php echo $field['issystem'] == 1 ? 'disabled ' : '' ?>>
                                             <option value="string" <?php echo $field['type'] == 'string' ? 'selected' : '' ?>>字符串</option>
                                             <option value="text" <?php echo $field['type'] == 'text' ? 'selected' : '' ?>>文本</option>
                                             <option value="integer" <?php echo $field['type'] == 'integer' ? 'selected' : '' ?>>整数</option>
@@ -87,20 +87,24 @@ $regex_arr = common_regex();
                                 </td>
                                 <td>
                                     <div class=" rc-flex rc-flex-vertical-center " style="width: 160px; ">
-                                        <a class="<?php echo $field['issystem'] = 1 ? ' ' : 'selectelement' ?> primary">
+                                        <a class="<?php echo $field['issystem'] == 1 ? ' ' : 'selectelement' ?> primary"
+                                            element="<?php echo $field['element'] ?>"
+                                            sourceval="<?php echo $field['sourceval'] ?>" polymorphic="<?php echo $field['polymorphic'] ?>"
+                                            sourcetype="<?php echo $field['sourcetype'] ?>">
+
                                             <?php echo $elements[$field['element']]['title']; ?>
                                             <?php echo isset($dicts[$field['sourceval']]) ? $dicts[$field['sourceval']]['title'] : ''; ?>
                                         </a>
                                         <input type="hidden" name="field[<?php echo $key ?>][element]" class="element" value="<?php echo $field['element'] ?>" />
                                         <input type="hidden" name="field[<?php echo $key ?>][sourceval]" class="sourceval" value="<?php echo $field['sourceval'] ?>" />
                                         <input type="hidden" name="field[<?php echo $key ?>][polymorphic]" class="polymorphic" value="<?php echo $field['polymorphic'] ?>" />
-
+                                        <input type="hidden" name="field[<?php echo $key ?>][sourcetype]" class="sourcetype" value="<?php echo $field['sourcetype'] ?>" />
                                     </div>
 
                                 </td>
                                 <td><input type="checkbox" name="field[<?php echo $key ?>][register]" value="1" <?php echo $field['register'] == 1 ? 'checked' : '' ?> /></td>
                                 <td><input type="checkbox" name="field[<?php echo $key ?>][require]" value="1" <?php echo $field['require'] == 1 ? 'checked' : '' ?> /></td>
-                                <td><input type="checkbox" <?php echo $field['issystem'] = 1 ? 'disabled' : '' ?> name="field[<?php echo $key ?>][unique]" value="1" <?php echo $field['unique'] == 1 ? 'checked' : '' ?> <?php echo $field['issystem'] == 1 ? 'disabled ' : '' ?> /></td>
+                                <td><input type="checkbox" <?php echo $field['issystem'] == 1 ? 'disabled' : '' ?> name="field[<?php echo $key ?>][unique]" value="1" <?php echo $field['unique'] == 1 ? 'checked' : '' ?> <?php echo $field['issystem'] == 1 ? 'disabled ' : '' ?> /></td>
 
                                 <td>
 
@@ -172,7 +176,7 @@ $regex_arr = common_regex();
         <div class="rc-pannel-footer">
             <div style="text-align: center; padding-top:15px">
                 <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" id="chooseelement">确定</button>
-                <button type="button" id="closeelementchoose" class="layui-btn layui-btn-sm">关闭</button>
+                <button type="button" id="closeelementclose" class="layui-btn layui-btn-sm">关闭</button>
             </div>
         </div>
     </div>
@@ -259,6 +263,7 @@ $regex_arr = common_regex();
                                         <div class=" rc-flex rc-flex-vertical-center " style="width: 160px; ">
                                             <a class="selectelement primary">选择元素控件</a>
                                             <input type="hidden" name="field[` + maxidx + `][element]" class="element" />
+                                            <input type="hidden" name="field[` + maxidx + `][sourcetype]" class="sourcetype" />
                                             <input type="hidden" name="field[` + maxidx + `][sourceval]" class="sourceval" />
                                             <input type="hidden" name="field[` + maxidx + `][polymorphic]" class="polymorphic" />
                                         </div>
@@ -333,12 +338,24 @@ $regex_arr = common_regex();
             $('#selelementbox').css('top', $(this).offset().top + 20 + 'px');
             $('#selelementbox').css('left', $(this).offset().left + 'px');
 
+            var element = thisselectelement.parent().find('.element').val(); //设置元素
+            thisselectelement.parent().find('.sourcetype').val(); //设置数据源类型
+            thisselectelement.parent().find('.sourceval').val(); //设置数据源
+            var polymorphic = thisselectelement.parent().find('.polymorphic').val(); //设置元素
+
+            var chooseElement = [];
+            chooseElement.push(parseInt(element));
+            if (polymorphic) {
+                chooseElement.push(parseInt(polymorphic));
+            }
+            setValueSource(chooseElement);
         });
 
         $('#chooseelement').click(function() {
 
             var elementchoose = $('#elementchoose').val(); //元素ID
             var elementchoose_ident = $('#elementchoose_ident').val(); //元素ident
+            var elementchoose_sourcetype = $('#elementchoose_sourcetype').val(); //选择的数据源类型
             var elementchoose_source = $('#elementchoose_source').val(); //选择的数据源ID
             var elementchoose_title = $('#elementchoose_title').val(); //选择的元素名
             var elementchoose_source_title = $('#elementchoose_source_title').val(); //选择的数据源名
@@ -360,13 +377,14 @@ $regex_arr = common_regex();
             }
 
             thisselectelement.parent().find('.element').val(elementchoose_ident); //设置元素
+            thisselectelement.parent().find('.sourcetype').val(elementchoose_sourcetype); //设置数据源类型
             thisselectelement.parent().find('.sourceval').val(elementchoose_source); //设置数据源
             thisselectelement.parent().find('.polymorphic').val(elementchoose_polymorphic); //设置元素
             $('#selelementbox').hide();
 
         });
 
-        $('#closeelementchoose').click(function() {
+        $('#closeelementclose').click(function() {
             $('#selelementbox').hide();
         });
 
