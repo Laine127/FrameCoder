@@ -203,7 +203,7 @@ class ComponentElement
     public function cascader(string $field = '*', bool $formatjson = true): array|string
     {
         $elements = Db::table('frame_component_element')
-            ->get('*')
+            ->get(['id', 'ident', 'title', 'pid', 'polymorphic', 'source'])
             ->map(function ($value) {
                 return (array)$value;
             })
@@ -216,6 +216,7 @@ class ComponentElement
                     foreach ($polymorphics as $k => $polymorphic) {
                         $children[] = [
                             'id'    => $element['id'] . '_' . $k,
+                            'ident' => $element['ident'] . '_' . $k,
                             'name'  =>  $polymorphic,
                             'title' =>  $polymorphic,
                             'source' => $element['source']
