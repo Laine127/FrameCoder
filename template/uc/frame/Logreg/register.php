@@ -42,7 +42,7 @@
                             <div class="layui-form-item">
                                 <label class="layui-form-label"><?php echo $field['title'] ?>：</label>
                                 <div class="layui-input-block">
-                                    <?php echo element($field['element'], name: $field['name'], sourceval: $field['sourceval'], require: 1) ?>
+                                    <?php echo element($field['element'], name: $field['name'], sourcetype: $field['sourcetype'], sourceval: $field['sourceval'], require: 1) ?>
                                 </div>
 
                             </div>
@@ -54,7 +54,7 @@
                                 <div class="layui-form-item">
                                     <label class="layui-form-label">确认<?php echo $field['title'] ?>：</label>
                                     <div class="layui-input-block">
-                                        <?php echo element($field['element'], name: 'repwd', sourceval: $field['sourceval'], require: 1); ?>
+                                        <?php echo element($field['element'], name: 'repwd', sourcetype: $field['sourcetype'], sourceval: $field['sourceval'], require: 1); ?>
                                     </div>
 
                                 </div>

@@ -23,7 +23,7 @@
 
                     <ul class="layui-tab-title">
                         <li class="layui-this" lay-id="zd">从数据字典中选择</li>
-                        <li class="layui-this" lay-id="cus">自定义数据</li>
+                        <li lay-id="tb" style="display: none;">从表中选择</li>
                     </ul>
 
                     <div class="layui-tab-content">
@@ -44,11 +44,49 @@
 
                         </div>
 
-
                         <div class="layui-tab-item">
-                            <textarea class="layui-textarea" id="<?php echo $name ?>_customsource" placeholder="请输入自定义数据，每个数据占一行,实际值和显示值用|隔开。如：1|男"></textarea>
-                        </div>
+                            <div class="layui-form">
+                                <div class="layui-form-item">
+                                    <label class="layui-form-label">选择表</label>
+                                    <div class="layui-input-block">
+                                        <select lay-filter="table-filter" id="tablename" autocomplete="off">
 
+                                            <?php foreach ($tables as $key => $table) {
+                                            ?>
+                                                <option value="<?php echo $table['name'] ?>"><?php echo $table['name'] ?>[<?php echo $table['comment'] ?>]</option>
+                                            <?php
+                                            } ?>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="layui-form-item">
+                                    <label class="layui-form-label">实际值</label>
+                                    <div class="layui-input-block">
+                                        <select id="realval" lay-filter="realval-filter">
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="layui-form-item">
+                                    <label class="layui-form-label">显示值</label>
+                                    <div class="layui-input-block">
+                                        <select id="displayval" lay-filter="displayval-filter">
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="layui-form-item">
+                                    <label class="layui-form-label">区分站点
+                                        <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="选择后会仅显示当前站点的相关信息" style=" color: #7D8388;"></i>
+                                    </label>
+                                    <div class="layui-input-block">
+                                        <input type="checkbox" lay-filter="dissite-filter" title="是" id="dissite" value="1" />
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
 
                     </div>
 
@@ -88,14 +126,15 @@
             filterable: true,
             options: el_cascaderdata_<?php echo $name ?>_obj,
             props: {
-                value: 'ident',
+                strictMode: true,
+                value: 'id',
                 label: 'title',
+                checkStrictly: true,
             }
         });
 
         el_cascader_<?php echo $name ?>.changeEvent(function(value, node) {
 
-            console.log(value, node);
             if (node.parentNode != null) {
                 $('#<?php echo $name ?>_title').val(node.parentNode.data.title + ' / ' + node.data.title);
                 $('#<?php echo $name ?>_ident').val(node.parentNode.data.ident);
@@ -108,6 +147,9 @@
             if (node.data.source != 0) {
 
                 element.tabChange('sourcetab', 'zd');
+
+
+
                 $('#<?php echo $name ?>_sourcetype').val(1);
                 $(".check").each(function(index, el) {
                     el.checked = false;
@@ -132,23 +174,27 @@
             $('#<?php echo $name ?>_source_title').val('');
 
             tabindex = data.index; // 得到当前 tab 项的所在下标
-
             if (tabindex == 1) {
-                $('#<?php echo $name ?>_source').val($('#<?php echo $name ?>_customsource').val());
-                $('#<?php echo $name ?>_source_title').val('自定义数据源');
+                setTableSource();
             }
 
-            $('#<?php echo $name ?>_sourcetype').val(tabindex);
-
         });
 
-        //设置自定义数据源
-        $('#<?php echo $name ?>_customsource').keyup('input', function() {
-            $('#<?php echo $name ?>_source').val($(this).val());
-            $('#<?php echo $name ?>_source_title').val('自定义数据源');
+        getColumn($('#tablename').val());
+        // select 事件
+        form.on('select(table-filter)', function(data) {
+            var tablename = data.value; // 获得被选中的值
+            getColumn(tablename);
         });
 
+        form.on('select(realval-filter)', function(data) {
+            setTableSource();
+        });
 
+        form.on('select(displayval-filter)', function(data) {
+
+            setTableSource();
+        });
 
         form.on('radio(filter_<?php echo $name ?>)', function(data) {
             var elem = data.elem; // 获得 radio 原始 DOM 对象
@@ -158,24 +204,55 @@
         });
 
 
-
-        window.setValueSource = function(val, sourcetype, source) {
-            if (val != el_cascader_<?php echo $name ?>.getCheckedValues()) {
-
-                el_cascader_<?php echo $name ?>.setValue(val);
-                if (typeof(sourcetype) != 'undefined' && sourcetype != '') {
-                    switch (parseInt(sourcetype)) {
-                        case 1:
-                            element.tabChange('sourcetab', 'cus'); // 切换到：标
-                            $('#<?php echo $name ?>_customsource').val(source);
-                            break;
-                        default:
-                            element.tabChange('sourcetab', 'zd'); // 切换到：标
-                            $('input[name="<?php echo $name ?>_source"][value="' + source + '"]').prop('checked', true);
-                            form.render('radio');
+        function getColumn(tablename) {
+            $.ajax({
+                url: '/element/elementchoose/Index/getColumns?token=<?php echo element_safe_token('ueconfig'); ?>', //请求路径
+                type: "POST", //请求方式
+                data: {
+                    tablename: tablename
+                }, // 默认写法
+                success: function(data) {
+                    if (data.code == 0) {
+                        var options = '';
+                        $.each(data.data, function(i, v) {
+                            options += '<option value="' + v.name + '">' + v.name + '[' + v.comment + ']</option>'
+                        })
+                        $('#realval').html(options);
+                        $('#displayval').html(options);
+                        form.render();
+                        setTableSource();
+                    } else {
+                        toastr_error(data.message);
                     }
-                }
+                },
+                error: function() {
+
+                },
+
+            });
+        }
+
+        //勾选站点区分
+        form.on('checkbox(dissite-filter)', function(data) {
+            setTableSource();
+        });
+
+
+
+        //设置表的数据源
+        function setTableSource() {
+            var tablename = $('#tablename').val();
+            tablename = tablename.substr(3);
+            var source = tablename + '|' + $('#realval').val() + '|' + $('#displayval').val();
+            var source_title = '表：' + $('#tablename').val() + '|' + '实际字段：' + $('#realval').val() + '|' + '显示字段：' + $('#displayval').val();
+            if ($('#dissite').is(':checked')) {
+                source += '|1';
+            } else {
+                source += '|0';
             }
+            $('#<?php echo $name ?>_sourcetype').val(1);
+            $('#<?php echo $name ?>_source').val(source);
+            $('#<?php echo $name ?>_source_title').val(source_title);
 
         }
 

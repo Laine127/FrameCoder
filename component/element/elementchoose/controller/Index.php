@@ -22,10 +22,28 @@ class Index extends ElementBase
         $bllComponentElement = new BllComponentElement();
         $elements            = $bllComponentElement->cascader('id,name,title,pid,polymorphic,source');
 
+        //获取所有的表
+        $tables = Schema::tables();
+
 
         return $this->view(array_merge($param, [
             'dicts'    => $dicts,
             'elements' => $elements,
+            'tables'   => $tables,
         ]));
+    }
+
+
+    /**
+     * 获取所有的字段
+     *
+     * @return void
+     */
+    public function getColumns()
+    {
+        $tablename   = request()->input('tablename');
+        $tableSchema = new Table(substr($tablename, strlen(getDatabasePrefix())));
+        $columns     = $tableSchema->getColumns();
+        return $this->success($columns);
     }
 }
