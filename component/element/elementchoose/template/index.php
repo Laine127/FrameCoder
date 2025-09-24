@@ -95,7 +95,6 @@
 
         el_cascader_<?php echo $name ?>.changeEvent(function(value, node) {
 
-            console.log(value, node);
             if (node.parentNode != null) {
                 $('#<?php echo $name ?>_title').val(node.parentNode.data.title + ' / ' + node.data.title);
                 $('#<?php echo $name ?>_ident').val(node.parentNode.data.ident);
@@ -127,7 +126,7 @@
         var tabindex = 0;
         element.on('tab(sourcetab)', function(data) {
 
-            $('#<?php echo $name ?>_sourcetype').val(data.index + 1);
+            $('#<?php echo $name ?>_sourcetype').val(parseInt(data.index) + 1);
             $('#<?php echo $name ?>_source').val('');
             $('#<?php echo $name ?>_source_title').val('');
 
