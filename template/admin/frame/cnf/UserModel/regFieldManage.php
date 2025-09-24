@@ -88,8 +88,19 @@ $regex_arr = common_regex();
                                 <td>
                                     <div class=" rc-flex rc-flex-vertical-center " style="width: 160px; ">
                                         <a class="<?php echo $field['issystem'] == 1 ? ' ' : 'selectelement' ?> primary">
+
+
                                             <?php echo $elements[$field['element']]['title']; ?>
-                                            <?php if ($field['sourcetype'] == 1) {
+
+                                            <?php
+                                            if ($field['polymorphic'] && $elements[$field['element']]['polymorphic']) {
+                                                $polymorphics =  json_decode($elements[$field['element']]['polymorphic'], true);
+                                                echo isset($polymorphics[$field['polymorphic']]) ? ' / ' . $polymorphics[$field['polymorphic']] : '';
+                                            } ?>
+
+
+
+                                            <?php if ($field['sourcetype'] == 2) {
                                                 echo ' | 自定义数据源';
                                             } ?>
 
