@@ -21,22 +21,18 @@ class Index extends ElementBase
                 View::assign('realvalue', 'realvalue');
                 break;
             case 2:
-                $sourceval = explode('|', $param['sourceval']);
+                $sourceval = explode("\n", str_replace("\r\n", "\n", $param['sourceval']));
 
-                $datasource = Db::table($sourceval[0])
-                    ->when($sourceval[3] == 1, function ($query) use ($sourceval) {
-                        return $query->where('siteid', '=', now_site()['id']);
-                    })
-                    ->get()
-                    ->map(function ($value) {
-                        return (array)$value;
-                    })
-                    ->toArray();
-
-
+                foreach ($sourceval as $key => $val) {
+                    list($cusrealvalue, $cusdisplayname) = explode('|', $val);
+                    $datasource[] = [
+                        'displayname' => $cusdisplayname,
+                        'realvalue'   => $cusrealvalue
+                    ];
+                }
                 View::assign('datasource', $datasource);
-                View::assign('displayvalue', $sourceval[2]);
-                View::assign('realvalue', $sourceval[1]);
+                View::assign('displayvalue', 'displayname');
+                View::assign('realvalue', 'realvalue');
 
                 break;
         }

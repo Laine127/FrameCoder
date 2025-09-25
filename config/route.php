@@ -58,8 +58,6 @@ Route::any('/element/[{path:.+}]', function (Request $request, $path = '') {
     $method = $reflectionClass->getMethod(get_action());
     if ($method->isPublic() && $method != 'index') {
 
-
-
         $instance = $reflectionClass->newInstance();
         return $method->invoke($instance);
     }
