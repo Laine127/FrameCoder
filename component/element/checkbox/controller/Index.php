@@ -30,6 +30,7 @@ class Index extends ElementBase
                 }
                 break;
         }
+        
         return $this->view(array_merge($param, [
             'datasource'   => $datasource,
             'displayvalue' => $displayvalue,

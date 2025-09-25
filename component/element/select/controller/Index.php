@@ -30,7 +30,6 @@ class Index extends ElementBase
                         'realvalue'   => $cusrealvalue
                     ];
                 }
-
                 View::assign('datasource', $datasource);
                 View::assign('displayvalue', 'displayname');
                 View::assign('realvalue', 'realvalue');
