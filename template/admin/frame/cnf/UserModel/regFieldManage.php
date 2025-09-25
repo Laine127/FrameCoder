@@ -360,7 +360,6 @@ $regex_arr = common_regex();
             if (polymorphic) {
                 chooseElement += '_' + polymorphic;
             }
-            console.log(sourcetype, sourceval);
             setValueSource(chooseElement, sourcetype, sourceval);
         });
 

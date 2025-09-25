@@ -2,12 +2,8 @@
 
 namespace component\element\checkbox\controller;
 
-use app\attribute\MethodAuth;
 use app\bll\Datadict as BllDatadict;
 use core\component\ElementBase;
-use core\traits\ElementView as TraitsElementView;
-use support\Db;
-use support\View;
 
 class Index extends ElementBase
 {

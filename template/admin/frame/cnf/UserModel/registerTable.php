@@ -89,15 +89,19 @@
                                     }
 
                                     if ($field['sourcetype'] == 2) {
-                                        $sourceval = explode('|', $field['sourceval']);
-                                        echo '表：' . $sourceval[0] . '|实际字段：' . $sourceval[1] . '|显示字段：' . $sourceval[2];
+                                        $sourceval = explode("\n", str_replace("\r\n", "\n", $field['sourceval']));
+                                        echo '<br />';
+                                        foreach ($sourceval as $item) {
+                                            list($realval, $displayval) = explode('|', $item);
+                                            echo '实际值：' . $realval . ' | 显示值：' . $displayval . '<br />';
+                                        }
                                     }
                                     ?>
 
                                 </td>
                                 <td><i class="layui-icon <?php echo $field['register'] == 1 ? 'layui-icon-ok  rc-text-color-success' : 'layui-icon-close rc-text-color-error' ?> "></i> </td>
                                 <td><i class="layui-icon <?php echo $field['require'] == 1 ? 'layui-icon-ok  rc-text-color-success' : 'layui-icon-close rc-text-color-error' ?> ""></i> </td>
-                                <td><i class="layui-icon <?php echo $field['unique'] == 1 ? 'layui-icon-ok  rc-text-color-success' : 'layui-icon-close rc-text-color-error' ?> ""></i> </td>
+                                <td><i class=" layui-icon <?php echo $field['unique'] == 1 ? 'layui-icon-ok  rc-text-color-success' : 'layui-icon-close rc-text-color-error' ?> ""></i> </td>
 
                             </tr>
                         <?php

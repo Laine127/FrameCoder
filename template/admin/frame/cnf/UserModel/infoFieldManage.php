@@ -90,6 +90,18 @@ $regex_arr = common_regex();
                                     <div class=" rc-flex rc-flex-vertical-center ">
                                         <a class="<?php echo $field['issystem'] == 1 ? ' ' : 'selectelement' ?> primary">
                                             <?php echo $elements[$field['element']]['title']; ?>
+
+                                            <?php
+                                            if ($field['polymorphic'] && $elements[$field['element']]['polymorphic']) {
+                                                $polymorphics =  json_decode($elements[$field['element']]['polymorphic'], true);
+                                                echo isset($polymorphics[$field['polymorphic']]) ? ' / ' . $polymorphics[$field['polymorphic']] : '';
+                                            } ?>
+
+                                            <?php if ($field['sourcetype'] == 2) {
+                                                echo ' | 自定义数据源';
+                                            } ?>
+
+
                                             <?php echo isset($dicts[$field['sourceval']]) ? $dicts[$field['sourceval']]['title'] : ''; ?>
                                         </a>
                                         <input type="hidden" name="field[<?php echo $key ?>][element]" class="element" value="<?php echo $field['element'] ?>" />
@@ -330,7 +342,18 @@ $regex_arr = common_regex();
             $('#selelementbox').show();
             $('#selelementbox').css('top', $(this).offset().top + 20 + 'px');
             $('#selelementbox').css('left', $(this).offset().left + 'px');
+            
+            var element = thisselectelement.parent().find('.element').val(); //设置元素
+            var sourcetype = thisselectelement.parent().find('.sourcetype').val(); //设置数据源类型
+            var sourceval = thisselectelement.parent().find('.sourceval').val(); //设置数据源
+            var polymorphic = thisselectelement.parent().find('.polymorphic').val(); //设置元素
 
+            var chooseElement = '';
+            chooseElement = element
+            if (polymorphic) {
+                chooseElement += '_' + polymorphic;
+            }
+            setValueSource(chooseElement, sourcetype, sourceval);
         });
 
 
