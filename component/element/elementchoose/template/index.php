@@ -88,10 +88,8 @@
             filterable: true,
             options: el_cascaderdata_<?php echo $name ?>_obj,
             props: {
-                strictMode: true,
-                value: 'id',
+                value: 'ident',
                 label: 'title',
-                checkStrictly: true,
             }
         });
 
@@ -107,11 +105,7 @@
                 $('#<?php echo $name ?>_polymorphic').val('');
             }
             if (node.data.source != 0) {
-
                 element.tabChange('sourcetab', 'zd');
-
-
-
                 $('#<?php echo $name ?>_sourcetype').val(1);
                 $(".check").each(function(index, el) {
                     el.checked = false;
@@ -131,7 +125,7 @@
         var tabindex = 0;
         element.on('tab(sourcetab)', function(data) {
 
-            $('#<?php echo $name ?>_sourcetype').val(data.index + 1);
+            $('#<?php echo $name ?>_sourcetype').val(parseInt(data.index) + 1);
             $('#<?php echo $name ?>_source').val('');
             $('#<?php echo $name ?>_source_title').val('');
 
@@ -163,8 +157,36 @@
 
 
 
+<<<<<<< HEAD
 
 
+=======
+        window.setValueSource = function(val, sourcetype, source) {
+            if (val != el_cascader_<?php echo $name ?>.getCheckedValues()) {
+
+                el_cascader_<?php echo $name ?>.setValue(val);
+                if (typeof(sourcetype) != 'undefined' && sourcetype != '') {
+                    $('#<?php echo $name ?>_sourcetype').val(sourcetype);
+
+                    switch (parseInt(sourcetype)) {
+                        case 2:
+                            element.tabChange('sourcetab', 'cus'); // 切换到：标
+                            $('#<?php echo $name ?>_customsource').val(source);
+                            break;
+                        case 1:
+                            element.tabChange('sourcetab', 'zd'); // 切换到：标
+
+                            $('#<?php echo $name ?>_source').val(source);
+                            $('input[name="<?php echo $name ?>_source"][value="' + source + '"]').prop('checked', true);
+                            $('#<?php echo $name ?>_source_title').val($('input[name="<?php echo $name ?>_source"][value="' + source + '"]').attr('title'));
+                            form.render('radio');
+                            break;
+                    }
+                }
+            }
+
+        }
+>>>>>>> 1.2.5
 
 
     });

@@ -87,13 +87,32 @@ $regex_arr = common_regex();
                                 </td>
                                 <td>
                                     <div class=" rc-flex rc-flex-vertical-center " style="width: 160px; ">
+<<<<<<< HEAD
                                         <a class="<?php echo $field['issystem'] == 1 ? ' ' : 'selectelement' ?> primary"
                                             element="<?php echo $field['element'] ?>"
                                             sourceval="<?php echo $field['sourceval'] ?>" polymorphic="<?php echo $field['polymorphic'] ?>"
                                             sourcetype="<?php echo $field['sourcetype'] ?>">
+=======
+                                        <a class="<?php echo $field['issystem'] == 1 ? ' ' : 'selectelement' ?> primary">
+
+>>>>>>> 1.2.5
 
                                             <?php echo $elements[$field['element']]['title']; ?>
-                                            <?php echo isset($dicts[$field['sourceval']]) ? $dicts[$field['sourceval']]['title'] : ''; ?>
+
+                                            <?php
+                                            if ($field['polymorphic'] && $elements[$field['element']]['polymorphic']) {
+                                                $polymorphics =  json_decode($elements[$field['element']]['polymorphic'], true);
+                                                echo isset($polymorphics[$field['polymorphic']]) ? ' / ' . $polymorphics[$field['polymorphic']] : '';
+                                            } ?>
+
+
+
+                                            <?php if ($field['sourcetype'] == 2) {
+                                                echo ' | 自定义数据源';
+                                            } ?>
+
+                                            <?php echo isset($dicts[$field['sourceval']]) ?  ' | ' . $dicts[$field['sourceval']]['title'] : ''; ?>
+
                                         </a>
                                         <input type="hidden" name="field[<?php echo $key ?>][element]" class="element" value="<?php echo $field['element'] ?>" />
                                         <input type="hidden" name="field[<?php echo $key ?>][sourceval]" class="sourceval" value="<?php echo $field['sourceval'] ?>" />
@@ -339,6 +358,7 @@ $regex_arr = common_regex();
             $('#selelementbox').css('left', $(this).offset().left + 'px');
 
             var element = thisselectelement.parent().find('.element').val(); //设置元素
+<<<<<<< HEAD
             thisselectelement.parent().find('.sourcetype').val(); //设置数据源类型
             thisselectelement.parent().find('.sourceval').val(); //设置数据源
             var polymorphic = thisselectelement.parent().find('.polymorphic').val(); //设置元素
@@ -350,6 +370,18 @@ $regex_arr = common_regex();
             }
             console.log(chooseElement);
             setValueSource(chooseElement);
+=======
+            var sourcetype = thisselectelement.parent().find('.sourcetype').val(); //设置数据源类型
+            var sourceval = thisselectelement.parent().find('.sourceval').val(); //设置数据源
+            var polymorphic = thisselectelement.parent().find('.polymorphic').val(); //设置元素
+
+            var chooseElement = '';
+            chooseElement = element
+            if (polymorphic) {
+                chooseElement += '_' + polymorphic;
+            }
+            setValueSource(chooseElement, sourcetype, sourceval);
+>>>>>>> 1.2.5
         });
 
         $('#chooseelement').click(function() {
