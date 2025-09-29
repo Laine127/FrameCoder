@@ -67,3 +67,9 @@ Route::any('/element/[{path:.+}]', function (Request $request, $path = '') {
 
     return response('<h1>404 Not Found</h1>', 404);
 });
+
+
+Route::any('/ant_shielding_url/{path}', function (Request $request, $path = '') {
+    echo public_path() . '/' . base64_decode($path);
+    return response('')->withFile(public_path()  . base64_decode($path));
+});
