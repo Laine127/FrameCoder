@@ -245,3 +245,18 @@ if (!function_exists('regroup_url_param')) {
         return $url .= '?' . http_build_query($gets);
     }
 }
+
+if (!function_exists('ad_ant_shielding')) {
+    /**
+     * 链接防止被当作广告屏蔽
+     *
+     * @param string $str
+     * @return string
+     */
+    function ad_ant_shielding(string $str): string
+    {
+        $anturl    = '/ant_shielding_url/';
+        $anturl .= base64_encode($str);
+        return $anturl;
+    }
+}
