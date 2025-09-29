@@ -85,6 +85,7 @@
         cursor: pointer;
     }
 </style>
+<img src="<?php echo ad_ant_shielding('/static/admin/images/logo.png') ?>" alt="" />
 
 <div style="position: relative;">
     <div id="widgets" class="widgets">

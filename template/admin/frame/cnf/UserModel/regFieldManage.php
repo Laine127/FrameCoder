@@ -290,8 +290,8 @@ $regex_arr = common_regex();
 
                                 </td>
                                 <td><input type="checkbox" name="field[` + maxidx + `][register]" value="1" checked /></td>
-                                <td><input type="checkbox" class="layui-input" name="field[` + maxidx + `][require]" /></td>
-                                <td><input type="checkbox" class="layui-input" name="field[` + maxidx + `][unique]" /></td>
+                                <td><input type="checkbox" class="layui-input" name="field[` + maxidx + `][require]" value="1" /></td>
+                                <td><input type="checkbox" class="layui-input" name="field[` + maxidx + `][unique]" value="1" /></td>
                                 <td>
                                     <a class="selectregex primary">
                                         不验证
