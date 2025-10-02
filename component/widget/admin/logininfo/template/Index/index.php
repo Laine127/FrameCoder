@@ -8,7 +8,7 @@
         background-size: cover;
     }
 </style>
-<div class="widget-logininfo  rc-flex rc-flex-justify-between rc-flex-vertical-center widget" widget="" canset="false">
+<div class="widget-logininfo  rc-flex rc-flex-justify-between rc-flex-vertical-center widget" widget="" canset="false" style="background: url(/component/widget/admin/logininfo/static/images/blue_bg.png);">
     <div class="rc-pagepadding">
 
         <div>
