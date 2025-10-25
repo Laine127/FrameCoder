@@ -66,15 +66,18 @@ class CrontabTask extends AdminBase
             // 创建BllComponentEvent类的实例，用于获取级联事件数据
             $bllComponentEvent            = new BllComponentEvent();
             // 调用 cascader 方法获取级联事件数据
-            $events = $bllComponentEvent->cascader();
-            $task = $bllCrontabTask->find($id);
+            $events     = $bllComponentEvent->cascader();
+            $task       = $bllCrontabTask->find($id);
+            $eventinfo  = [];
+            $methodinfo = [];
 
-            //获取当前任务调用的是哪个事件
-            list($event, $class, $method) = explode('/', $task['event']);
-            $bllcomponentEventMethod      = new BllComponentEventMethod();
-            $eventinfo                    = $bllComponentEvent->findByIdent($event);
-            $methodinfo                   = $bllcomponentEventMethod->findByPath($class . '/' . $method, $eventinfo['id']);
-
+            if ($task['tasktype'] == 1) {
+                //获取当前任务调用的是哪个事件
+                list($event, $class, $method) = explode('/', $task['event']);
+                $bllcomponentEventMethod      = new BllComponentEventMethod();
+                $eventinfo                    = $bllComponentEvent->findByIdent($event);
+                $methodinfo                   = $bllcomponentEventMethod->findByPath($class . '/' . $method, $eventinfo['id']);
+            }
             View::assign('events', $events);
             View::assign('task', $task);
             View::assign('methodinfo', $methodinfo);

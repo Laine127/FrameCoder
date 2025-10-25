@@ -7,6 +7,14 @@
         line-height: 30px;
         ;
     }
+
+    .layui-form-label {
+        width: 90px;
+    }
+
+    .layui-input-block {
+        margin-left: 120px;
+    }
 </style>
 <div class="rightcontent rc-bg-grey">
     <div class="rc-pagepadding">
@@ -28,15 +36,34 @@
                         </div>
                     </div>
 
-
                     <div class="layui-form-item">
-                        <label class="layui-form-label">执行事件</label>
+                        <label class="layui-form-label">任务类型</label>
                         <div class="layui-input-block">
-                            <input type="text" name="event_method_id" id="event_method_id" lay-verify="required" class="layui-input" title="">
+                            <select autocomplete="off" lay-filter="tasktype" name="tasktype">
+                                <option value="1" <?php echo $task['tasktype'] == 1 ? 'selected' : '' ?>>执行事件</option>
+                                <option value="2" <?php echo $task['tasktype'] == 2 ? 'selected' : '' ?>>执行自定义方法</option>
+                            </select>
                         </div>
                     </div>
 
 
+                    <div class="layui-form-item" id="event_div" style="<?php echo $task['tasktype'] == 1 ? 'display: block;' : 'display: none;' ?>">
+                        <label class="layui-form-label">执行事件</label>
+                        <div class="layui-input-block">
+                            <input type="text" name="event_method_id" id="event_method_id" class="layui-input" title="">
+                        </div>
+                    </div>
+
+
+                    <div class="layui-form-item" id="cus_method_div" style="<?php echo $task['tasktype'] == 2 ? 'display: block;' : 'display: none;' ?>">
+                        <label class="layui-form-label">
+                            自定义方法
+                            <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="例：chkupgrade/Index/index，chkupgrade/Index表示命名空间和类，index表示方法" style=" color: #7D8388;"></i>
+                        </label>
+                        <div class="layui-input-block">
+                            <input type="text" name="custommethod" value="<?php echo $task['event'] ?>" id="" class="layui-input">
+                        </div>
+                    </div>
 
 
                     <div class="layui-form-item">
@@ -158,7 +185,7 @@
             filterable: true,
             clearable: true,
             options: el_cascaderdata,
-            value: '<?php echo $eventinfo['id'] . '_' . $methodinfo['id'] ?>',
+            value: '<?php echo $task['tasktype'] == 1 ? $eventinfo['id'] . '_' . $methodinfo['id'] : '' ?>',
             props: {
                 value: 'cascaderid',
                 label: 'title'
@@ -193,6 +220,26 @@
             cycleHideShow(value);
         });
 
+
+        //选择任务类型 触发
+        form.on('select(tasktype)', function(data) {
+            var elem = data.elem; // 获得 select 原始 DOM 对象
+            var value = data.value; // 获得被选中的值
+            var othis = data.othis; // 获得 select 元素被替换后的 jQuery 对象
+
+            switch (value) {
+                case '1':
+                    $('#event_div').show();
+                    $('#cus_method_div').hide();
+                    break;
+                case '2':
+                    $('#event_div').hide();
+                    $('#cus_method_div').show();
+                    break;
+            }
+
+
+        });
 
         form.on('submit(submit)', function(data) {
             $.ajax({

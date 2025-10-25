@@ -6,6 +6,7 @@ use Exception;
 use hulang\tool\FileHelper;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use support\Db;
+use Workerman\Events\Ev;
 
 /**
  * 计划任务
@@ -54,11 +55,32 @@ class CrontabTask
      */
     public function add(array $data): int
     {
-        list($eventid, $methodid) = explode('_', $data['event_method_id']);
+        switch ($data['tasktype']) {
+            case 1:
+                //事件
+                if (!isset($data['event_method_id']) || $data['event_method_id'] === '') {
+                    throw new Exception('事件方法不能为空');
+                }
+                list($eventid, $methodid) = explode('_', $data['event_method_id']);
+
+                $bllComponentEventMethod  = new ComponentEventMethod();
+                $eventAndListInfo         = $bllComponentEventMethod->findInfoAndEventById($methodid);
+                $data['event']            = $eventAndListInfo['eventinfo']['ident'] . '/' . $eventAndListInfo['eventmethodinfo']['path'];
+
+                break;
+            case 2:
+                //自定义方法
+                if (!isset($data['custommethod']) || $data['custommethod'] === '') {
+                    throw new Exception('自定义方法不能为空');
+                }
+                $data['event']            = $data['custommethod'];
+
+                break;
+        }
+
         unset($data['event_method_id']);
-        $bllComponentEventMethod  = new ComponentEventMethod();
-        $eventAndListInfo         = $bllComponentEventMethod->findInfoAndEventById($methodid);
-        $data['event']            = $eventAndListInfo['eventinfo']['ident'] . '/' . $eventAndListInfo['eventmethodinfo']['path'];
+        unset($data['custommethod']);
+
         $data['rule']             = $this->createRule($data);
         try {
             $id = Db::table('frame_crontab_task')
@@ -79,11 +101,33 @@ class CrontabTask
      */
     public function edit(int $id, array $data): bool
     {
-        list($eventid, $methodid) = explode('_', $data['event_method_id']);
+
+        switch ($data['tasktype']) {
+            case 1:
+                //事件
+                if (!isset($data['event_method_id']) || $data['event_method_id'] === '') {
+                    throw new Exception('事件方法不能为空');
+                }
+                list($eventid, $methodid) = explode('_', $data['event_method_id']);
+
+                $bllComponentEventMethod  = new ComponentEventMethod();
+                $eventAndListInfo         = $bllComponentEventMethod->findInfoAndEventById($methodid);
+                $data['event']            = $eventAndListInfo['eventinfo']['ident'] . '/' . $eventAndListInfo['eventmethodinfo']['path'];
+
+                break;
+            case 2:
+                //自定义方法
+                if (!isset($data['custommethod']) || $data['custommethod'] === '') {
+                    throw new Exception('自定义方法不能为空');
+                }
+                $data['event']            = $data['custommethod'];
+
+                break;
+        }
+
         unset($data['event_method_id']);
-        $bllComponentEventMethod  = new ComponentEventMethod();
-        $eventAndListInfo         = $bllComponentEventMethod->findInfoAndEventById($methodid);
-        $data['event']            = $eventAndListInfo['eventinfo']['ident'] . '/' . $eventAndListInfo['eventmethodinfo']['path'];
+        unset($data['custommethod']);
+
         $data['rule']             = $this->createRule($data);
         try {
             $id = Db::table('frame_crontab_task')

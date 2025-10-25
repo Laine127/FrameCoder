@@ -65,7 +65,7 @@
                         ?>
                             <tr>
                                 <td><?php echo $task->title ?></td>
-                                <td><?php echo $task->eventdesc ?></td>
+                                <td><?php echo $task->tasktype == 1 ? $task->eventdesc : '自定义事件：' . $task->event ?></td>
                                 <td>
                                     <?php
                                     switch ($task->cycle) {
@@ -77,7 +77,7 @@
                                             break;
 
                                         case 3:
-                                            echo '每' . $task->day . '天' . date('H时i分', strtotime( $task->time));
+                                            echo '每' . $task->day . '天' . date('H时i分', strtotime($task->time));
                                             break;
                                         case 4:
                                             $weekinfo = ['日',  '一', '二', '三', '四', '五', '六'];
