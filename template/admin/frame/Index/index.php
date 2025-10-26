@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="/static/admin/lib/gridstack/gridstack.min.css" />
 <script src="/static/admin/lib/gridstack/gridstack-all.js"></script>
-
+<script src="/static/admin/lib/echarts/echarts-min.js"></script>
 
 <style type="text/css">
     .grid-stack {
