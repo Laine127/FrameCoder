@@ -27,7 +27,7 @@ class Task
                 (!file_exists($cronLockFile) || $init)
                 && !file_exists(base_path() . '/install.lock')
             ) {
-                
+
                 // 创建锁文件，加锁防止重复加载定时任务
                 file_put_contents($cronLockFile, '');
                 // 标记初始化已完成
@@ -48,11 +48,35 @@ class Task
                 foreach ($tasks as $task) {
                     // 创建新的定时任务
                     new Crontab($task['rule'], function () use ($task) {
-                        // 使用反射机制创建事件类的反射类实例
-                        list($event, $class, $method) = explode('/', $task['event']);
-                        $reflectionClass = new ReflectionClass(
-                            '\\component\\event\\' . $event . '\\' . $class
-                        );
+                        switch ($task['tasktype']) {
+                            case 1:
+                                // 使用反射机制创建事件类的反射类实例
+                                list($event, $class, $method) = explode('/', $task['event']);
+                                $reflectionClass = new ReflectionClass(
+                                    '\\component\\event\\' . $event . '\\' . $class
+                                );
+                                break;
+                            case 2: //自定义
+                                // 使用反射机制创建事件类的反射类实例
+                                $events     = trim(str_replace('/', '\\', $task['event']), '\\');
+                                $events_arr = explode('\\', $events);
+                                $classpath  = '';
+                                for ($i = 0; $i < count($events_arr); $i++) {
+                                    if ($i == count($events_arr) - 1) {
+                                        $method = $events_arr[$i];
+                                    } else {
+                                        $classpath .= '\\' . $events_arr[$i];
+                                    }
+                                }
+
+                                $reflectionClass = new ReflectionClass(
+                                    $classpath
+                                );
+
+                                break;
+                        }
+
+
 
                         // 获取事件类的 dispatch 方法
                         $method = $reflectionClass->getMethod($method);
