@@ -300,16 +300,18 @@ class CrontabTask
         $bllComponentEventMethod = new ComponentEventMethod();
         foreach ($taks as $key => $task) {
 
-            //查询事件信息
-            list($event, $class, $method) = explode('/', $task->event);
-            $eventinfo                          = $bllComponentEvent->findByIdent($event);
-            $methodinfo                         = [];
-            if ($eventinfo) {
-                $methodinfo = $bllComponentEventMethod->findByPath($class . '/' . $method, $eventinfo['id']);
-            }
-            if ($eventinfo && $methodinfo) {
-                //将事件信息和事件组信息合并到任务信息中
-                $taks[$key]->eventdesc = $eventinfo['title'] . '/' . $methodinfo['title'];
+            if ($task->tasktype == 1) {
+                //查询事件信息
+                list($event, $class, $method) = explode('/', $task->event);
+                $eventinfo                          = $bllComponentEvent->findByIdent($event);
+                $methodinfo                         = [];
+                if ($eventinfo) {
+                    $methodinfo = $bllComponentEventMethod->findByPath($class . '/' . $method, $eventinfo['id']);
+                }
+                if ($eventinfo && $methodinfo) {
+                    //将事件信息和事件组信息合并到任务信息中
+                    $taks[$key]->eventdesc = $eventinfo['title'] . '/' . $methodinfo['title'];
+                }
             }
         }
         return $taks;
