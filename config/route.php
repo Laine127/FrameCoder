@@ -34,6 +34,13 @@ Route::fallback(function (Request $request) {
 
 Route::any('/component/[{path:.+}]', function (Request $request, $path = '') {
 
+    //安全检查 只允许静态文件
+    $pathinfo = pathinfo($path);
+    if (!in_array(strtolower($pathinfo['extension']), ['css', 'js', 'otf', 'woff2', 'woff', 'ttf', 'png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'bmp'])) {
+        return response('<h1>404 Not Found</h1>', 404);
+    }
+
+
     // 静态文件目录
     $static_base_path = base_path() . '/component';
     // 安全检查，避免url里 /../../../password 这样的非法访问
@@ -68,6 +75,5 @@ Route::any('/element/[{path:.+}]', function (Request $request, $path = '') {
 
 
 Route::any('/ant_shielding_url/{path}', function (Request $request, $path = '') {
-    echo public_path() . '/' . base64_decode($path);
     return response('')->withFile(public_path()  . base64_decode($path));
 });
