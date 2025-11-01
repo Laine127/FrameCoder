@@ -157,10 +157,8 @@
 
 
 
-<<<<<<< HEAD
 
 
-=======
         window.setValueSource = function(val, sourcetype, source) {
             if (val != el_cascader_<?php echo $name ?>.getCheckedValues()) {
 
@@ -186,7 +184,6 @@
             }
 
         }
->>>>>>> 1.2.5
 
 
     });
