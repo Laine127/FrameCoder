@@ -81,10 +81,10 @@
                                             break;
                                         case 4:
                                             $weekinfo = ['日',  '一', '二', '三', '四', '五', '六'];
-                                            echo '每周' . $weekinfo[$task->week] . ' ' . date('H时i分', $task->time);
+                                            echo '每周' . $weekinfo[$task->week] . ' ' . date('H时i分', strtotime($task->time));
                                             break;
                                         case 5:
-                                            echo '每月' . $task->monthday . '号' . date('H时i分', $task->time);
+                                            echo '每月' . $task->monthday . '号' . date('H时i分', strtotime($task->time));
                                             break;
                                     }
                                     ?>
