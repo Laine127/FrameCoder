@@ -36,8 +36,8 @@ Route::any('/component/[{path:.+}]', function (Request $request, $path = '') {
 
     //安全检查 只允许静态文件
     $pathinfo = pathinfo($path);
-    if (!in_array(strtolower($pathinfo['extension']), ['css', 'js', 'otf', 'woff2', 'woff', 'ttf', 'png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'bmp'])) {
-        return response('<h1>404 Not Found</h1>', 404);
+    if (!in_array(strtolower($pathinfo['extension']), ['css', 'js', 'otf', 'woff2', 'woff', 'ttf', 'png', 'jpg', 'jpeg', 'gif', 'svg', 'webp', 'bmp', 'html'])) {
+        return view('/template/404', ['error' => 'some error'])->withStatus(404);
     }
 
 
@@ -45,13 +45,13 @@ Route::any('/component/[{path:.+}]', function (Request $request, $path = '') {
     $static_base_path = base_path() . '/component';
     // 安全检查，避免url里 /../../../password 这样的非法访问
     if (strpos($path, '..') !== false) {
-        return response('<h1>400 Bad Request</h1>', 400);
+        return view('/template/404', ['error' => 'some error'])->withStatus(404);
     }
     // 文件
     $file = $static_base_path . '/' . $path;
     if (!is_file($file)) {
 
-        return response('<h1>404 Not Found</h1>', 404);
+        return view('/template/404', ['error' => 'some error'])->withStatus(404);
     }
     return response('')->withFile($file);
 });
@@ -70,7 +70,7 @@ Route::any('/element/[{path:.+}]', function (Request $request, $path = '') {
     }
 
 
-    return response('<h1>404 Not Found</h1>', 404);
+    return view('/template/404', ['error' => 'some error'])->withStatus(404);
 });
 
 
