@@ -21,6 +21,17 @@ class Index  extends AdminBase
     public function index(Request $request)
     {
 
+        $alipay = new \component\extend\alipay\Index();
+        $a = $alipay->Webpay(
+            '202308010001',
+            100.00,
+            '测试订单',
+            'https://www.baidu.com',
+            'https://www.baidu.com',
+        );
+
+
+
         $op = request()->get('op');
         switch ($op) {
             case 'init':
@@ -90,7 +101,7 @@ class Index  extends AdminBase
         try {
             $data = request()->post();
             $bllUserWidget = new BllUserWidget();
-            $userwidgetid  = $bllUserWidget->add( request()->admininfo['id'], $data['widget'], $data);
+            $userwidgetid  = $bllUserWidget->add(request()->admininfo['id'], $data['widget'], $data);
             $userwidget    = $bllUserWidget->findByUid($userwidgetid, request()->admininfo['id']);
 
             $widget = ($userwidget['widgettype'] == 1 ? 'admin' : 'uc') . '\\' . $userwidget['widget'];

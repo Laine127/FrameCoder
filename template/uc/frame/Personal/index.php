@@ -1,6 +1,6 @@
 <style>
     .formdesc {
-        line-height: 35px;
+        line-height: 38px;
     }
 </style>
 <div class=" rc-pannel ">
@@ -58,6 +58,7 @@
                             <label class="layui-form-label">积分：</label>
                             <div class="layui-input-block formdesc">
                                 <?php echo request()->userinfo['integral']; ?>
+                                <a href="/uc/Personal/pointsTopup"  class="primary">充值</a>
                             </div>
 
                         </div>

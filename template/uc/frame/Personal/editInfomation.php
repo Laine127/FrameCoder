@@ -24,7 +24,6 @@
                 <button type="button" class="layui-btn layui-btn-primary" lay-submit lay-filter="submit">确定</button>
                 <button type="reset" class="layui-btn ">重置</button>
             </div>
-
         </div>
     </form>
 

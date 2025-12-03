@@ -2,6 +2,7 @@
 
 namespace app\controller\uc;
 
+use app\bll\ComponentExtend as BllComponentExtend;
 use app\bll\Datadict as BllDatadict;
 use app\bll\User as BllUser;
 use app\bll\UserField as BllUserField;
@@ -132,5 +133,30 @@ class Personal extends UcBase
         } else {
             return $this->view(frame: false);
         }
+    }
+
+    /**
+     * 积分充值
+     *
+     * @return mixed
+     */
+    public function  pointsTopup()
+    {
+        //获取所有支付通道
+        $bllComponentExtend = new BllComponentExtend();
+        $extends   = $bllComponentExtend->select(2);
+
+        $alipay = new \Component\extend\alipay\Index();
+        $qrCode = $alipay->scan(
+            time(),
+            60,
+            '测试充值',
+            'https://fc.rovecoder.com/uc/personal/pointsTopup',
+            'https://fc.rovecoder.com/uc/personal/pointsTopup',
+        );
+
+        View::assign('extends', $extends);
+        View::assign('qrCode', $qrCode);
+        return $this->view();
     }
 }

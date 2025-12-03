@@ -50,7 +50,6 @@
     "siam-yon/sms": "^1.1",
     "voku/anti-xss": "^4.1",
     "hightman/xunsearch": "*@beta",
-    "hassankhan/config": "^3.2",
     "phpmailer/phpmailer": "^6.9",
     "melihovv/base64-image-decoder": "^0.2.0",
     "workerman/workerman": "~5.1",
@@ -65,7 +64,8 @@
     "yansongda/pay": "~3.7.0",
     "illuminate/container": "^10.48",
     "utopia-php/domains": "^0.5.0",
-    "webman/rate-limiter": "^1.1"
+    "webman/rate-limiter": "^1.1",
+    "lotofbadcode/hassankhan_config": "dev-develop"
   },
   "suggest": {
     "ext-event": "For better performance. "

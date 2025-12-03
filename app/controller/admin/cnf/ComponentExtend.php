@@ -92,7 +92,6 @@ class ComponentExtend extends AdminBase
         $bllComponentExtend = new BllComponentExtend();
         $extendinfo         = $bllComponentExtend->find($id);
 
-
         if (is_post()) {
             try {
                 $config = Config::load(get_extend_path() . $extendinfo['ident'] . '/config.ini');
@@ -106,11 +105,8 @@ class ComponentExtend extends AdminBase
             }
             return $this->success();
         } else {
-
             $config = Config::load(get_extend_path() . $extendinfo['ident'] . '/config.ini');
-
-            View::assign('config', $config->all());
-
+            View::assign('config', $config);
             return $this->view(
                 frame: false
             );
