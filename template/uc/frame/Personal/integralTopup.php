@@ -27,15 +27,8 @@
 </style>
 <div class=" rc-pannel rc-pagepadding">
     <div class="rc-pannel-body">
-
-
-
         <div class="layui-row layui-col-space15">
-
-
-
-            <div>
-
+            <form class="layui-form">
                 <div class="layui-form-item">
                     <label class="layui-form-label">充值比例</label>
                     <div class="layui-input-block formdesc">
@@ -82,28 +75,29 @@
                 </div>
 
 
-                <div class="layui-form-item">
+                <div class="layui-form-item" style="display: none;">
                     <div class="layui-input-block formdesc">
                         <div class="qrcode">
-                            <img src="<?php echo $qrCode; ?>" />
+                            <img src="<?php // echo $qrCode; 
+                                        ?>" />
                             <div> 手机扫码支付</div>
                         </div>
 
                     </div>
                 </div>
-            </div>
+
+                <div class="layui-form-item">
+                    <div class="layui-input-block">
+                        <button type="button" id="topup" class="layui-btn layui-btn-primary" lay-submit lay-filter="submit">充值</button>
+                    </div>
+                </div>
+            </form>
 
 
         </div>
 
 
 
-
-        <div class="layui-form-item">
-            <div class="layui-input-block">
-                <button type="button" id="topup" class="layui-btn layui-btn-primary" lay-submit lay-filter="submit">充值</button>
-            </div>
-        </div>
 
 
     </div>
@@ -113,6 +107,26 @@
 <script src="https://cdn.staticfile.org/jquery.qrcode/1.0/jquery.qrcode.min.js"></script>
 <script>
     layui.use(function() {
+
+
+        var form = layui.form;
+        form.on('submit(submit)', function(data) {
+            var postdata = data.field;
+            $.ajax({
+                url: '/uc/Personal/integralTopup', //请求路径
+                type: "POST", //请求方式
+                data: postdata, // 默认写法
+                success: function(res) {
+                    $('body').html(res.data.form);
+                },
+                error: function() {
+
+                },
+
+            });
+
+        });
+        return;
         var layer = layui.layer;
         $('.paytype').click(function() {
             $(this).addClass('current').siblings().removeClass('current');
@@ -123,7 +137,7 @@
             render: 'canvas' || 'table', //方式
             width: '160', //二维码宽
             height: '160', //二维码高
-            text: '<?php echo $qrCode; ?>', //链接
+            text: '', //链接
         });
         $('#topup').click(function() {
 

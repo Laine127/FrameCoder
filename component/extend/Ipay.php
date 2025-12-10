@@ -5,6 +5,40 @@ namespace component\extend;
 interface Ipay
 {
     /**
+     * 支付状态
+     */
+
+    /**
+     * 未支付
+     */
+    const PAY_STATUS_NOPAY   = 'nopay';
+
+    /**
+     * 支付失败
+     */
+    const PAY_STATUS_FAILED  = 'failed';
+
+    /**
+     * 支付中
+     */
+    const PAY_STATUS_PAYING  = 'paying';
+
+    /**
+     * 支付成功
+     */
+    const PAY_STATUS_SUCCESS = 'success';
+
+    /**
+     * 支付过期
+     */
+    const PAY_STATUS_EXPIRED = 'expired';
+
+    /**
+     * 支付关闭
+     */
+    const PAY_STATUS_CLOSED  = 'closed';
+
+    /**
      *  网页支付
      *
      * @param string $out_trade_no 订单号
@@ -16,7 +50,7 @@ interface Ipay
      * @param array $otherconfig 其他配置   
      * @return mixed
      */
-    public function Webpay(
+    public function webPay(
         string $out_trade_no,
         float|int $total_amount,
         string $subject,
@@ -38,7 +72,7 @@ interface Ipay
      * @param array $otherconfig
      * @return mixed
      */
-    public function H5pay(
+    public function h5Pay(
         string $out_trade_no,
         float|int $total_amount,
         string $subject,
@@ -83,4 +117,11 @@ interface Ipay
 
     // 退款查询
     public function refundQuery();
+
+    /**
+     * 通知回调
+     *
+     * @return mixed
+     */
+    public function callBack();
 }

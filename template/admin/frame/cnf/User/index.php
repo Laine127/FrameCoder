@@ -98,7 +98,7 @@
                                 <td><?php echo $user->sex; ?></td>
                                 <td><?php echo $user->organcompanyname; ?></td>
                                 <td><?php echo $user->organpostname; ?></td>
-                                <td><?php echo $user->integral; ?></td>
+                                <td><a class="primary" href="javascript:;" uid="<?php echo $user->id ?>"><?php echo $user->integral; ?></a></td>
                                 <td> <input autocomplete="off" value="<?php echo $user->id ?>" type="checkbox" lay-filter="EnableDisable" title="正常|禁用" <?php echo $user->status == 1 ? 'checked' : '' ?> lay-skin="switch"></td>
                                 <td>
                                     <div class="rc-opbar" style="margin-left:15px">

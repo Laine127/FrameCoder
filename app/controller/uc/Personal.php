@@ -6,6 +6,7 @@ use app\bll\ComponentExtend as BllComponentExtend;
 use app\bll\Datadict as BllDatadict;
 use app\bll\User as BllUser;
 use app\bll\UserField as BllUserField;
+use app\bll\UserIntegralTopup as BllUserIntegralTopup;
 use app\bll\UserTable as BllUserTable;
 use core\controller\UcBase;
 use Exception;
@@ -140,23 +141,37 @@ class Personal extends UcBase
      *
      * @return mixed
      */
-    public function  pointsTopup()
+    public function  integralTopup()
     {
-        //获取所有支付通道
-        $bllComponentExtend = new BllComponentExtend();
-        $extends   = $bllComponentExtend->select(2);
 
-        $alipay = new \Component\extend\alipay\Index();
-        $qrCode = $alipay->scan(
-            time(),
-            60,
-            '测试充值',
-            'https://fc.rovecoder.com/uc/personal/pointsTopup',
-            'https://fc.rovecoder.com/uc/personal/pointsTopup',
-        );
 
-        View::assign('extends', $extends);
-        View::assign('qrCode', $qrCode);
-        return $this->view();
+        if (is_post()) {
+            $bllUserIntegralTopup = new BllUserIntegralTopup();
+            $orderno = $bllUserIntegralTopup->createOrder(
+                request()->userinfo['id'],
+                1,
+                10000,
+                'alipay',
+                'webPay'
+            );
+
+            $siteinfo = now_site();
+            //发起支付
+            $alipay = new \Component\extend\alipay\Index();
+            $form = $alipay->webPay(
+                $orderno,
+                0.01,
+                '积分充值',
+                $siteinfo['protocol'] . '//' . $siteinfo['domain'] . '/uc/personal/index',
+                'https://fc.rovecoder.com/uc/personal/pointsTopup',
+            );
+            return $this->success(['form' => $form]);
+        } else {
+            //获取所有支付通道
+            $bllComponentExtend = new BllComponentExtend();
+            $extends            = $bllComponentExtend->select(2);
+            View::assign('extends', $extends);
+            return $this->view();
+        }
     }
 }

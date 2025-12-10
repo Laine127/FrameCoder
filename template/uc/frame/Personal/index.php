@@ -58,7 +58,7 @@
                             <label class="layui-form-label">积分：</label>
                             <div class="layui-input-block formdesc">
                                 <?php echo request()->userinfo['integral']; ?>
-                                <a href="/uc/Personal/pointsTopup"  class="primary">充值</a>
+                                <a href="/uc/Personal/integralTopup"  class="primary">充值</a>
                             </div>
 
                         </div>
