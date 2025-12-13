@@ -2,10 +2,11 @@
 
 namespace app\controller\uc;
 
-use app\bll\ComponentExtend as BllComponentExtend;
+use app\bll\ComponentExtendMethod as BllComponentExtendMethod;
 use app\bll\Datadict as BllDatadict;
 use app\bll\User as BllUser;
 use app\bll\UserField as BllUserField;
+use app\bll\UserIntegralOrder as BllUserIntegralOrder;
 use app\bll\UserIntegralTopup as BllUserIntegralTopup;
 use app\bll\UserTable as BllUserTable;
 use core\controller\UcBase;
@@ -16,6 +17,11 @@ class Personal extends UcBase
 {
     public function index()
     {
+        if (request()->get('act', '') == 'pointsTopup') {
+            //充值计算积分
+
+        }
+
         //获取所有的信息表
         $bllUserTable = new BllUserTable();
         $infotables   = $bllUserTable->selectInfoTable();
@@ -143,11 +149,9 @@ class Personal extends UcBase
      */
     public function  integralTopup()
     {
-
-
         if (is_post()) {
-            $bllUserIntegralTopup = new BllUserIntegralTopup();
-            $orderno = $bllUserIntegralTopup->createOrder(
+            $bllUserIntegralOrder = new BllUserIntegralOrder();
+            $orderno = $bllUserIntegralOrder->createOrder(
                 request()->userinfo['id'],
                 1,
                 10000,
@@ -162,14 +166,21 @@ class Personal extends UcBase
                 $orderno,
                 0.01,
                 '积分充值',
-                $siteinfo['protocol'] . '//' . $siteinfo['domain'] . '/uc/personal/index',
+                $siteinfo['protocol'] . '//' . $siteinfo['domain'] . '/uc/personal/index?act=pointsTopup',
                 'https://fc.rovecoder.com/uc/personal/pointsTopup',
             );
             return $this->success(['form' => $form]);
         } else {
+            //获取积分策略
+            $bllUserIntegralTopup = new BllUserIntegralTopup();
+            $integralTopup        = $bllUserIntegralTopup->find();
+
             //获取所有支付通道
-            $bllComponentExtend = new BllComponentExtend();
-            $extends            = $bllComponentExtend->select(2);
+            $bllComponentExtendMethod = new BllComponentExtendMethod();
+            $extends                  = $bllComponentExtendMethod->selWithGroupidAndMethod(2, 'webPay');
+
+            dump($extends);
+            View::assign('integralTopup', $integralTopup);
             View::assign('extends', $extends);
             return $this->view();
         }

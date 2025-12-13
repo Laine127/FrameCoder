@@ -42,6 +42,16 @@
                 </div>
 
 
+
+                <div class="layui-form-item">
+                    <label class="layui-form-label">会员权益</label>
+                    <div class="layui-input-block">
+                     
+                    </div>
+                </div>
+
+
+
                 <div class="layui-form-item rc-margin-bottom0">
                     <div class="layui-input-block">
                         <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" lay-submit lay-filter="submit">提交</button>

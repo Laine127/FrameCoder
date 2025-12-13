@@ -38,4 +38,60 @@ class ComponentExtendMethod
             })
             ->toArray();
     }
+
+
+    /**
+     * 根据一组组件ID和扩展方法查询
+     *
+     * @param array $extendids
+     * @return array
+     */
+    public function selWithMethod(array $extendids, string $method): array
+    {
+        return Db::table('frame_component_extend_method')
+            ->whereIn('extendid', $extendids)
+            ->where('path', 'like', '%/' . $method)
+            ->get()
+            ->map(function ($value) {
+                return (array)$value;
+            })->toArray();
+    }
+
+
+    /**
+     * 获取某扩展分组下的某方法的扩展信息
+     *
+     * @param integer $groupid
+     * @param string $method
+     * @return array
+     */
+    public function selWithGroupidAndMethod(int $groupid, string $method): array
+    {
+
+        //获取分组下的扩展
+        $bllComponentExtend = new ComponentExtend();
+        $extends            = $bllComponentExtend->select($groupid);
+
+        if (!$extends) {
+            return [];
+        }
+
+        //所有扩展ID
+        $extendids  = array_column($extends, 'id');
+        //扩展ID=>扩展信息
+        $extends = array_column($extends, null, 'id');
+
+        //查询具体扩展方法信息
+        $methods = $this->selWithMethod($extendids, $method);
+        if (!$methods) {
+            return [];
+        }
+
+        $methods = array_column($methods, null, 'extendid');
+        //合并扩展信息和方法信息
+        foreach ($extends as $extendid => $extend) {
+            $extends[$extendid]['methods'] = $methods[$extendid] ?? [];
+        }
+        return array_values($extends);
+    }
 }

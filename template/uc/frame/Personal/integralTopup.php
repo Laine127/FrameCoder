@@ -40,7 +40,7 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">充值金额</label>
                     <div class="layui-input-block">
-                        <input type="text" name="points" required lay-verify="required" placeholder="请输入充值金额" autocomplete="off" class="layui-input">
+                        <input type="text" name="fee" id="fee" onkeyup="this.value=this.value.replace(/[^\d]/g,'') " onafterpaste="this.value=this.value.replace(/[^\d]/g,'') " required lay-verify="required" placeholder="请输入充值金额" autocomplete="off" class="layui-input">
                     </div>
                 </div>
 
@@ -59,9 +59,9 @@
                     <div class="layui-input-block formdesc">
                         <div class="rc-flex rc-flex-item-center">
                             <?php
-                            foreach ($extends as $extend) {
+                            foreach ($extends as $key => $extend) {
                             ?>
-                                <div class="rc-flex rc-flex-item-center paytype">
+                                <div class="<?php echo $key == 0 ? 'current' : '' ?> rc-flex rc-flex-item-center paytype" paytype="<?php echo $extend['ident']; ?>" paychannel="webPay">
                                     <img src="<?php echo $extend['logo']; ?>" alt="" style="width: 16px;" />
                                     <span style="margin-left: 5px;"><?php echo $extend['title']; ?></span>
 
@@ -107,9 +107,12 @@
 <script src="https://cdn.staticfile.org/jquery.qrcode/1.0/jquery.qrcode.min.js"></script>
 <script>
     layui.use(function() {
-
-
         var form = layui.form;
+
+        //监听充值金额
+        // $('#fee').b
+
+
         form.on('submit(submit)', function(data) {
             var postdata = data.field;
             $.ajax({

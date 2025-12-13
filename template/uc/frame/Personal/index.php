@@ -58,12 +58,27 @@
                             <label class="layui-form-label">积分：</label>
                             <div class="layui-input-block formdesc">
                                 <?php echo request()->userinfo['integral']; ?>
-                                <a href="/uc/Personal/integralTopup"  class="primary">充值</a>
+                                <a href="/uc/Personal/integralTopup" class="primary">充值</a>
                             </div>
 
                         </div>
 
 
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">会员等级：</label>
+                            <div class="layui-input-block formdesc">
+                                <?php echo request()->userinfo['email']; ?>
+                            </div>
+
+                        </div>
+
+                        <div class="layui-form-item">
+                            <label class="layui-form-label">下一等级：</label>
+                            <div class="layui-input-block formdesc">
+                                钻石会员    <a href="/uc/Personal/integralTopup" class="primary">还需500积分，立即充值</a>
+                            </div>
+
+                        </div>
 
 
                     </form>

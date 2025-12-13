@@ -45,7 +45,7 @@
                         ?>
                             <tr>
                                 <td><?php echo $grade['title']; ?></td>
-                                <td> <img src=" <?php echo $grade['icon']; ?>" /></td>
+                                <td> <img src=" <?php echo $grade['icon']; ?>"  style="max-width: 30px;"/></td>
                                 <td><?php echo $grade['points']; ?></td>
                                 <td>
                                     <div class=" rc-opbar">

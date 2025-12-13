@@ -215,7 +215,7 @@
                             <div>
                                 <a class="item firstmenu  <?php echo $nowurl == strtolower($sibling->url) ? 'current' : ''; ?>"
                                     href="<?php echo $sibling->url == '' ? 'javascript:;' : $sibling->url; ?>">
-                                    <i class="iconfont  <?php echo $sibling->icon ?>"></i> <?php echo $sibling->title ?>
+                                    <i class="iconfont  <?php echo $sibling->icon ?>"></i><?php echo $sibling->title ?>
                                     <?php
                                     if ($sibling->hasChildren()) {
                                     ?>
