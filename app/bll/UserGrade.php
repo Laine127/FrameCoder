@@ -54,7 +54,9 @@ class UserGrade
             throw new Exception($ValidateUserGrade->getSimpleError());
         }
 
-
+        if (isset($data['price'])) {
+            $data['price'] = json_encode($data['price'], JSON_UNESCAPED_UNICODE);
+        }
         return  Db::table('frame_user_grade')
             ->insertGetId($data);
     }
@@ -72,6 +74,9 @@ class UserGrade
         $ValidateUserGrade = new ValidateUserGrade();
         if (!$ValidateUserGrade->check($data)) {
             throw new Exception($ValidateUserGrade->getSimpleError());
+        }
+        if (isset($data['price'])) {
+            $data['price'] = json_encode($data['price'], JSON_UNESCAPED_UNICODE);
         }
 
         return  Db::table('frame_user_grade')

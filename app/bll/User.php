@@ -652,6 +652,33 @@ class  User
         return $newpwd;
     }
 
+
+    /**
+     * 获取用户等级 信息
+     *
+     * @param integer $uid
+     * @return array
+     */
+    #[Template]
+    public function getUserGrade(int $uid): array
+    {
+        //获取会员计费类型
+        $bllUserGradeBilling = new UserGradeBilling();
+        $gradeBilling        = $bllUserGradeBilling->find();
+        if (!$gradeBilling) {
+            throw new Exception('请先设置会员计费类型');
+        }
+        switch ($gradeBilling['type']) {
+            case 1: //按积分计费
+                break;
+            case 2: //包年包月计费
+
+                break;
+        }
+        return [];
+    }
+
+
     /**
      * 分页查询
      *
