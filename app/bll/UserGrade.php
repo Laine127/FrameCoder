@@ -49,14 +49,13 @@ class UserGrade
      */
     public function add(array $data): int
     {
-        $ValidateUserGrade = new ValidateUserGrade();
-        if (!$ValidateUserGrade->check($data)) {
-            throw new Exception($ValidateUserGrade->getSimpleError());
+
+        try {
+            $this->_checkSaveData($data);
+        } catch (Exception $ex) {
+            throw $ex;
         }
 
-        if (isset($data['price'])) {
-            $data['price'] = json_encode($data['price'], JSON_UNESCAPED_UNICODE);
-        }
         return  Db::table('frame_user_grade')
             ->insertGetId($data);
     }
@@ -71,17 +70,45 @@ class UserGrade
      */
     public function edit(int $id, array $data): int
     {
-        $ValidateUserGrade = new ValidateUserGrade();
-        if (!$ValidateUserGrade->check($data)) {
-            throw new Exception($ValidateUserGrade->getSimpleError());
-        }
-        if (isset($data['price'])) {
-            $data['price'] = json_encode($data['price'], JSON_UNESCAPED_UNICODE);
+        try {
+            $this->_checkSaveData($data);
+        } catch (Exception $ex) {
+            throw $ex;
         }
 
         return  Db::table('frame_user_grade')
             ->where('id', '=', $id)
             ->update($data);
+    }
+
+    /**
+     * 检查保存数据
+     *
+     * @param [type] $data
+     * @return void
+     */
+    private function _checkSaveData($data)
+    {
+        $bllUserGradeBilling = new UserGradeBilling();
+        $gradeBilling        = $bllUserGradeBilling->find();
+        if (!$gradeBilling) {
+            throw new Exception('请先设置会员收费模式');
+        }
+
+        $ValidateUserGrade = new ValidateUserGrade();
+ 
+        switch (intval($gradeBilling['type'])) {
+            case 1:
+                if (!$ValidateUserGrade->scene('points')->check($data)) {
+                    throw new Exception($ValidateUserGrade->getSimpleError());
+                }
+                break;
+            case 2:
+                if (!$ValidateUserGrade->scene('annual')->check($data)) {
+                    throw new Exception($ValidateUserGrade->getSimpleError());
+                }
+                break;
+        }
     }
 
     /**

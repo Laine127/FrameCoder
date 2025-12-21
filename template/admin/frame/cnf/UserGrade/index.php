@@ -68,6 +68,9 @@
                             <col>
                             <col>
                             <col>
+                            <col>
+                            <col>
+                            <col>
                         <?php
                         } ?>
                         <col style="width: 280px;">
@@ -80,10 +83,13 @@
                                 <th>所需积分</th>
                             <?php } else {
                             ?>
-                                <th>包周</th>
+                                <th>7天体验</th>
                                 <th>包月</th>
                                 <th>包季</th>
                                 <th>包年</th>
+                                <th>连续包月</th>
+                                <th>连续包季</th>
+                                <th>连续包年</th>
                             <?php
                             }
                             ?>
@@ -104,90 +110,14 @@
                                     <td><?php echo $grade['points']; ?></td>
                                 <?php
                                 } else {
-                                    $prices = [];
-                                    if ($grade['price']) {
-                                        $prices = json_decode($grade['price'], true);
-                                    }
                                 ?>
-
-                                    <td>
-                                        <?php
-                                        if (
-                                            isset($prices['week']) && isset($prices['week']['enable'])
-                                            && $prices['week']['enable'] == 1
-                                        ) {
-                                        ?>
-                                            原价: <a class="primary"><?php echo $prices['week']['original']; ?> 元</a>     <br />
-                                            折扣价: <?php echo $prices['week']['discount']; ?>
-                                            <br />
-                                            新人价: <?php echo $prices['week']['newcomer']; ?>     <br />
-                                            连续续费价: <?php echo $prices['week']['renew']; ?>
-                                        <?php
-                                        } else {
-                                        ?>
-                                            未设置
-                                        <?php
-                                        }
-                                        ?>
-
-                                    </td>
-                                    <td>
-                                        <?php
-                                        if (
-                                            isset($prices['week']) && isset($prices['week']['enable'])
-                                            && $prices['week']['enable'] == 1
-                                        ) {
-                                        ?>
-                                            原价: <a class="primary"><?php echo $prices['week']['original']; ?> 元</a>
-                                            折扣价: <?php echo $prices['week']['discount']; ?>
-                                            新人价: <?php echo $prices['week']['newcomer']; ?>
-                                            连续续费价: <?php echo $prices['week']['renew']; ?>
-                                        <?php
-                                        } else {
-                                        ?>
-                                            未设置
-                                        <?php
-                                        }
-                                        ?>
-                                    </td>
-                                    <td>
-                                        <?php
-                                        if (
-                                            isset($prices['week']) && isset($prices['week']['enable'])
-                                            && $prices['week']['enable'] == 1
-                                        ) {
-                                        ?>
-                                            原价: <a class="primary"><?php echo $prices['week']['original']; ?> 元</a>
-                                            折扣价: <?php echo $prices['week']['discount']; ?>
-                                            新人价: <?php echo $prices['week']['newcomer']; ?>
-                                            连续续费价: <?php echo $prices['week']['renew']; ?>
-                                        <?php
-                                        } else {
-                                        ?>
-                                            未设置
-                                        <?php
-                                        }
-                                        ?>
-                                    </td>
-                                    <td>
-                                        <?php
-                                        if (
-                                            isset($prices['week']) && isset($prices['week']['enable'])
-                                            && $prices['week']['enable'] == 1
-                                        ) {
-                                        ?>
-                                            原价: <a class="primary"><?php echo $prices['week']['original']; ?> 元</a>
-                                            折扣价: <?php echo $prices['week']['discount']; ?>
-                                            新人价: <?php echo $prices['week']['newcomer']; ?>
-                                            连续续费价: <?php echo $prices['week']['renew']; ?>
-                                        <?php
-                                        } else {
-                                        ?>
-                                            未设置
-                                        <?php
-                                        }
-                                        ?>
-                                    </td>
+                                    <td><?php echo $grade['week'] > 0 ? $grade['week'] . '元' : ''; ?></td>
+                                    <td><?php echo $grade['month'] > 0 ? $grade['month'] . '元' : ''; ?></td>
+                                    <td><?php echo $grade['season'] > 0 ? $grade['season'] . '元' : ''; ?></td>
+                                    <td><?php echo $grade['year'] > 0 ? $grade['year'] . '元' : ''; ?></td>
+                                    <td><?php echo $grade['renewmonth'] > 0 ? $grade['renewmonth'] . '元' : ''; ?></td>
+                                    <td><?php echo $grade['renewseason'] > 0 ? $grade['renewseason'] . '元' : ''; ?></td>
+                                    <td><?php echo $grade['renewyear'] > 0 ? $grade['renewyear'] . '元' : ''; ?></td>
                                 <?php
                                 } ?>
 

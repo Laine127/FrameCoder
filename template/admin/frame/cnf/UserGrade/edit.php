@@ -46,216 +46,70 @@
                     </div>
                 <?php
                 } else {
+                    $feetips = '<i class="layui-icon layui-icon-question rc-tips rc-pointer" message="单位：元；如果为0，表示不提供购买"></i>';
                 ?>
                     <div class="layui-form-item">
-                        <label class="layui-form-label">包年包月</label>
+                        <label class="layui-form-label">
+                            7天体验价
+                            <?php echo $feetips; ?>
+                        </label>
+                        <div class=" layui-input-block">
+                            <input type="text" placeholder="" name="week" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                        </div>
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">
+                            包月价
+                            <?php echo $feetips; ?>
+                        </label>
                         <div class="layui-input-block">
-                            <table class="layui-table" id="sort">
-                                <colgroup>
-                                    <col width="100">
-                                    <col>
-                                    <col>
-                                    <col>
-                                    <col>
-                                    <col width="100">
-                                </colgroup>
-                                <thead>
-                                    <tr>
-                                        <th>时长</th>
-                                        <th>原价</th>
-                                        <th>折扣价</th>
-                                        <th>新人价</th>
-                                        <th>连续续费价</th>
-                                        <th>是否启用</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <tr>
-                                        <td>
-                                            包周
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[week][original]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
+                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="month" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                        </div>
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">
+                            包季价
+                            <?php echo $feetips; ?>
+                        </label>
+                        <div class="layui-input-block">
+                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="season" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                        </div>
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">
+                            包年价
+                            <?php echo $feetips; ?>
+                        </label>
+                        <div class="layui-input-block">
+                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="year" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                        </div>
+                    </div>
 
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[week][discount]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[week][newcomer]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[week][renew]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <input type="checkbox" name="price[week][enable]" title="启用|禁用" lay-skin="switch" checked autocomplete="off" value="1">
-                                        </td>
-                                    </tr>
-
-                                    <tr>
-                                        <td>
-                                            包月
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[month][original]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[month][discount]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[month][newcomer]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[month][renew]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-
-                                        <td>
-                                            <input type="checkbox" name="price[month][enable]" title="启用|禁用" lay-skin="switch" checked autocomplete="off" value="1">
-                                        </td>
-                                    </tr>
-
-
-
-                                    <tr>
-                                        <td>
-                                            包季
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[quarter][original]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[quarter][discount]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[quarter][newcomer]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[quarter][renew]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <input type="checkbox" name="price[quarter][enable]" title="启用|禁用" lay-skin="switch" checked autocomplete="off" value="1">
-                                        </td>
-                                    </tr>
-
-
-
-                                    <tr>
-                                        <td>
-                                            包年
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[year][original]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[year][discount]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[year][newcomer]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <div class="layui-input-group">
-                                                <input type="text" placeholder="" class="layui-input" name="price[year][renew]">
-                                                <div class="layui-input-split layui-input-suffix">
-                                                    元
-                                                </div>
-
-                                            </div>
-                                        </td>
-                                        <td>
-                                            <input type="checkbox" name="price[year][enable]" title="启用|禁用" lay-skin="switch" checked autocomplete="off" value="1">
-                                        </td>
-                                    </tr>
-                                </tbody>
-                            </table>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">
+                            连续包月价
+                            <?php echo $feetips; ?>
+                        </label>
+                        <div class="layui-input-block">
+                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="renewmonth" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                        </div>
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">
+                            连续包季价
+                            <?php echo $feetips; ?>
+                        </label>
+                        <div class="layui-input-block">
+                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="renewseason" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                        </div>
+                    </div>
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">
+                            连续包年价
+                            <?php echo $feetips; ?>
+                        </label>
+                        <div class="layui-input-block">
+                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="renewyear" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
                         </div>
                     </div>
                 <?php
