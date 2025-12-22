@@ -123,7 +123,7 @@
 
                                 <td>
                                     <div class=" rc-opbar">
-                                        <a class="info" href="/admin/cnf/UserGrade/edit?id=<?php echo $grade['id'] ?>"><i class="iconfont">&#xe606;</i> 会员权益</a>
+                                        <a class="info" href="/admin/cnf/UserGradeRights/index?id=<?php echo $grade['id'] ?>"><i class="iconfont icon-jifen "></i> 会员权益</a>
                                         <a class="info" href="/admin/cnf/UserGrade/edit?id=<?php echo $grade['id'] ?>"><i class="iconfont">&#xe606;</i> 编辑</a>
                                         <a class="error delete" gradeid="<?php echo $grade['id'] ?>"><i class="iconfont">&#xe786;</i> 删除 </a>
                                     </div>
