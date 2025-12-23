@@ -15,6 +15,16 @@
             </div>
             <div class="rc-pannel-body  rc-pagepadding">
 
+                <div class="layui-form-item">
+                    <label class="layui-form-label">
+                        等级序号
+                        <i class="layui-icon layui-icon-question rc-tips rc-pointer" message="序号越大表示等级越高"></i>
+                    </label>
+                    <div class="layui-input-block">
+                        <input type="text" name="title" autocomplete="off" value="" lay-verify="required" class="layui-input" title="等级名称" />
+
+                    </div>
+                </div>
 
                 <div class="layui-form-item">
                     <label class="layui-form-label">等级名称</label>

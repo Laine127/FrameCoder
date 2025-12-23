@@ -9,7 +9,7 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">权益名称</label>
                     <div class="layui-input-block">
-                        <input type="text" name="title" autocomplete="off" value="" lay-verify="required" class="layui-input" title="等级名称" />
+                        <input type="text" name="title" value="<?php echo $rightsinfo['title']; ?>" autocomplete="off" value="" lay-verify="required" class="layui-input" title="等级名称" />
 
                     </div>
                 </div>
@@ -18,7 +18,7 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">权益图标</label>
                     <div class="layui-input-block">
-                        <?php echo element('singleimage', name: 'icon') ?>
+                        <?php echo element('singleimage', name: 'icon', value: $rightsinfo['icon']); ?>
 
                     </div>
                 </div>
@@ -27,7 +27,7 @@
                 <div class="layui-form-item">
                     <label class="layui-form-label">权益描述</label>
                     <div class="layui-input-block">
-                        <textarea class="layui-textarea" name="desc"></textarea>
+                        <textarea class="layui-textarea" name="desc"><?php echo $rightsinfo['desc']; ?></textarea>
 
                     </div>
                 </div>
@@ -53,12 +53,12 @@
             var postdata = data.field;
             delete postdata.icon_file;
             $.ajax({
-                url: '/admin/cnf/UserGradeRights/add?id=<?php echo request()->get('id'); ?>', //请求路径
+                url: '/admin/cnf/UserGradeRights/edit?id=<?php echo request()->get('id'); ?>', //请求路径
                 type: "POST", //请求方式
                 data: postdata, // 默认写法
                 success: function(data) {
                     if (data.code == 0) {
-                        toastr_success("添加成功", function() {
+                        toastr_success("编辑成功", function() {
                             window.parent.location.reload();
                         });
                     } else {

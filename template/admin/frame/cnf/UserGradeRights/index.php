@@ -47,7 +47,15 @@
                         <?php foreach ($rights as $item) : ?>
                             <tr>
                                 <td>
-                                    <img style="max-width: 50px; max-height: 50px;" src="<?php echo $item['icon'] == '' ? '/static/admin/images/usergraderights.png' : $item['icon'] ?>" alt="" style="width: 50px; height: 50px;">
+                                    <?php
+                                    if ($item['icon'] != '') {
+                                    ?>
+                                        <img style="max-width: 50px; max-height: 50px;" src="<?php echo  $item['icon'] ?>" alt="" style="width: 50px; height: 50px;">
+
+                                    <?php
+                                    }
+                                    ?>
+
                                 </td>
                                 <td><?php echo $item['title'] ?></td>
                                 <td><?php echo $item['desc'] ?></td>
@@ -63,10 +71,7 @@
                     </tbody>
                 </table>
 
-
             </div>
-
-
 
         </div>
 
@@ -107,8 +112,26 @@
             });
         });
 
-        
 
+        $('.delete').click(function() {
+            var rightsid = $(this).attr('rightsid');
+            layer.confirm('确定删除权益吗？', function(index) {
+                layer.closeAll();
+                layer.load(2);
+                $.post('/admin/cnf/UserGradeRights/delete', {
+                    id: rightsid
+                }, function(data) {
+                    layer.closeAll();
+                    if (data.code == 0) {
+                        toastr_success("删除成功", function() {
+                            window.location.reload();
+                        });
+                    } else {
+                        toastr_error(data.msg);
+                    }
+                });
+            });
+        });
 
 
     });

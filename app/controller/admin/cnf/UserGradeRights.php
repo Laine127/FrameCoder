@@ -20,7 +20,7 @@ class UserGradeRights extends AdminBase
         $grade              = $bllUserGrade->find(request()->get('id'));
         $bllUserGradeRights = new BllUserGradeRights();
         $rights             = $bllUserGradeRights->select();
-        
+
         View::assign('grade', $grade);
         View::assign('rights', $rights);
         return $this->view();
@@ -56,10 +56,38 @@ class UserGradeRights extends AdminBase
      */
     public function edit()
     {
+        $bllUserGradeRights = new BllUserGradeRights();
+        $id                 = request()->get('id');
+        $rightsinfo         = $bllUserGradeRights->find($id);
+
         if (is_post()) {
-            $data = request()->post();
+            try {
+                $data            = request()->post();
+                $data['gradeid'] = $rightsinfo['gradeid'];
+                $bllUserGradeRights->edit($id, $data);
+            } catch (Exception $ex) {
+                return $this->error($ex->getMessage());
+            }
+            return $this->success();
         } else {
-            return $this->view(frame:false);
+            View::assign('rightsinfo', $rightsinfo);
+            return $this->view(frame: false);
         }
+    }
+
+    /**
+     * 删除
+     *
+     * @return mixed
+     */
+    public function delete()
+    {
+        try {
+            $bllUserGradeRights = new BllUserGradeRights();
+            $bllUserGradeRights->delete(request()->post('id'));
+        } catch (Exception $ex) {
+            return $this->error($ex->getMessage());
+        }
+        return $this->success();
     }
 }
