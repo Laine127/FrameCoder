@@ -4,8 +4,11 @@ namespace component\extend\alipay;
 
 use component\extend\Ipay;
 use Exception;
+use Illuminate\Database\Console\DumpCommand;
 use Noodlehaus\Config;
 use Yansongda\Pay\Pay;
+use Yansongda\Pay\Plugin\Alipay\V2\Pay\Agreement\Sign\SignPlugin;
+use Yansongda\Pay\Plugin\Alipay\V2\ResponseHtmlPlugin;
 
 class Index implements Ipay
 {
@@ -95,6 +98,7 @@ class Index implements Ipay
                 'notify_url' => $notify_url,
             ]);
 
+
             return Pay::alipay()->web([
                 'out_trade_no' => $out_trade_no,
                 'total_amount' => $total_amount,
@@ -163,6 +167,16 @@ class Index implements Ipay
         // 支付宝退款查询实现
         // TODO: 实现具体的退款查询逻辑
     }
+
+
+    //签约扣款
+    public function signDeduction(string $access_params = '', string $personal_product_code = 'GENERAL_WITHHOLDING_P')
+    {
+        $allPlugins = Pay::alipay()->mergeCommonPlugins([SignPlugin::class, ResponseHtmlPlugin::class]);
+        $result = Pay::alipay()->pay($allPlugins, []);
+        dump($result);
+    }
+
 
     /**
      * 通知回调

@@ -142,6 +142,43 @@
                                 <?php
                                 } ?>
 
+                                <div class="vipgrade">
+                                    <div class="rc-flex rc-flex-between rc-flex-item-center ">
+                                        <div>
+                                            <span>
+                                                未开通VIP会员
+                                            </span>
+                                        </div>
+
+                                        <div>立即开通</div>
+                                    </div>
+                                </div>
+
+
+                                <div class="vipgrade">
+                                    <div class="rc-flex rc-flex-between rc-flex-item-center ">
+                                        <div>
+                                            <span>
+                                                SVIP
+                                            </span>
+                                        </div>
+
+                                        <div>立即续费</div>
+                                    </div>
+
+                                    <div class="rc-flex rc-flex-between rc-flex-item-center ">
+                                        <div>
+                                            到期时间：2028-08-08
+                                        </div>
+
+                                        <div>
+
+                                        </div>
+
+                                    </div>
+                                </div>
+
+
                             </div>
 
                             <div class="widgets" area="2">
@@ -285,6 +322,21 @@
     ?>
 
 
+    <script>
+        layui.use(function() {
+            var layer = layui.layer;
+            layer.open({
+                type: 2,
+                area: ['1000px', '710px'],
+                content: '/uc/UserGradeOrder/buy',
+                maxmin: false,
+                shadeClose: true,
+                btnAlign: 'c',
+                title:false,
+
+            });
+        });
+    </script>
 
 </body>
 

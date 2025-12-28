@@ -28,11 +28,13 @@ class UserGradeRights
     /**
      * 查询所有
      *
+     * @param int $gradeid
      * @return array
      */
-    public function select()
+    public function select(int $gradeid)
     {
         return  Db::table('frame_user_grade_rights')
+            ->where('gradeid', '=', $gradeid)
             ->get()
             ->map(function ($value) {
                 return (array)$value;
