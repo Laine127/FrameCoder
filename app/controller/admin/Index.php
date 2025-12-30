@@ -20,18 +20,6 @@ class Index  extends AdminBase
 
     public function index(Request $request)
     {
-
-        $alipay = new \component\extend\alipay\Index();
-        $a = $alipay->Webpay(
-            '202308010001',
-            100.00,
-            '测试订单',
-            'https://www.baidu.com',
-            'https://www.baidu.com',
-        );
-
-
-
         $op = request()->get('op');
         switch ($op) {
             case 'init':

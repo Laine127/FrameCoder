@@ -2,6 +2,7 @@
 
 namespace app\bll;
 
+use Exception;
 use support\Db;
 
 class ComponentExtendMethod
@@ -57,7 +58,32 @@ class ComponentExtendMethod
             })->toArray();
     }
 
+    /**
+     * 根据扩展分组ID、扩展名称和方法名称获取扩展类名
+     *
+     * @param integer $groupid
+     * @param string $extend
+     * @param string $method
+     * @return string
+     */
+    public function getClassNameWithExtendAndMethod(int $groupid, string $extend, string $method): string
+    {
+        $bllComponentExtend = new ComponentExtend();
+        $extend             = $bllComponentExtend->findWithGroupidAndExtend($groupid, $extend);
+        if (!$extend) {
+            throw new Exception('扩展不存在');
+        }
 
+        $data =  Db::table('frame_component_extend_method')
+            ->where('extendid', '=', $extend['id'])
+            ->where('path', 'like', '%/' . $method)
+            ->first();
+
+        if (!$data) {
+            throw new Exception('扩展方法不存在');
+        }
+        return  explode('/', $data['path'])[0];
+    }
     /**
      * 获取某扩展分组下的某方法的扩展信息
      *

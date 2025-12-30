@@ -1,6 +1,6 @@
 <?php
 
-namespace component\extend\alipay;
+namespace component\extend\pay\alipay;
 
 use component\extend\Ipay;
 use Exception;

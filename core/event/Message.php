@@ -46,7 +46,7 @@ class Message
                 //获取通道信息调用的扩展
                 list($extendident, $class, $method) = explode('/', $channels[$chid]['extend']);
 
-                $extendclass = '\\component\\extend\\' . $extendident . '\\' . $class;
+                $extendclass = '\\component\\extend\\sms\\' . $extendident . '\\' . $class;
                 if (!class_exists($extendclass)) {
                     continue;
                 }

@@ -2,6 +2,10 @@ layui.use(function () {
 
     var layer = layui.layer;
 
+    //加载完成后获取全员和价格
+    var gradeid = $('.vip-tabs').find('.active').attr('gradeid');
+    getRights(gradeid);
+    getPrice(gradeid);
 
 
     // 会员类型切换
@@ -136,6 +140,54 @@ layui.use(function () {
             success: function (data) {
                 if (data.code == 0) {
 
+                    var prices = '';
+
+                    prices += `
+                        <div class="plan active" cycle="week">
+                            <div class="plan-type">7天体验会员</div>
+                            <div class="plan-price">
+                                <span class="current-price">¥`+ data.data.week + `</span>
+                            </div>
+                            <div class="discount">体验</div>
+                        </div>`;
+
+                    prices += `
+                        <div class="plan " cycle="month">
+                            <div class="plan-type">包月会员</div>
+                            <div class="plan-price">
+                                <span class="current-price">¥`+ data.data.month + `</span>
+                            </div>
+                        </div>`;
+
+                    prices += `
+                        <div class="plan " cycle="season">
+                            <div class="plan-type">季度会员</div>
+                            <div class="plan-price">
+                                <span class="current-price">¥`+ data.data.season + `</span>
+                            </div>
+                        </div>`;
+
+                    prices += `
+                        <div class="plan " cycle="year">
+                            <div class="plan-type">年度会员</div>
+                            <div class="plan-price">
+                                <span class="current-price">¥`+ data.data.year + `</span>
+                            </div>
+                            <div class="discount">推荐</div>
+                        </div>`;
+
+                    prices += `
+                        <div class="plan " cycle="forever">
+                            <div class="plan-type">永久会员</div>
+                            <div class="plan-price">
+                                <span class="current-price">¥`+ data.data.year + `</span>
+                            </div>
+                            <div class="discount">推荐</div>
+                        </div>`;
+
+
+                    $('#price-plans').html(prices);
+                    generateQrcode(); //生成支付二维码
                 } else {
                     toastr_error(data.message);
                 }
@@ -149,5 +201,43 @@ layui.use(function () {
 
         });
     }
+
+
+    //生成付款二维码
+    function generateQrcode() {
+
+        //获取会员等级
+        var gradeid = $('.vip-tabs').find('.active').attr('gradeid');
+        //获取充值周期
+        var cycle = $('.price-plans').find('.active').attr('cycle');
+
+
+        var layerindex = layer.load(2);
+        $.ajax({
+            url: '/uc/UserGradeOrder/buy?optype=preOrder', //请求路径
+            type: "POST", //请求方式
+            data: {
+                gradeid: gradeid,
+                cycle: cycle,
+                paychannel: 'alipay',
+                paytype: 'scan',
+            },
+            success: function (data) {
+                if (data.code == 0) {
+                    $('#qrcode').html(data.data);
+                } else {
+                    toastr_error(data.message);
+                }
+            },
+            error: function () {
+
+            },
+            complete: function () {
+                layer.close(layerindex);
+            }
+
+        });
+    }
+
 });
 

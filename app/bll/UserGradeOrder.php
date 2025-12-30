@@ -10,6 +10,18 @@ use support\Db;
  */
 class UserGradeOrder
 {
+    /**
+     * 查找一条记录
+     * @param int $id 订单ID
+     * @return array 订单信息
+     */
+    public function find(int $id): array
+    {
+        $data =  Db::table('frame_user_grade_order')
+            ->where('id', '=', $id)
+            ->first();
+        return $data === null ? [] : get_object_vars($data);
+    }
 
     /**
      * 创建预下单订单
@@ -18,7 +30,7 @@ class UserGradeOrder
      * @param string $cycle 购买周期
      * @param string $paychannel 支付通道
      * @param string $paytype 支付类型
-     * @return int 订单ID
+     * @return array 订单信息
      */
     public function createPreOrder(
         int $uid,
@@ -26,7 +38,7 @@ class UserGradeOrder
         string $cycle,
         string $paychannel,
         string $paytype
-    ): int {
+    ): array {
 
         //获取会员计费方式
         $bllUserGradeBilling = new UserGradeBilling();
@@ -53,11 +65,12 @@ class UserGradeOrder
             'paychannel' => $paychannel,
             'paytype'    => $paytype,
             'price'      => $grade[$cycle],
-            'starttime'  => date('Y-m-d H:i:s'),
-            'endtime'    => date('Y-m-d H:i:s', strtotime('+' . $cycle)),
+            'starttime'  => time(),
+            'endtime'    => time(),
         ];
 
-        return Db::table('user_grade_order')
+        $orderid = Db::table('frame_user_grade_order')
             ->insert($data);
+        return $this->find($orderid);
     }
 }

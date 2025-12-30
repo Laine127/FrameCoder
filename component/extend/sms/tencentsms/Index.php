@@ -1,6 +1,6 @@
 <?php
 
-namespace component\extend\tencentsms;
+namespace component\extend\sms\tencentsms;
 
 use component\extend\Isms;
 use Exception;

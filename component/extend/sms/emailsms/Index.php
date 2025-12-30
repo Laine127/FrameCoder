@@ -1,6 +1,6 @@
 <?php
 
-namespace component\extend\emailsms;
+namespace component\extend\sms\emailsms;
 
 use component\extend\Isms;
 use Exception;

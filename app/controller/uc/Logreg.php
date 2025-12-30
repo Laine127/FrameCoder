@@ -17,7 +17,6 @@ use core\middleware\uc\RegClosedIntercept;
 use hulang\tool\StrHelper;
 use support\annotation\Middleware;
 
-
 class Logreg
 {
     use TraitResponse;
@@ -25,6 +24,12 @@ class Logreg
 
     public function index()
     {
+        $giteeOauth = new \component\extend\oauth\gitee\Index();
+        $url = $giteeOauth->getAuthUrl();
+        dump($url);
+        //$giteeOauth->getUserInfo();
+
+
         //登录配置
         $bllUserLogregConfig = new BllUserLogregConfig();
         $config              = $bllUserLogregConfig->find();
@@ -166,6 +171,27 @@ class Logreg
             return view('/template/uc/frame/Logreg/register');
         }
     }
+
+    /**
+     * 第三方登录
+     */
+    public function oauth()
+    {
+        //获取所有登录扩展
+        $oauth_extend = request()->input('oauth_extend');
+
+        //获取授权地址具体的类
+        // new Extend
+
+        //实例化类 调用方法 getAuthUrl 并返回
+
+    }
+
+    /**
+     * 绑定第三方登录
+     */
+    public function bindOauth() {}
+
 
     /**
      * 图形验证码

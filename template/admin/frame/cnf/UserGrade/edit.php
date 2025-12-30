@@ -54,7 +54,7 @@
                             <?php echo $feetips; ?>
                         </label>
                         <div class=" layui-input-block">
-                            <input type="text" placeholder="" name="week" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                            <input type="text" placeholder="" name="week" autocomplete="off" value="<?php echo $gradeinfo['week']; ?>" lay-verify="required" class="layui-input" title="" />
                         </div>
                     </div>
                     <div class="layui-form-item">
@@ -63,7 +63,7 @@
                             <?php echo $feetips; ?>
                         </label>
                         <div class="layui-input-block">
-                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="month" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="month" autocomplete="off" value="<?php echo $gradeinfo['month']; ?>" lay-verify="required" class="layui-input" title="" />
                         </div>
                     </div>
                     <div class="layui-form-item">
@@ -72,7 +72,7 @@
                             <?php echo $feetips; ?>
                         </label>
                         <div class="layui-input-block">
-                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="season" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="season" autocomplete="off" value="<?php echo $gradeinfo['season']; ?>" lay-verify="required" class="layui-input" title="" />
                         </div>
                     </div>
                     <div class="layui-form-item">
@@ -81,7 +81,7 @@
                             <?php echo $feetips; ?>
                         </label>
                         <div class="layui-input-block">
-                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="year" autocomplete="off" value="0" lay-verify="required" class="layui-input" title="所需积分" />
+                            <input type="text" placeholder="单位：元；如果为0，表示不提供购买" name="year" autocomplete="off" value="<?php echo $gradeinfo['year']; ?>" lay-verify="required" class="layui-input" title="所需积分" />
                         </div>
                     </div>
 

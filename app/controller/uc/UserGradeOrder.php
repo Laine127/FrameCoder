@@ -7,6 +7,7 @@ use app\bll\UserGrade as BllUserGrade;
 use app\bll\UserGradeBilling as BllUserGradeBilling;
 use app\bll\UserGradeOrder as BllUserGradeOrder;
 use app\bll\UserGradeRights as BllUserGradeRights;
+use component\extend\alipay\Index;
 use core\controller\UcBase;
 use Exception;
 use support\View;
@@ -54,17 +55,48 @@ class UserGradeOrder extends UcBase
                 break;
             case 'preOrder': //预下单
                 //获取会员等级
+                $gradeid            = request()->post('gradeid', 0);
                 //获取购买周期
+                $cycle              = request()->post('cycle', '');
                 //获取支付通道
+                $paychannel         = request()->post('paychannel', '');
                 //获取支付方式
+                $paytype            = request()->post('paytype', '');
+
                 $bllUserGradeOrder = new BllUserGradeOrder();
-                $orderid            = $bllUserGradeOrder->createPreOrder(
-                    uid: '',
-                    gradeid: '',
-                    cycle: '',
-                    paychannel: '',
-                    paytype: '',
+                $orderinfo         = $bllUserGradeOrder->createPreOrder(
+                    uid: request()->userinfo['id'],
+                    gradeid: $gradeid,
+                    cycle: $cycle,
+                    paychannel: $paychannel,
+                    paytype: $paytype,
                 );
+
+                //扫码支付返回二维码
+                $alipay = new Index();
+                if ($paytype == 'scan') {
+                    $qrcode = $alipay->scan(
+                        out_trade_no: $orderinfo['id'],
+                        total_amount: $orderinfo['price'],
+                        subject: '购买会员',
+                        return_url: '',
+                        notify_url: '',
+                        orderParam: [],
+                        otherconfig: []
+                    );
+                    return $this->success($qrcode);
+                } else {
+                    $webpayform = $alipay->webPay(
+                        out_trade_no: $orderinfo['id'],
+                        total_amount: $orderinfo['price'],
+                        subject: '购买会员',
+                        return_url: '',
+                        notify_url: '',
+                        orderParam: [],
+                        otherconfig: []
+                    );
+                    return $this->success(['form' => $webpayform]);
+                }
 
                 break;
         }

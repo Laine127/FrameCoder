@@ -76,10 +76,10 @@
 
         <!-- 右侧价格方案 -->
         <div class="pricing">
-            <div class="new-user-tag">新用户专享</div>
+            <div class="new-user-tag">选择会员类型</div>
 
             <!-- 价格套餐 -->
-            <div class="price-plans">
+            <div class="price-plans" id="price-plans">
                 <div class="plan active">
                     <div class="plan-type">连续包月</div>
                     <div class="plan-price">

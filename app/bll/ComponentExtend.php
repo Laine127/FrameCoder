@@ -17,10 +17,32 @@ use Webman\Event\Event;
 class ComponentExtend
 {
 
+    /**
+     * 根据ID获取扩展信息
+     *
+     * @param int $id
+     * @return array
+     */
     public function find(int $id): array
     {
         $data =  Db::table('frame_component_extend')
             ->where('id', '=', $id)
+            ->first();
+        return $data === null ? [] : get_object_vars($data);
+    }
+
+    /**
+     * 根据扩展分组ID和扩展名称获取扩展信息
+     *
+     * @param int $groupid
+     * @param string $extend
+     * @return array
+     */
+    public function findWithGroupidAndExtend(int $groupid, string $extend): array
+    {
+        $data =  Db::table('frame_component_extend')
+            ->where('groupid', '=', $groupid)
+            ->where('ident', '=', $extend)
             ->first();
         return $data === null ? [] : get_object_vars($data);
     }
@@ -248,7 +270,7 @@ class ComponentExtend
             //移除文件夹
             FileHelper::delDir($extendpath);
 
-         
+
             Db::commit();
         } catch (Throwable $ex) {
             Db::rollBack();

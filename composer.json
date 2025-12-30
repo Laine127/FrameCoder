@@ -65,7 +65,8 @@
     "illuminate/container": "^10.48",
     "utopia-php/domains": "^0.5.0",
     "webman/rate-limiter": "^1.1",
-    "lotofbadcode/hassankhan_config": "dev-develop"
+    "lotofbadcode/hassankhan_config": "dev-develop",
+    "yurunsoft/yurun-oauth-login": "^3.1"
   },
   "suggest": {
     "ext-event": "For better performance. "

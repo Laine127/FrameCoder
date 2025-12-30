@@ -19,7 +19,7 @@ class UserGradeRights extends AdminBase
         $bllUserGrade       = new UserGrade();
         $grade              = $bllUserGrade->find(request()->get('id'));
         $bllUserGradeRights = new BllUserGradeRights();
-        $rights             = $bllUserGradeRights->select();
+        $rights             = $bllUserGradeRights->select(request()->get('id'));
 
         View::assign('grade', $grade);
         View::assign('rights', $rights);

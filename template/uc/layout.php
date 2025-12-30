@@ -327,10 +327,10 @@
             var layer = layui.layer;
             layer.open({
                 type: 2,
-                area: ['1000px', '710px'],
+                area: ['80%', '710px'],
                 content: '/uc/UserGradeOrder/buy',
                 maxmin: false,
-                shadeClose: true,
+                shadeClose: false,
                 btnAlign: 'c',
                 title:false,
 
