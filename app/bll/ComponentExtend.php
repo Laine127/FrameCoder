@@ -3,16 +3,13 @@
 namespace app\bll;
 
 use app\lib\installer\General as LibInstallerGeneral;
-use core\lib\tool\File;
-use core\lib\upload\UploadFile as LibUploadFile;
+
 use Exception;
 use hulang\tool\FileHelper;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Melihovv\Base64ImageDecoder\Base64ImageEncoder;
-use PhpZip\ZipFile;
 use support\Db;
 use Throwable;
-use Webman\Event\Event;
 
 class ComponentExtend
 {
@@ -370,7 +367,13 @@ class ComponentExtend
         ?int $groupid = null,
         int $pagesize = 20
     ): LengthAwarePaginator {
-        return  Db::table('frame_component_extend')
+
+        //获取所有扩展分组
+        $bllComponentExtendGroup = new ComponentExtendGroup();
+        $groups = $bllComponentExtendGroup->select();
+        $groups = array_column($groups, null, 'id');
+
+        $items =  Db::table('frame_component_extend')
             ->when($title != '', function ($query) use ($title) {
                 return $query->where('title', 'like', '%' . $title . '%');
             })
@@ -382,5 +385,10 @@ class ComponentExtend
             })
             ->orderBy('id', 'desc')
             ->paginate($pagesize);
+
+        foreach ($items as $key => $item) {
+            $items[$key]->extendgroup = isset($groups[$item->groupid]) ? $groups[$item->groupid] : [];
+        }
+        return $items;
     }
 }

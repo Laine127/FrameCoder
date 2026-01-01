@@ -112,7 +112,7 @@
 
 
                             <a class="info handleUpgrade" extendid="<?php echo $extend->id ?>" href="javascript:;"> <i class="iconfont  icon-update"></i> 手动升级</a>
-                            <?php if (file_exists(get_extend_path() . '/' . $extend->ident . '/config.ini')) {
+                            <?php if (file_exists(get_extend_path() . '/' . $extend->extendgroup['foldername'] . '/' . $extend->ident . '/config.ini')) {
                             ?>
                                 <a class="info setter " extendid="<?php echo $extend->id ?>" href="javascript:;"> <i class="iconfont icon-xitong"></i> 设置</a>
                             <?php
