@@ -13,3 +13,4 @@ sample.env
 /public/upload/*
 /public/static/home/*
 /templates/home/*
+config.ini
