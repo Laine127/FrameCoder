@@ -62,17 +62,23 @@ class ComponentExtend
             ->toArray();
     }
 
+    /**
+     * 安装扩展
+     */
     public function install()
     {
 
         try {
-            $libInstallerGeneral = new LibInstallerGeneral();
-            $installres = $libInstallerGeneral->install(
-                get_extend_path(),
-                ['describe.php']
-            );
+            $libInstallerGeneral = new LibInstallerGeneral(get_extend_path());
+            $installres =  $libInstallerGeneral
+                ->setCheckRequireFiles(['describe.php'])
+                ->install();
+
             //读写描述文件写入数据库
-            $describe   = $this->getDescribe($installres['foldername']);
+            $describe   = $this->getDescribe(
+                $installres['installpath'],
+                $installres['foldername']
+            );
             $extendmethod = $describe['method'];
             unset($describe['method']);
 
@@ -207,12 +213,12 @@ class ComponentExtend
      * @param string $path
      * @return array
      */
-    public function getDescribe(string $foldername): array
+    public function getDescribe(string $installpath, string $foldername): array
     {
 
-        $describe = include get_extend_path() . $foldername . '/describe.php';
+        $describe = include rtrim($installpath, '/') . '/describe.php';
         $describe['ident'] = $foldername;
-        $logoimg        = get_extend_path() . $foldername . '/logo.png';
+        $logoimg        = rtrim($installpath, '/') . '/logo.png';
         if (file_exists($logoimg)) {
             $imageEncoder = Base64ImageEncoder::fromFileName($logoimg,  ['jpeg', 'png', 'gif']);
 

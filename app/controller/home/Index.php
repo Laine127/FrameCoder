@@ -9,6 +9,7 @@ class Index extends HomeBase
     
     public function index()
     {
+        dump(pathinfo('a.b.c-1.0.1.zip'));
         return $this->view();
     }
 }
