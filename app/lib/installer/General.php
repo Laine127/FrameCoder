@@ -171,6 +171,58 @@ class General
         return $fileinfo;
     }
 
+    /**
+     * 获取远程升级列表
+     *
+     * @return array
+     */
+    private function getUpgradeList(string $upgradeurl): array
+    {
+        $upgradeContent = file_get_contents($upgradeurl);
+
+        // 处理不同的换行符 兼容问题
+        return  explode("\n", str_replace(["\r\n", "\r"], ["\n", "\n"], $upgradeContent));
+    }
+
+
+    /**
+     * 获取下一个版本
+     *
+     * @param string $upgradeurl 升级文件地址
+     * @param string $nowVersion 当前版本
+     * @return array 下一个版本号,升级地址 ,组件插件名称
+     */
+    private function getNextUpgradeVersion(string $upgradeurl, string $nowVersion): array
+    {
+        $upgradeList = $this->getUpgradeList($upgradeurl);
+        foreach ($upgradeList as $upgradeItem) {
+            if (trim($upgradeItem) == '') {
+                continue;
+            }
+            list($versions, $url) = explode('|', $upgradeItem);
+            list($fromVersion, $toVersion) = explode('~', $versions);
+            if ($fromVersion == $nowVersion && $toVersion != '') {
+                $name = $this->getNameNoVersion($url);
+                return [
+                    'nextVersion' => $toVersion,
+                    'upgradeUrl'  => $url,
+                    'name'        => $name
+                ];
+            }
+        }
+        return [];
+    }
+
+    /**
+     * 下载升级压缩包
+     * @param string $url 升级地址
+     * @param string $savepath 保存路径
+     * @return string
+     */
+    private function downloadUpgradeZip(string $url, string $savepath): string
+    {
+        return File::downloadRemoteFile($url, $savepath);
+    }
 
     /**
      * 释放压缩包
@@ -251,8 +303,6 @@ class General
 
         );
 
-        
-
 
         // 清理压缩包
         $this->clearInstallFile(base_path() . $uploadfileinfo['path']);
@@ -263,50 +313,6 @@ class General
             'foldername'  => $this->nameNoVersion,
         ];
     }
-
-    /**
-     * 获取升级列表
-     *
-     * @return array
-     */
-    public function getUpgradeList(string $upgradeurl): array
-    {
-        $upgradeContent = file_get_contents($upgradeurl);
-
-        // 处理不同的换行符 兼容问题
-        return  explode("\n", str_replace(["\r\n", "\r"], ["\n", "\n"], $upgradeContent));
-    }
-
-
-    /**
-     * 获取下一个版本
-     *
-     * @param string $upgradeurl 升级文件地址
-     * @param string $nowVersion 当前版本
-     * @return array 下一个版本号,升级地址 ,组件插件名称
-     */
-    public function getNextUpgradeVersion(string $upgradeurl, string $nowVersion): array
-    {
-        $upgradeList = $this->getUpgradeList($upgradeurl);
-        foreach ($upgradeList as $upgradeItem) {
-            if (trim($upgradeItem) == '') {
-                continue;
-            }
-            list($versions, $url) = explode('|', $upgradeItem);
-            list($fromVersion, $toVersion) = explode('~', $versions);
-            if ($fromVersion == $nowVersion && $toVersion != '') {
-                $name = $this->getNameNoVersion($url);
-                return [
-                    'nextVersion' => $toVersion,
-                    'upgradeUrl'  => $url,
-                    'name'        => $name
-                ];
-            }
-        }
-        return [];
-    }
-
-
 
 
     /**
@@ -338,23 +344,6 @@ class General
     }
 
 
-
-
-    /**
-     * 下载升级压缩包
-     * @param string $url 升级地址
-     * @param string $savepath 保存路径
-     * @return string
-     */
-    public function downloadUpgradeZip(string $url, string $savepath): string
-    {
-        return File::downloadRemoteFile($url, $savepath);
-    }
-
-
-
-
-
     /**
      * 在线升级
      *
@@ -379,10 +368,16 @@ class General
         //下载升级包
         $downpath = File::downloadRemoteFile($nextVersion['upgradeUrl'], 'upgrade');
 
+        //解析升级包信息
+        $this->parsePackNameVersion($downpath);
+
+        //实际安装路径
+        $realInstallPath = rtrim($this->installPath, '/') . '/' . $this->multidirPath  . $this->nameNoVersion;
+
         //解压升级包
         $extractpath = $this->extractZip(
             $downpath,
-            rtrim($upgradepath, '/') . '/' . $nextVersion['name'],
+            $realInstallPath,
         );
 
         //清理升级包
